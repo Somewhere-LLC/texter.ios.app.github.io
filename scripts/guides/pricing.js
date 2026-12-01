@@ -44,7 +44,7 @@ const plansTable = `<div class="scroll"><table class="compare plans"><caption>iP
 </tbody></table></div>
 <p class="note">「別の利用枠」は、専用の文字起こし時間を使うクラウド方式です。Premiumまたは対象の紹介特典が必要です。</p>
 <p class="note">月額には、初めての方向けの3日間の無料トライアルがあります（対象外の場合があります）。終了すると自動で課金が始まります。対応端末は、iPhone、iPad、Apple Watch、Apple Silicon搭載のMacです。</p>
-<ul class="note"><li>6ヶ月プラン（${yen(semiannual)}）は、新規にはアプリから選べません。枠は年額と同じです</li><li>週額プラン（${yen(weekly)}）は、解約時の案内でのみ表示されます。リアルタイムは1時間/月、クラウドの別の利用枠は30分/月です</li><li>話者識別は、設定でオンにしたときに動きます。通信が必要です。無料とチケットで使えるのは、取り込む録音ファイルです。無料では、翻訳つきの話者識別は使えません。Premiumでは、最大10人に対応する別の方式と、録音しながらの話者識別（ベータ）も使えます</li><li>画像の文字起こしの1,000単位は、アプリ内部の集計単位です</li></ul>`;
+<ul class="note"><li>6ヶ月プラン（${yen(semiannual)}）は、新規にはアプリから選べません。枠は年額と同じです</li><li>週額プラン（${yen(weekly)}）は、解約時の案内でのみ表示されます。リアルタイムは1時間/月、「別の利用枠」は30分/月です</li><li>話者識別は、設定でオンにしたときに動きます。通信が必要です。無料とチケットで使えるのは、取り込む録音ファイルです。無料では、翻訳つきの話者識別は使えません。録音しながらの話者識別（ベータ）はPremiumで使えます。「別の利用枠」は最大10人に対応し、Premiumまたは対象の紹介特典が必要です</li><li>画像の文字起こしの1,000単位は、アプリ内部の集計単位です</li></ul>`;
 
 const sections = [
   { id: 'choose', title: '条件別の選び方', html: `<div class="scroll"><table class="compare"><thead><tr><th scope="col">条件</th><th scope="col">候補</th></tr></thead><tbody>

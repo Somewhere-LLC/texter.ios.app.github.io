@@ -25,8 +25,8 @@ const aiMinutes = {
   h1: 'iPhoneの録音から議事録を作る方法',
   lead: 'iPhoneで録音した会議は、Texterに取り込むと文字起こしと要約ができます。<a href="#voice-memo">ボイスメモの取り込み手順</a>と、人が確認して仕上げた<a href="#result">議事録の完成例</a>を紹介します。2分4秒の打ち合わせ音声を試した例では、要約の表示まで約40秒でした。',
   video: {
-    src: '/assets/guides/ai-minutes/demo.mp4', poster: '/assets/guides/ai-minutes/poster.webp', w: 540, h: 1308, duration: 'PT54S',
-    name: '録音ファイルから議事録を作る操作', description: '音声ファイルを取り込み、文字起こし、要約、やることの確認、内容まとめまでを進める実際の操作画面です。待ち時間は早送りしています。',
+    src: '/assets/guides/ai-minutes/demo.mp4', poster: '/assets/guides/ai-minutes/poster.webp', w: 540, h: 1308, duration: 'PT47S',
+    name: '録音ファイルから議事録を作る操作', description: '取り込んだ音声の文字起こし、要約、やることの確認、内容まとめまでを進める実際の操作画面です。待ち時間は早送りしています。',
   },
   store: 'guide-ai-minutes',
   sections: [
@@ -77,7 +77,7 @@ const aiMinutes = {
 次回の打ち合わせは11月11日の午後3時からにします
 今日はありがとうございました</code></pre></details>` },
     { id: 'steps', cta: 'after-steps', title: 'Texterで作る手順', html: `
-      <p>音声ファイルから議事録を作る手順です。その場で録音するときは、手順1の代わりに「ボイス」タブで録音してください。無料版では、「ボイス」タブの録音は1回約3分で止まります。長い会議を無料で試すときは、ボイスメモで録音して、<a href="#voice-memo">下の手順</a>で取り込んでください。<a href="/guides/iphone-side-button-recording/">サイドボタンの長押しで録音を始める</a>こともできます。下の動画では、ノートがまだ無いときに「ボイス」タブに出る「音声・動画ファイルを読み込む」から同じ画面を開いています。</p>
+      <p>音声ファイルから議事録を作る手順です。その場で録音するときは、手順1の代わりに「ボイス」タブで録音してください。無料版では、「ボイス」タブの録音は1回約3分で止まります。長い会議を無料で試すときは、ボイスメモで録音して、<a href="#voice-memo">下の手順</a>で取り込んでください。<a href="/guides/iphone-side-button-recording/">サイドボタンの長押しで録音を始める</a>こともできます。動画では、取り込んだ音声の要約と「やること」を確認する流れが分かります。</p>
       <div class="demo">__VIDEO__</div>
       <ol class="steps">
         <li><h3>音声ファイルを取り込む</h3><p>「設定」タブの「ファイルをインポート」で「音声ファイルをインポート」を選び、ファイルを指定してください。${shareAudioFromFiles}</p>${fig('/assets/guides/ai-minutes/01-import.webp', '「ファイルをインポート」画面。音声ファイルや動画などの取り込み項目が並んでいる', '取り込み元を選ぶ画面', 600, 746)}</li>
@@ -175,8 +175,8 @@ const videoSubtitles = {
   h1: 'iPhoneの動画からSRT字幕を作る方法',
   lead: '動画をTexterに取り込むと、時刻つきの字幕ファイル（SRT）を書き出せます。SRTは、YouTubeなどに読み込めて、文字を後から直せるテキストのファイルです。15秒の動画で実際に作ったSRTと、YouTubeに読み込んで自動字幕と比べた結果を紹介します。字幕を映像に入れた動画が欲しいときは、<a href="/guides/iphone-subtitled-video/">字幕付き動画のガイド</a>をご覧ください。',
   video: {
-    src: '/assets/guides/video-subtitles/demo.mp4', poster: '/assets/guides/video-subtitles/poster.webp', w: 540, h: 1308, duration: 'PT53S',
-    name: '動画ファイルから字幕（SRT）を書き出す操作', description: '動画ファイルを取り込み、文字起こしを確認して、字幕（SRT）ファイルを書き出すまでの実際の操作画面です。',
+    src: '/assets/guides/video-subtitles/demo.mp4', poster: '/assets/guides/video-subtitles/poster.webp', w: 540, h: 1308, duration: 'PT42S',
+    name: '動画ファイルから字幕（SRT）を書き出す操作', description: '取り込んだ動画の文字起こしを確認し、字幕（SRT）ファイルを書き出す実際の操作画面です。',
   },
   store: 'guide-video-subtitles',
   sections: [
@@ -343,8 +343,8 @@ const pipGuide = {
   h1: 'iPhoneで別のアプリを使いながら録音・文字起こしする方法',
   lead: 'Texterの録音画面を小窓にすると、資料やSafariを見ながら、話した内容を文字で確認できます。実機で確かめた手順と結果を説明します。',
   video: {
-    src: '/assets/guides/pip/demo.mp4', poster: '/assets/guides/pip/poster.webp', w: 540, h: 1308, duration: 'PT70S',
-    name: '別のアプリの上でTexterの文字起こしを小窓で確認する操作', description: 'Texterで録音を始めて小窓に切り替え、Safariを操作しながら文字起こしを確認し、Texterに戻って止めるまでの実機の画面です。約2秒ごとのスクリーンショットをつないでいます。',
+    src: '/assets/guides/pip/demo.mp4', poster: '/assets/guides/pip/poster.webp', w: 540, h: 1308, duration: 'PT50S',
+    name: '別のアプリの上でTexterの文字起こしを小窓で確認する操作', description: 'Texterで録音を始めて小窓に切り替え、Safariの上で文字起こしを確認し、Texterに戻って止めるまでの実機の画面です。スクリーンショットをつないでいます。',
   },
   store: 'guide-pip',
   sections: [
@@ -356,7 +356,7 @@ const pipGuide = {
       <ol class="steps">
         <li><h3>録音を始める</h3><p>「ボイス」タブでマイクのボタンを押してください。話した内容が画面に表示されます。</p>${fig('/assets/guides/pip/01-start.webp', '録音中の画面。左下に小窓のボタンがある', '録音中の画面', ...FULL)}</li>
         <li><h3>小窓に切り替える</h3><p>録音中に出る左下のボタンを押すと、画面の上に小窓が表示されます。×で小窓を閉じても録音は止まりません。</p>${fig('/assets/guides/pip/02-pip.webp', 'ホーム画面の上に小窓が出ている', 'ホーム画面に戻った状態', ...FULL)}</li>
-        <li><h3>別のアプリを開く</h3><p>ホーム画面に戻って、使いたいアプリを開いてください。小窓は残り、文字起こしが続きます。</p>${wide(fig('/assets/guides/pip/03-safari.webp', 'Safariで開いたページの上に小窓があり、文字起こしが表示されている', 'Safariの上の小窓', ...FULL))}${fig('/assets/guides/pip/04-scroll.webp', 'ページをスクロールしても小窓の文字が増えている', 'スクロールしても続く', ...FULL)}</li>
+        <li><h3>別のアプリを開く</h3><p>ホーム画面に戻って、使いたいアプリを開いてください。小窓は残り、文字起こしが続きます。動画では、Safariを開いたあとも小窓に文字が増える様子を確認できます。</p>${wide(fig('/assets/guides/pip/03-safari.webp', 'Safariで開いたページの上に小窓があり、文字起こしが表示されている', 'Safariの上の小窓', ...FULL))}</li>
         <li><h3>Texterに戻って止める</h3><p>Texterに戻り、停止のボタンを押してください。初期設定では、文字起こしはノートに残ります。</p>${fig('/assets/guides/pip/05-stop.webp', '停止後の画面に文字起こしが並んでいる', '停止後の画面', ...FULL)}</li>
       </ol>` },
     { id: 'result', title: '実際の結果', html: `
@@ -538,7 +538,7 @@ const multiSpeakerMinutes = {
   h1: '複数人の会議を話者ごとに文字起こしして議事録を作る方法',
   lead: '会議の録音ファイルに「話者識別」を使うと、発言に「スピーカー1」などのラベルが付きます。録音で誰の発言かを確かめたら、<a href="#rename">同じラベルの話者名を一括変更</a>できます。発言の重なりが少ない公開会議1件では、5人が5つのラベルに分かれました。<a href="#public-meeting">5人の公開会議で話者識別を試した結果</a>と<a href="#steps">話者ごとに文字起こしする手順</a>をご覧ください。話者識別は、録音ファイルの無料文字起こしと共通の枠で、音声60分まで使えます。枠を使い切ったあとは、チケットかPremiumで続けられます。',
   video: {
-    src: '/assets/guides/multi-speaker-minutes/demo.mp4', poster: '/assets/guides/multi-speaker-minutes/poster.webp', w: 540, h: 1174, duration: 'PT53S',
+    src: '/assets/guides/multi-speaker-minutes/demo.mp4', poster: '/assets/guides/multi-speaker-minutes/poster.webp', w: 540, h: 1174, duration: 'PT39S',
     name: '会議音声の取り込みと話者名の一括変更', description: '会議の音声ファイルをSimulatorで取り込み、話者別の文字起こしを開いて、同じ話者の発言をまとめて改名する操作です。待ち時間を省いています。',
   },
   store: 'guide-speaker-minutes',
@@ -552,7 +552,7 @@ const multiSpeakerMinutes = {
       <div class="demo">__VIDEO__</div>
       <ol class="steps">
         <li><h3>録音を用意する</h3><p>参加者に録音することを伝え、iPhoneのボイスメモやTexterで会議を録音します。端末を発言者の声が拾える場所に置き、重なって話す場面は後で聞き直せるようにしてください。</p></li>
-        <li><h3>クラウド方式の話者識別をオンにする</h3><p>Texterの${fileTranscriptionSettings}を開き、「クラウドで文字起こし」を選びます。「話者識別」をオンにしてください。枠を使い切ったあとは、チケットかPremiumが必要です。「話者数」は、分かっていれば人数を選び、分からなければ「自動検出」を選びます。</p></li>
+        <li><h3>クラウド方式の話者識別をオンにする</h3><p>Texterの${fileTranscriptionSettings}を開き、「クラウドで文字起こし」を選びます。同じ画面を下にスクロールし、「クラウドで文字起こし」欄の「認識言語」のすぐ下にある「話者識別」をオンにしてください。枠を使い切ったあとは、チケットかPremiumが必要です。「話者数」は、分かっていれば人数を選び、分からなければ「自動検出」を選びます。</p></li>
         <li><h3>音声を取り込む</h3><p>話者識別をオンにしてから録音を取り込みます。ボイスメモなら録音の「…」→「共有」からTexterをタップしてください。「ファイル」にある音声なら、長押しして「共有」からTexterを選べます。共有した後はTexterを開き、文字起こしが終わった録音を「リスト」で確認してください。</p><p>Texterから取り込む場合は、「設定」→「ファイルをインポート」→「音声ファイルをインポート」で録音を選びます。画面は<a href="/guides/ai-minutes/#steps">録音から議事録を作るガイド</a>をご覧ください。</p></li>
         <li><h3>話者ラベルと発言を照合する</h3><p>本文に出る「[スピーカー1]」などのラベルを見て、録音を再生しながら各ラベルが誰の声か確かめます。同じ人の発言が別のラベルに分かれたり、声が重なった箇所で誤って割り当てられたりすることがあるため、担当者が決まる発言は特に確認してください。</p>${wide(fig('/assets/guides/multi-speaker-minutes/speaker-labels.png', '会議音声の文字起こしでスピーカー1とスピーカー2の発言が交互に表示された画面', '取り込んだ会議音声の文字起こし。2人の発言に別々のラベルが付いています', 1206, 2622))}</li>
       </ol>` },
@@ -657,7 +657,7 @@ const voiceMemosVsTexter = {
     { id: 'texter', title: 'Texterを検討する場面', html: `
       <h3>話者ごとに分けたいとき</h3>
       <p>話者識別では、発言が話者ごとに分かれて記録されます。無料で話者識別を使うときの上限は、録音の長さで60分です。60分以内の録音でも、ファイルの文字起こしと共通の無料枠に残りが必要です。<a href="/pricing/#free-diarization">話者識別の無料条件</a>をご覧ください。</p>
-      <p>枠を使い切ったあとは、チケットかPremiumで続けられます。録音しながらの話者識別と、最大10人に対応する別の方式は、Premiumだけです。話者数は、自動か人数で指定できます。話者のラベルを名前に直す手順は、<a href="/guides/multi-speaker-meeting-minutes/">複数人の会議のガイド</a>をご覧ください。</p>
+      <p>枠を使い切ったあとは、チケットかPremiumで続けられます。録音しながらの話者識別はPremiumで使えます。「別の利用枠」は最大10人の話者を区別でき、Premiumまたは対象の紹介特典が必要です。話者数は、自動か人数で指定できます。話者のラベルを名前に直す手順は、<a href="/guides/multi-speaker-meeting-minutes/">複数人の会議のガイド</a>をご覧ください。</p>
       <h3>議事録の形にしたいとき</h3>
       <p>要約のテンプレートを選び、「やること」と「内容まとめ」まで作れます。手順と、出力に残った誤りは<a href="/guides/ai-minutes/">議事録のガイド</a>に載せています。担当者と数字は、人が確認してから使ってください。</p>
       <h3>過去の録音をまたいで探したいとき</h3>
@@ -997,7 +997,7 @@ const interviewWriting = {
       <ol class="steps">
         <li><h3>録音と取材のメモを用意する</h3><p>取材日、相手の名前・肩書、録音ファイル名を控えます。録音と外部サービスでの処理について、相手への説明や所属先の取り決めを確認してください。元の音声は、原稿の確認が終わるまで別に保管します。</p></li>
         <li><h3>音声ファイルを取り込む</h3><p>Texterの「設定」→「ファイルをインポート」→「音声ファイルをインポート」でファイルを選びます。${shareAudioFromFiles} ボイスメモの録音は<a href="/guides/iphone-voice-memos-vs-texter/#import">ボイスメモの共有メニューから取り込む手順</a>をご覧ください。</p></li>
-        <li><h3>発言者と固有名詞を確かめる</h3><p>文字起こしを開き、人名、社名、商品名、日付、金額を先に確認します。話者識別は、ファイルの文字起こしなら無料でも音声60分まで使え、Premiumなら60分の上限なしで、最大10人に対応する別の方式でも使えます。設定でオンにし、表示された話者が誰かを音声で照合してください。<a href="/guides/multi-speaker-meeting-minutes/">話者識別の設定と名前の変更</a>も参考になります。</p></li>
+        <li><h3>発言者と固有名詞を確かめる</h3><p>文字起こしを開き、人名、社名、商品名、日付、金額を先に確認します。「クラウドで文字起こし」で録音済みの音声を取り込む場合、話者識別の無料上限は音声60分です。Premiumでは60分の上限がありません。「別の利用枠」は最大10人に対応し、Premiumまたは対象の紹介特典が必要です。設定で話者識別をオンにし、表示された話者が誰かを音声で照合してください。<a href="/guides/multi-speaker-meeting-minutes/">話者識別の設定と名前の変更</a>も参考になります。</p></li>
         <li><h3>要約で話題を把握し、本文に戻る</h3><p>要約で話の流れをつかみ、使いたい話題があれば文字起こしに戻って発言を探します。要約の表現だけで引用を決めず、<a href="#quote-sheet">引用候補の確認表</a>に控えてください。</p></li>
       </ol>` },
     { id: 'actual-sample', title: '約3分の音声で試した、実際の文字起こしと要約', html: `
@@ -1019,11 +1019,11 @@ const interviewWriting = {
       <p>方針が変わった経緯を書くなら、本文へ戻って初期の予算と用途も確認します。30万円だけを取り出して、契約額が決まったように書かないでください。次の<a href="#quote-example">引用の記入例</a>では、「目安」と「確定した契約金額ではない」を残します。</p>` },
     { id: 'long-sample', title: '約49分・4人のインタビューで試した結果', html: `
       <p>長い取材と複数の話者でどうなるかを、公開されているインタビューで試しました。素材は、YouTubeチャンネル「スポーツTOKYOインフォメーション」が公開している「シティキャストインタビュー（第3回）」です。聞き手が、東京2020大会のボランティア3人に話を聞きます。長さは49分5秒で、言いよどみや相づちのある、台本のない会話です。</p>
-      <figure class="demo"><video controls muted playsinline preload="none" poster="/assets/guides/long-interview/poster.webp" width="540" height="1168" aria-label="約49分のインタビュー音声を取り込み、文字起こしと要約が表示されるまでの操作"><source src="/assets/guides/long-interview/demo.mp4" type="video/mp4"></video><figcaption>実機で収録した操作画面（1分25秒）。待ち時間は4倍速にし、一覧にあるほかのノートはぼかしています。完了のあと結果を開くまでの待ち時間など、一部の場面は省いています。音声は入っていません</figcaption></figure>
+      <figure class="demo"><video controls muted playsinline preload="none" poster="/assets/guides/long-interview/poster.webp" width="540" height="1168" aria-label="約49分のインタビュー音声を取り込み、文字起こしと要約が表示されるまでの操作"><source src="/assets/guides/long-interview/demo.mp4" type="video/mp4"></video><figcaption>実機で収録した操作画面。待ち時間は4倍速にし、一覧にあるほかのノートはぼかしています。取り込み前の設定や、一部の待ち時間は省いています。音声は入っていません</figcaption></figure>
       <h3>条件と結果</h3>
       <dl class="facts">
         <dt>端末とアプリ</dt><dd>iPhone 12 Pro（iOS 26.6.1）、Texterの開発版2.11.73、Wi-Fi接続、Premiumの状態</dd>
-        <dt>設定</dt><dd>クラウドの音声認識、言語は日本語、話者識別はオン、話者数は5人に指定</dd>
+        <dt>設定</dt><dd>「クラウドで文字起こし」、認識言語は日本語、話者識別はオン、話者数は5人に指定</dd>
         <dt>かかった時間</dt><dd>ファイルを選んで「開く」を押してから、処理中の表示が消えるまで約1分15秒（2026年11月12日の1回の実測）</dd>
         <dt>文字起こし</dt><dd>アプリの表示で20,032文字（話者ラベルと改行を含む）。話者ラベルは4種類、発言の区切りは119か所</dd>
         <dt>要約</dt><dd>568文字。応募のきっかけ、無観客開催での活動、相手に合わせた伝え方、今後の目標が入りました</dd>
@@ -1867,7 +1867,7 @@ const groups = [
 
 const index = {
   title: '文字起こしと議事録の活用ガイド｜Texter',
-  description: '複数人の会議の話者識別、議事録の作り方、標準のボイスメモとの使い分け、端末の外へ音声を送らない設定、録音の検索、字幕作成まで、Texterの使い方を説明するガイドです。',
+  description: '複数人の会議の話者識別、議事録の作り方、標準のボイスメモとの使い分け、端末内での文字起こしを優先する方法、録音の検索、字幕作成まで、Texterの使い方を説明するガイドです。',
   h1: '活用ガイド',
   lead: '会議の議事録、取材の原稿、講義の復習、動画の字幕など、録音を文字にした後の進め方を、実際の画面と結果で紹介します。やりたいことに近いガイドからお読みください。',
   crumb: '活用ガイド',

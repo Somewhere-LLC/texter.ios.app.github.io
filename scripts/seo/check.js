@@ -109,7 +109,7 @@ function checkFaq(file, lang, html, errors) {
       '端末の外に音声を送って文字起こし', 'Premiumまたは対象の紹介特典が必要', '元の動画を送る', '動画広告が表示された場合は、視聴後に文字起こしが始まります']
     : ['File Transcription Method', 'Transcribe in the Cloud', 'Try This Device First', 'Other Methods',
       'Use Built-in Speech Recognition', 'Separate Allowance uses cloud transcription with its own time allowance', 'automatically send audio or video to the cloud',
-      'may send audio off your device', 'requires Premium or a qualifying referral benefit', 'send the original video',
+      'may send audio off your device', 'requires Premium or a qualifying referral bonus', 'send the original video',
       'if Texter shows a video ad for Try This Device First, transcription starts after you watch it'];
   for (const term of methodTerms) {
     if (!methodAnswer.includes(term)) errors.push(`${file}#import-service: missing "${term}"`);
@@ -153,6 +153,9 @@ function checkGuide(rel, html, errors) {
     if (!fs.existsSync(path.join(root, m[1]))) errors.push(`${rel}: missing asset ${m[1]}`);
   }
   if (html.includes('__VIDEO__')) errors.push(`${rel}: video placeholder left in the page`);
+  if (rel === 'guides/index.html' && html.includes('端末の外へ音声を送らない設定')) {
+    errors.push(`${rel}: description incorrectly promises that audio stays on the device`);
+  }
   if (rel === 'guides/iphone-offline-transcription/index.html') {
     const fallback = text(html.match(/<section\b[^>]*\bid="fallback"[^>]*>[\s\S]*?<\/section>/)?.[0] || '');
     if (!fallback.includes('音声や元の動画を自動でクラウドへ送る場合があります')) errors.push(`${rel}#fallback: missing automatic upload disclosure`);
@@ -338,6 +341,7 @@ if (process.argv.includes('--self-test')) {
     ['English FAQ drops the on-device language setting', 'en/faq/index.html', (s) => s.replaceAll('If you use Try This Device First, open Speech Recognition Languages.', '')],
     ['on-device guide shows a retired screenshot', 'guides/iphone-offline-transcription/index.html', (s) => s.replace('</main>', '<img src="/assets/guides/offline/02-language.webp"></main>')],
     ['on-device guide hides automatic audio upload', 'guides/iphone-offline-transcription/index.html', (s) => s.replaceAll('自動でクラウドへ送る場合があります', '文字起こしできない場合があります')],
+    ['guide listing promises audio stays on the device', 'guides/index.html', (s) => s.replaceAll('端末内での文字起こしを優先する方法', '端末の外へ音声を送らない設定')],
     ['FAQ import link misses the transcription steps', 'faq/index.html', (s) => s.replace('href="/guides/iphone-voice-memos-vs-texter/#summary"', 'href="/guides/iphone-voice-memos-vs-texter/"')],
     ['structured FAQ import link loses its fragment', 'faq/index.html', (s) => s.replace(`${facts.site}/${voiceMemosGuide}#summary`, `${facts.site}/${voiceMemosGuide}`)],
     ['Voice Memos steps anchor is missing', 'guides/iphone-voice-memos-vs-texter/index.html', (s) => s.replace('id="summary"', 'id="renamed-summary"')],
