@@ -9,7 +9,7 @@ const ja = [
       { id: 'first-setup', q: '最初に設定しておくとよい項目はありますか？',
         a: '<p>専門用語や社名を使う場合は、「設定」→「音声入力と文字起こし」→「単語登録（専門用語など）」で登録してください。翻訳を使う場合は、同じ画面の「翻訳」で翻訳先の言語とサービスを選べます。</p>' },
       { id: 'free-limits', q: '無料版の主な上限を教えてください。',
-        a: '<ul><li>リアルタイム認識：1回3分、1日15分</li><li>クラウドで文字起こし（ファイルの取り込み）：処理時間の累積枠（音声でおよそ60分以上が目安）</li><li>話者識別（録音ファイル）：音声60分まで（ファイルの文字起こしと共通の枠）</li><li>要約：1日3回</li><li>AIチャット：1日3回</li><li>画像の文字起こし：1日5回</li><li>ワードクラウド：1日5回</li></ul><p>録音しながらの話者識別と「クラウドで文字起こし（別の利用枠）」はPremiumで利用できます。プランごとの比較は<a href="/pricing/">料金と利用条件</a>をご覧ください。上限は変わる場合があります。</p>' },
+        a: '<ul><li>リアルタイム認識：1回3分、1日15分</li><li>クラウドで文字起こし（ファイルの取り込み）：処理時間の累積枠（音声でおよそ60分以上が目安）</li><li>話者識別（録音ファイル）：音声60分まで（ファイルの文字起こしと共通の枠）</li><li>要約：1日3回</li><li>AIチャット：1日3回</li><li>画像の文字起こし：1日5回</li><li>ワードクラウド：1日5回</li></ul><p>録音しながらの話者識別と「別の利用枠」のクラウド文字起こしはPremiumで利用できます。プランごとの比較は<a href="/pricing/">料金と利用条件</a>をご覧ください。上限は変わる場合があります。</p>' },
     ],
   },
   {
@@ -35,9 +35,9 @@ const ja = [
       { id: 'import-how', q: '音声や動画のファイルはどこから取り込みますか？',
         a: '<p>「設定」→「ファイルをインポート」を開き、「音声ファイルをインポート」か「動画をインポート」を選んでください。動画では「動画として保存」か「音声のみ抽出」を選びます。</p>' },
       { id: 'import-service', q: 'ファイルの文字起こし方法はどう選びますか？',
-        a: '<p>「設定」→「ファイルをインポート」→「ファイルの文字起こし方法」を開いてください。</p><ul><li><strong>クラウドで文字起こし（おすすめ）</strong>。初期設定です。インターネット経由で音声を送って文字起こしします</li><li><strong>この端末を優先</strong>。iOS 26以降の対応端末では、まず端末内で処理します。処理できないときは、音声や動画を自動でクラウドへ送る場合があります</li></ul><p>「その他の方法」の「端末の標準機能で文字起こし」は、端末の外に音声を送って文字起こしすることもある方式です。「クラウドで文字起こし（別の利用枠）」にはPremiumまたは対象の紹介特典が必要です。専用の文字起こし時間を使います。</p><p>クラウドで動画を文字起こしするときは、元の動画を送る場合もあります。無料プランで「この端末を優先」を選び、動画広告が表示された場合は、視聴後に文字起こしが始まります。詳しくは<a href="/guides/iphone-offline-transcription/">端末内の文字起こしを優先する方法</a>をご覧ください。</p>' },
+        a: '<p>「設定」→「ファイルをインポート」→「ファイルの文字起こし方法」を開いてください。</p><ul><li><strong>クラウドで文字起こし（おすすめ）</strong>。初期設定です。インターネット経由で音声を送って文字起こしします</li><li><strong>この端末を優先</strong>。iOS 26以降の対応端末では、まず端末内で処理します。処理できないときは、音声や動画を自動でクラウドへ送る場合があります</li></ul><p>「その他の方法」の「端末の標準機能で文字起こし」は、端末の外に音声を送って文字起こしすることもある方式です。「別の利用枠」では音声をクラウドで処理し、専用の文字起こし時間を使います。Premiumまたは対象の紹介特典が必要です。</p><p>クラウドで動画を文字起こしするときは、元の動画を送る場合もあります。無料プランで「この端末を優先」を選び、動画広告が表示された場合は、視聴後に文字起こしが始まります。詳しくは<a href="/guides/iphone-offline-transcription/">端末内の文字起こしを優先する方法</a>をご覧ください。</p>' },
       { id: 'import-limit', q: '取り込みでエラーが出ます。',
-        a: '<p>ファイルの上限を超えている可能性があります。Premiumの上限は「クラウドで文字起こし」が1GB・2時間、「クラウドで文字起こし（別の利用枠）」が2GB・4時間です。無料版の上限は<a href="/pricing/">料金と利用条件</a>をご覧ください。ファイルを分割するか、軽い形式に変換してお試しください。</p>' },
+        a: '<p>ファイルの上限を超えている可能性があります。Premiumの上限は「クラウドで文字起こし」が1GB・2時間、「別の利用枠」が2GB・4時間です。無料版の上限は<a href="/pricing/">料金と利用条件</a>をご覧ください。ファイルを分割するか、軽い形式に変換してお試しください。</p>' },
       { id: 'wrong-language', q: '日本語の音声が英語で文字起こしされます。',
         a: '<p>「設定」→「ファイルをインポート」→「ファイルの文字起こし方法」を開いてください。「クラウドで文字起こし」を使用中なら「認識言語」、「この端末を優先」を使用中なら「音声認識言語」で日本語を選び、もう一度取り込みます。言語の項目が見当たらず方法を変えるときは、音声の送信条件を確認してください。</p><p>それでも直らないときは、音声の状態と取り込み方法を添えてお問い合わせください。</p>' },
       { id: 'cloud-link', q: 'クラウドの共有リンクから取り込めますか？',
@@ -77,7 +77,7 @@ const ja = [
   {
     id: 'premium', title: 'Premiumと支払い', items: [
       { id: 'premium-what', q: 'Premiumでは何が変わりますか？',
-        a: '<p>各機能の時間や回数の上限が大きくなり、広告が消えます。60分の上限なしの話者識別、録音しながらの話者識別、「クラウドで文字起こし（別の利用枠）」、取り込み時の自動無音カットも使えます。プランごとの内容は、アプリのプラン比較で確認してください。</p>' },
+        a: '<p>各機能の時間や回数の上限が大きくなり、広告が消えます。60分の上限なしの話者識別、録音しながらの話者識別、「別の利用枠」のクラウド文字起こし、取り込み時の自動無音カットも使えます。プランごとの内容は、アプリのプラン比較で確認してください。</p>' },
       { id: 'restore', q: '機種変更のあとにPremiumが有効になりません。',
         a: '<p>購入時と同じApple IDでサインインし、アプリの「購入を復元」をお試しください。App Storeの購入履歴も確認してください。</p>' },
       { id: 'billing', q: '請求や返金について教えてください。',
@@ -106,7 +106,7 @@ const en = [
       { id: 'first-setup', q: 'Which settings should I check first?',
         a: '<p>If you use technical terms or company names, register them under Settings → Voice Input &amp; Transcription → Word Registration (Technical Terms, etc.). For translation, choose the language and service in Translation Settings on the same screen.</p>' },
       { id: 'free-limits', q: 'What are the main limits on the free plan?',
-        a: '<ul><li>Real-time transcription: 3 minutes per session, 15 minutes a day</li><li>Transcribe in the Cloud (imported files): a cumulative allowance based on processing time (roughly 60 minutes of audio or more)</li><li>Speaker labels (imported files): up to 60 minutes of audio, from the same allowance as file transcription</li><li>Summaries: 3 a day</li><li>AI chat: 3 a day</li><li>Image transcription: 5 a day</li><li>Word cloud: 5 a day</li></ul><p>Speaker labels while recording and Cloud Transcription (Separate Allowance) are available with Premium. Limits can change, so check the plan comparison in the app for the latest details.</p>' },
+        a: '<ul><li>Real-time transcription: 3 minutes per session, 15 minutes a day</li><li>Transcribe in the Cloud (imported files): a cumulative allowance based on processing time (roughly 60 minutes of audio or more)</li><li>Speaker labels (imported files): up to 60 minutes of audio, from the same allowance as file transcription</li><li>Summaries: 3 a day</li><li>AI chat: 3 a day</li><li>Image transcription: 5 a day</li><li>Word cloud: 5 a day</li></ul><p>Speaker labels while recording and cloud transcription with Separate Allowance are available with Premium. Limits can change, so check the plan comparison in the app for the latest details.</p>' },
     ],
   },
   {
@@ -132,9 +132,9 @@ const en = [
       { id: 'import-how', q: 'Where do I import audio and video files?',
         a: '<p>Open Settings → Import Files, then choose Import Audio or Import Video. For a video, choose whether to keep the video or extract the audio only.</p>' },
       { id: 'import-service', q: 'How do I choose how Texter transcribes files?',
-        a: '<p>Open Settings → Import Files → File Transcription Method.</p><ul><li><strong>Transcribe in the Cloud</strong> is recommended and selected initially. Texter sends your audio over the internet for transcription.</li><li><strong>Try This Device First</strong> starts transcription locally on supported devices running iOS 26 or later. If that fails, Texter may automatically send audio or video to the cloud.</li></ul><p>Under Other Methods, Use Built-in Speech Recognition may send audio off your device for transcription. Cloud Transcription (Separate Allowance) requires Premium or a qualifying referral benefit and uses a separate transcription time allowance.</p><p>When transcribing a video in the cloud, Texter may send the original video. On the free plan, if Texter shows a video ad for Try This Device First, transcription starts after you watch it.</p>' },
+        a: '<p>Open Settings → Import Files → File Transcription Method.</p><ul><li><strong>Transcribe in the Cloud</strong> is recommended and selected initially. Texter sends your audio over the internet for transcription.</li><li><strong>Try This Device First</strong> starts transcription locally on supported devices running iOS 26 or later. If that fails, Texter may automatically send audio or video to the cloud.</li></ul><p>Under Other Methods, Use Built-in Speech Recognition may send audio off your device for transcription. Separate Allowance uses cloud transcription with its own time allowance and requires Premium or a qualifying referral benefit.</p><p>When transcribing a video in the cloud, Texter may send the original video. On the free plan, if Texter shows a video ad for Try This Device First, transcription starts after you watch it.</p>' },
       { id: 'import-limit', q: 'I get an error when I import a file.',
-        a: '<p>The file may be over the limit. With Premium, the per-file limits are 1 GB and 2 hours for Transcribe in the Cloud, or 2 GB and 4 hours for Cloud Transcription (Separate Allowance). Try splitting the file or converting it to a lighter format.</p>' },
+        a: '<p>The file may be over the limit. With Premium, the per-file limits are 1 GB and 2 hours for Transcribe in the Cloud, or 2 GB and 4 hours for Separate Allowance. Try splitting the file or converting it to a lighter format.</p>' },
       { id: 'wrong-language', q: 'My audio is transcribed in the wrong language.',
         a: '<p>Open Settings → Import Files → File Transcription Method. If you use Transcribe in the Cloud, open Recognition Language. If you use Try This Device First, open Speech Recognition Languages. Select the language spoken in the audio, then import again. If your method has no language setting, check where audio is sent before choosing another method.</p><p>If the problem continues, tell us about the audio quality and how you imported it.</p>' },
       { id: 'cloud-link', q: 'Can I import from a cloud share link?',
@@ -174,7 +174,7 @@ const en = [
   {
     id: 'premium', title: 'Premium and billing', items: [
       { id: 'premium-what', q: 'What changes with Premium?',
-        a: '<p>Premium raises the time and usage limits and removes ads. It also removes the free allowance on speaker labels for imported files, and adds speaker labels while recording, Cloud Transcription (Separate Allowance), and silence removal. Check the plan comparison in the app for what each plan includes.</p>' },
+        a: '<p>Premium raises the time and usage limits and removes ads. It also removes the free allowance on speaker labels for imported files, and adds speaker labels while recording, cloud transcription with Separate Allowance, and silence removal. Check the plan comparison in the app for what each plan includes.</p>' },
       { id: 'restore', q: 'Premium is not active after I changed phones.',
         a: '<p>Sign in with the Apple ID you used to buy, then try Restore Purchases in the app. Also check your App Store purchase history.</p>' },
       { id: 'billing', q: 'What about billing and refunds?',

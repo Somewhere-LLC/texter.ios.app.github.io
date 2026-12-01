@@ -41,7 +41,7 @@ function checkLp(file, lang, html, errors) {
   // App Store links carry the campaign (pt/ct) so App Store Connect can split downloads by page.
   for (const m of html.matchAll(/href="(https:\/\/apps\.apple\.com[^"]*)"/g)) if (!/[?]pt=\d+&amp;ct=[a-z0-9-]+&amp;mt=8$/.test(m[1])) errors.push(`${file}: App Store link without campaign (pt/ct): ${m[1]}`);
   if (!html.includes("'app_store_click'")) errors.push(`${file}: store clicks are not sent to GA4 (app_store_click)`);
-  const separateMethod = lang === 'ja' ? 'クラウドで文字起こし（別の利用枠）' : 'Cloud Transcription (Separate Allowance)';
+  const separateMethod = lang === 'ja' ? '「別の利用枠」のクラウド文字起こし' : 'Cloud transcription with Separate Allowance';
   const separatePlanItem = (html.match(/<li\b[^>]*>[\s\S]*?<\/li>/g) || []).find((item) => item.includes('id="awsHours"')) || '';
   if (!text(separatePlanItem).includes(separateMethod)) errors.push(`${file}: missing separate cloud allowance label`);
   const graph = nodes(jsonLd(html, file, errors));
@@ -105,11 +105,11 @@ function checkFaq(file, lang, html, errors) {
   const methodAnswer = text(html.match(/<article\b[^>]*\bid="import-service"[^>]*>[\s\S]*?<\/article>/)?.[0] || '');
   const methodTerms = lang === 'ja'
     ? ['ファイルの文字起こし方法', 'クラウドで文字起こし（おすすめ）', 'この端末を優先', 'その他の方法',
-      '端末の標準機能で文字起こし', 'クラウドで文字起こし（別の利用枠）', '音声や動画を自動でクラウドへ送る',
-      '端末の外に音声を送って文字起こし', 'Premiumまたは対象の紹介特典が必要', '専用の文字起こし時間', '元の動画を送る', '動画広告が表示された場合は、視聴後に文字起こしが始まります']
+      '端末の標準機能で文字起こし', '「別の利用枠」では音声をクラウドで処理し、専用の文字起こし時間を使います', '音声や動画を自動でクラウドへ送る',
+      '端末の外に音声を送って文字起こし', 'Premiumまたは対象の紹介特典が必要', '元の動画を送る', '動画広告が表示された場合は、視聴後に文字起こしが始まります']
     : ['File Transcription Method', 'Transcribe in the Cloud', 'Try This Device First', 'Other Methods',
-      'Use Built-in Speech Recognition', 'Cloud Transcription (Separate Allowance)', 'automatically send audio or video to the cloud',
-      'may send audio off your device', 'requires Premium or a qualifying referral benefit', 'separate transcription time allowance', 'send the original video',
+      'Use Built-in Speech Recognition', 'Separate Allowance uses cloud transcription with its own time allowance', 'automatically send audio or video to the cloud',
+      'may send audio off your device', 'requires Premium or a qualifying referral benefit', 'send the original video',
       'if Texter shows a video ad for Try This Device First, transcription starts after you watch it'];
   for (const term of methodTerms) {
     if (!methodAnswer.includes(term)) errors.push(`${file}#import-service: missing "${term}"`);
@@ -165,7 +165,7 @@ function checkPricing(html, errors) {
   for (const [plan, price] of Object.entries(shown)) {
     if (!html.includes(yen(price))) errors.push(`pricing/index.html: ${plan} price ${yen(price)} not shown`);
   }
-  for (const method of ['クラウドで文字起こし', 'クラウドで文字起こし（別の利用枠）']) {
+  for (const method of ['クラウドで文字起こし', '別の利用枠']) {
     if (!html.includes(`<th scope="row">${method}</th>`)) errors.push(`pricing/index.html: missing plan row "${method}"`);
   }
 }
@@ -325,7 +325,7 @@ if (process.argv.includes('--self-test')) {
     ['FAQ store click tracking removed', 'faq/index.html', (s) => s.replaceAll("'app_store_click'", "'x'")],
     ['weekly plan back in LP JSON-LD', 'index.html', (s) => s.replace('"billingDuration": "P1M"', '"billingDuration": "P1W"')],
     ['LP feature heading renamed', 'en/index.html', (s) => s.replace('<h3>Topic map</h3>', '<h3>Topic graph</h3>')],
-    ['English LP hides the separate cloud allowance', 'en/index.html', (s) => s.replaceAll('Cloud Transcription (Separate Allowance)', 'Cloud Transcription')],
+    ['English LP hides the separate cloud allowance', 'en/index.html', (s) => s.replaceAll('Cloud transcription with Separate Allowance', 'Cloud transcription')],
     ['FAQ question edited only in HTML', 'faq/index.html', (s) => s.replace(`>${firstQ}</h3>`, '>別の質問</h3>')],
     ['FAQ shows the wrong modification date', 'en/faq/index.html', (s) => s.replace('<time datetime="', '<time datetime="wrong-')],
     ['Japanese FAQ drops the recommended method label', 'faq/index.html', (s) => s.replaceAll('クラウドで文字起こし（おすすめ）', 'クラウドで文字起こし')],
@@ -343,7 +343,7 @@ if (process.argv.includes('--self-test')) {
     ['Voice Memos steps anchor is missing', 'guides/iphone-voice-memos-vs-texter/index.html', (s) => s.replace('id="summary"', 'id="renamed-summary"')],
     ['JSON-LD broken', 'en/faq/index.html', (s) => s.replace('"@type": "FAQPage"', '"@type": "FAQPage",,')],
     ['pricing page loses a plan price', 'pricing/index.html', (s) => s.replaceAll('¥500', '¥600')],
-    ['pricing page loses a cloud method row', 'pricing/index.html', (s) => s.replaceAll('<th scope="row">クラウドで文字起こし（別の利用枠）</th>', '<th scope="row">クラウドで文字起こし</th>')],
+    ['pricing page loses a cloud method row', 'pricing/index.html', (s) => s.replaceAll('<th scope="row">別の利用枠</th>', '<th scope="row">クラウドで文字起こし</th>')],
     ['guide points at a missing asset', 'guides/ai-minutes/index.html', (s) => s.replaceAll('demo.mp4', 'gone.mp4')],
     ['speaker guide points at a missing image', 'guides/multi-speaker-meeting-minutes/index.html', (s) => s.replaceAll('speaker-labels.png', 'gone.png')],
     ['guide JSON-LD broken', 'guides/video-subtitles/index.html', (s) => s.replace('"@type": "Article"', '"@type": "Article",,')],
