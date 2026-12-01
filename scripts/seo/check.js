@@ -10,6 +10,7 @@ const { generate } = require('./build');
 
 const root = path.resolve(__dirname, '..', '..');
 const read = (rel) => fs.readFileSync(path.join(root, rel), 'utf8');
+const voiceMemosGuide = 'guides/iphone-voice-memos-vs-texter/';
 
 const decode = (s) => s.replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
 const text = (html) => decode(html.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ');
@@ -83,6 +84,10 @@ function checkFaq(file, lang, html, errors) {
   const graph = nodes(jsonLd(html, file, errors));
   const faq = graph.find((n) => n['@type'] === 'FAQPage');
   if (!faq) return errors.push(`${file}: no FAQPage`);
+  const updated = data[lang].updated;
+  if (faq.dateModified !== updated || !html.includes(`<time datetime="${updated}">${updated}</time>`)) {
+    errors.push(`${file}: visible and structured modification dates must match the ${lang} FAQ`);
+  }
   const entries = data[lang].sections.flatMap((s) => s.items);
   if (faq.mainEntity.length !== entries.length) errors.push(`${file}: ${faq.mainEntity.length} questions in JSON-LD, ${entries.length} in data`);
   const pageText = text(html);
@@ -96,6 +101,13 @@ function checkFaq(file, lang, html, errors) {
   for (const m of pageText.matchAll(/¥[\d,]+/g)) if (!known.has(m[0])) errors.push(`${file}: price ${m[0]} is not in app-facts.prices`);
   if (lang === 'en' && html.includes('¥')) errors.push(`${file}: English page shows a yen price`);
   if (lang === 'en') return;
+  const steps = `/${voiceMemosGuide}#summary`;
+  const importArticle = html.match(/<article\b[^>]*\bid="import"[^>]*>[\s\S]*?<\/article>/)?.[0] || '';
+  const importQuestion = entries.find((entry) => entry.id === 'import')?.q;
+  const importAnswer = faq.mainEntity.find((entry) => entry.name === importQuestion)?.acceptedAnswer.text || '';
+  const visibleLinks = importArticle.split(`href="${steps}"`).length - 1;
+  const structuredLinks = importAnswer.split(`href="${facts.site}${steps}"`).length - 1;
+  if (visibleLinks !== 1 || structuredLinks !== 1) errors.push(`${file}#import: expected one link to the Voice Memos steps in each answer`);
   for (const [plan, price] of Object.entries(facts.prices)) {
     const shown = PRICE_AS_SHOWN.faq[lang][plan](yen(price));
     if (!pageText.includes(shown)) errors.push(`${file}: expects "${shown}"`);
@@ -122,6 +134,9 @@ function checkPricing(html, errors) {
 }
 
 function checkSite(files, errors) {
+  if (!files[`${voiceMemosGuide}index.html`]?.includes('id="summary"')) {
+    errors.push(`${voiceMemosGuide}: missing transcription steps anchor`);
+  }
   if (!files['sitemap.xml'].includes('https://texter.work/en/interview/<')) errors.push('sitemap: missing en/interview/');
   const sitemap = files['sitemap.xml'];
   for (const m of sitemap.matchAll(/<loc>https:\/\/texter\.work\/([^<]*)<\/loc>/g)) {
@@ -274,6 +289,10 @@ if (process.argv.includes('--self-test')) {
     ['weekly plan back in LP JSON-LD', 'index.html', (s) => s.replace('"billingDuration": "P1M"', '"billingDuration": "P1W"')],
     ['LP feature heading renamed', 'en/index.html', (s) => s.replace('<h3>Topic map</h3>', '<h3>Topic graph</h3>')],
     ['FAQ question edited only in HTML', 'faq/index.html', (s) => s.replace(`>${firstQ}</h3>`, '>別の質問</h3>')],
+    ['FAQ shows the wrong modification date', 'en/faq/index.html', (s) => s.replace('<time datetime="', '<time datetime="wrong-')],
+    ['FAQ import link misses the transcription steps', 'faq/index.html', (s) => s.replace('href="/guides/iphone-voice-memos-vs-texter/#summary"', 'href="/guides/iphone-voice-memos-vs-texter/"')],
+    ['structured FAQ import link loses its fragment', 'faq/index.html', (s) => s.replace(`${facts.site}/${voiceMemosGuide}#summary`, `${facts.site}/${voiceMemosGuide}`)],
+    ['Voice Memos steps anchor is missing', 'guides/iphone-voice-memos-vs-texter/index.html', (s) => s.replace('id="summary"', 'id="renamed-summary"')],
     ['JSON-LD broken', 'en/faq/index.html', (s) => s.replace('"@type": "FAQPage"', '"@type": "FAQPage",,')],
     ['pricing page loses a plan price', 'pricing/index.html', (s) => s.replaceAll('¥500', '¥600')],
     ['guide points at a missing asset', 'guides/ai-minutes/index.html', (s) => s.replaceAll('demo.mp4', 'gone.mp4')],
