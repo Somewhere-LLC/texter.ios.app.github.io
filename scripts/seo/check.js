@@ -99,6 +99,13 @@ function checkFaq(file, lang, html, errors) {
   // Prices quoted in answers must be the ones the LP lists, each with its own period.
   const known = new Set(Object.values(facts.prices).map(yen));
   for (const m of pageText.matchAll(/¥[\d,]+/g)) if (!known.has(m[0])) errors.push(`${file}: price ${m[0]} is not in app-facts.prices`);
+  const methodAnswer = text(html.match(/<article\b[^>]*\bid="import-service"[^>]*>[\s\S]*?<\/article>/)?.[0] || '');
+  const methodTerms = lang === 'ja'
+    ? ['ファイルの文字起こし方法', 'クラウドで文字起こし（おすすめ）', 'この端末を優先', '音声認識サービスを選択', '自動でクラウドへ送る場合があります', 'インターネット接続を使う場合があります']
+    : ['File Transcription Method', 'Transcribe in the Cloud', 'Try This Device First', 'Choose Your Preferred Speech Recognition Service', 'automatically send the audio to the cloud', 'Use Built-in Speech Recognition', 'may use an internet connection'];
+  for (const term of methodTerms) {
+    if (!methodAnswer.includes(term)) errors.push(`${file}#import-service: missing "${term}"`);
+  }
   if (lang === 'en' && html.includes('¥')) errors.push(`${file}: English page shows a yen price`);
   if (lang === 'en') return;
   const steps = `/${voiceMemosGuide}#summary`;
@@ -124,6 +131,10 @@ function checkGuide(rel, html, errors) {
     if (!fs.existsSync(path.join(root, m[1]))) errors.push(`${rel}: missing asset ${m[1]}`);
   }
   if (html.includes('__VIDEO__')) errors.push(`${rel}: video placeholder left in the page`);
+  if (rel === 'guides/iphone-offline-transcription/index.html') {
+    const fallback = text(html.match(/<section\b[^>]*\bid="fallback"[^>]*>[\s\S]*?<\/section>/)?.[0] || '');
+    if (!fallback.includes('自動でクラウドへ送る場合があります')) errors.push(`${rel}#fallback: missing automatic audio upload disclosure`);
+  }
 }
 
 function checkPricing(html, errors) {
@@ -290,6 +301,10 @@ if (process.argv.includes('--self-test')) {
     ['LP feature heading renamed', 'en/index.html', (s) => s.replace('<h3>Topic map</h3>', '<h3>Topic graph</h3>')],
     ['FAQ question edited only in HTML', 'faq/index.html', (s) => s.replace(`>${firstQ}</h3>`, '>別の質問</h3>')],
     ['FAQ shows the wrong modification date', 'en/faq/index.html', (s) => s.replace('<time datetime="', '<time datetime="wrong-')],
+    ['Japanese FAQ drops the previous iOS label', 'faq/index.html', (s) => s.replaceAll('音声認識サービスを選択', '旧設定')],
+    ['English FAQ drops automatic audio upload', 'en/faq/index.html', (s) => s.replaceAll('automatically send the audio to the cloud', 'stop transcription')],
+    ['English FAQ drops the built-in method network caveat', 'en/faq/index.html', (s) => s.replaceAll('may use an internet connection', 'always runs offline')],
+    ['on-device guide hides automatic audio upload', 'guides/iphone-offline-transcription/index.html', (s) => s.replaceAll('自動でクラウドへ送る場合があります', '文字起こしできない場合があります')],
     ['FAQ import link misses the transcription steps', 'faq/index.html', (s) => s.replace('href="/guides/iphone-voice-memos-vs-texter/#summary"', 'href="/guides/iphone-voice-memos-vs-texter/"')],
     ['structured FAQ import link loses its fragment', 'faq/index.html', (s) => s.replace(`${facts.site}/${voiceMemosGuide}#summary`, `${facts.site}/${voiceMemosGuide}`)],
     ['Voice Memos steps anchor is missing', 'guides/iphone-voice-memos-vs-texter/index.html', (s) => s.replace('id="summary"', 'id="renamed-summary"')],

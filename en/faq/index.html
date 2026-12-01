@@ -49,7 +49,7 @@
       "url": "https://texter.work/en/faq/",
       "name": "FAQ | Texter - AI transcription & meeting notes app",
       "inLanguage": "en",
-      "dateModified": "2026-11-26",
+      "dateModified": "2026-12-01",
       "isPartOf": {
         "@id": "https://texter.work/#website"
       },
@@ -174,10 +174,10 @@
         },
         {
           "@type": "Question",
-          "name": "How do I choose the transcription service?",
+          "name": "How do I choose how Texter transcribes files?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "\u003cp>Go to Settings → Import Files → Choose Your Preferred Speech Recognition Service.\u003c/p>\u003cul>\u003cli>Default: uses Apple speech recognition\u003c/li>\u003cli>SpeechAnalyzer: runs on the device (iOS 26 or later)\u003c/li>\u003cli>Whisper(OpenAI): runs on a server\u003c/li>\u003cli>Amazon Transcribe: runs on a server (Premium)\u003c/li>\u003c/ul>\u003cp>“Default” is the name of an option, not the initial setting. Until you change it, a server-based service is selected, so your audio is sent off the device.\u003c/p>"
+            "text": "\u003cp>Open Settings → Import Files → File Transcription Method. Older versions show “Choose Your Preferred Speech Recognition Service”.\u003c/p>\u003cul>\u003cli>\u003cstrong>Transcribe in the Cloud\u003c/strong> is recommended and selected initially. Texter sends your audio over the internet for transcription. In older versions, choose “Whisper(OpenAI)”.\u003c/li>\u003cli>\u003cstrong>Try This Device First\u003c/strong> starts transcription locally on supported devices running iOS 26 or later. If that fails, Texter may automatically send the audio to the cloud. In older versions, choose “SpeechAnalyzer”.\u003c/li>\u003c/ul>\u003cp>Under Other Methods, Use Built-in Speech Recognition (formerly “Default”) may use an internet connection. Cloud Transcription (Separate Allowance), formerly “Amazon Transcribe”, is available with Premium.\u003c/p>"
           }
         },
         {
@@ -185,7 +185,7 @@
           "name": "My audio is transcribed in the wrong language.",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "\u003cp>Go to Settings → Import Files → Choose Your Preferred Speech Recognition Service, set the Whisper Recognition Language, and import again. If the problem continues, contact us and tell us about the audio quality and how you imported it.\u003c/p>"
+            "text": "\u003cp>Open Settings → Import Files → File Transcription Method. Choose Transcribe in the Cloud to reveal Recognition Language. Set it to the language spoken in the audio, then import again. In older versions, open Choose Your Preferred Speech Recognition Service and choose Whisper to show the recognition language setting. If the problem continues, tell us about the audio quality and how you imported it.\u003c/p>"
           }
         },
         {
@@ -592,7 +592,7 @@ footer p{margin:12px 0 0}
   <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/en/">Texter</a></li><li aria-current="page">FAQ</li></ol></nav>
   <h1>Frequently asked questions</h1>
   <p class="intro">Answers to common questions about Texter, the AI transcription and meeting notes app. Step-by-step instructions follow the feature overview. The steps describe the iPhone app.</p>
-  <p class="meta">Last updated <time datetime="2026-11-26">2026-11-26</time></p>
+  <p class="meta">Last updated <time datetime="2026-12-01">2026-12-01</time></p>
   <nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">Contents</h2><ul><li><a href="#start">Getting started</a></li><li><a href="#voice">Recording and live transcription</a></li><li><a href="#files">Transcribing files</a></li><li><a href="#speakers">Speakers, languages, and translation</a></li><li><a href="#image">Images and PDFs</a></li><li><a href="#ai">Summaries, tasks, and AI chat</a></li><li><a href="#manage">Managing and sharing notes</a></li><li><a href="#premium">Pricing, Premium, and billing</a></li><li><a href="#privacy">Privacy and your data</a></li><li><a href="#support">Troubleshooting and contact</a></li></ul></nav>
 
     <section class="sec" id="start" aria-labelledby="start-h">
@@ -664,12 +664,12 @@ footer p{margin:12px 0 0}
         <div class="a"><p>If you cannot see Texter in the share sheet, swipe left on the row of apps and tap More. If Texter is missing there too, <a href="#import">select the audio file from Texter’s settings</a>. If the audio is in another app, save it to Files first.</p><p>Audio shared to Texter may appear in the List tab under the title Imported Audio. If processing has ended and the transcript is empty, play the audio in the note. If it plays, use Redo to try transcribing it again.</p><p>If the audio in the note shows a duration of zero seconds, check whether the original plays in the Files app. If the original plays, try importing it again from Texter’s settings. If it does not play, download it again or ask the sender for the original file.</p><p>If you see a message about a limit, check the <a href="#import-limit">import limits</a>.</p></div>
       </article>
       <article class="qa" id="import-service">
-        <h3>How do I choose the transcription service?</h3>
-        <div class="a"><p>Go to Settings → Import Files → Choose Your Preferred Speech Recognition Service.</p><ul><li>Default: uses Apple speech recognition</li><li>SpeechAnalyzer: runs on the device (iOS 26 or later)</li><li>Whisper(OpenAI): runs on a server</li><li>Amazon Transcribe: runs on a server (Premium)</li></ul><p>“Default” is the name of an option, not the initial setting. Until you change it, a server-based service is selected, so your audio is sent off the device.</p></div>
+        <h3>How do I choose how Texter transcribes files?</h3>
+        <div class="a"><p>Open Settings → Import Files → File Transcription Method. Older versions show “Choose Your Preferred Speech Recognition Service”.</p><ul><li><strong>Transcribe in the Cloud</strong> is recommended and selected initially. Texter sends your audio over the internet for transcription. In older versions, choose “Whisper(OpenAI)”.</li><li><strong>Try This Device First</strong> starts transcription locally on supported devices running iOS 26 or later. If that fails, Texter may automatically send the audio to the cloud. In older versions, choose “SpeechAnalyzer”.</li></ul><p>Under Other Methods, Use Built-in Speech Recognition (formerly “Default”) may use an internet connection. Cloud Transcription (Separate Allowance), formerly “Amazon Transcribe”, is available with Premium.</p></div>
       </article>
       <article class="qa" id="wrong-language">
         <h3>My audio is transcribed in the wrong language.</h3>
-        <div class="a"><p>Go to Settings → Import Files → Choose Your Preferred Speech Recognition Service, set the Whisper Recognition Language, and import again. If the problem continues, contact us and tell us about the audio quality and how you imported it.</p></div>
+        <div class="a"><p>Open Settings → Import Files → File Transcription Method. Choose Transcribe in the Cloud to reveal Recognition Language. Set it to the language spoken in the audio, then import again. In older versions, open Choose Your Preferred Speech Recognition Service and choose Whisper to show the recognition language setting. If the problem continues, tell us about the audio quality and how you imported it.</p></div>
       </article>
       <article class="qa" id="cloud-link">
         <h3>Can I import from a cloud share link?</h3>
