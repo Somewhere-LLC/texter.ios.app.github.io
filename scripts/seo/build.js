@@ -119,6 +119,7 @@ const absolutize = (html) => html.replace(/href="\//g, `href="${SITE}/`);
 
 function render(lang) {
   const t = data[lang];
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(t.updated)) throw new Error(`FAQ ${lang}: updated must be YYYY-MM-DD`);
   const other = lang === 'ja' ? 'en' : 'ja';
   const url = `${SITE}${t.path}`;
   const altUrl = (l) => `${SITE}${data[l].path}`;
