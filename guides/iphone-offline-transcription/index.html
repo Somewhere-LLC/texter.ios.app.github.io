@@ -189,36 +189,34 @@ footer p{margin:12px 0 0}
 <p class="meta">確認日 <time datetime="2026-11-05">2026-11-05</time></p>
 <nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">目次</h2><ul><li><a href="#summary">結論</a></li><li><a href="#steps">端末内の処理を優先する手順</a></li><li><a href="#map">処理ごとの送信先</a></li><li><a href="#fallback">音声を自動でクラウドへ送る場合</a></li><li><a href="#storage">保存先と、外へ出る操作</a></li><li><a href="#not-suited">向いていない場面</a></li><li><a href="#next">関連するページ</a></li><li><a href="#method">確認の範囲</a></li></ul></nav>
 <section class="sec" id="summary" aria-labelledby="summary-h"><h2 id="summary-h">結論</h2>
-      <p>音声ファイルをまず端末内で文字起こしするには、「この端末を優先」（以前の版ではSpeechAnalyzer）を選びます。初期設定の「クラウドで文字起こし」（以前の版ではWhisper）は、音声をクラウドへ送ります。</p>
+      <p>音声ファイルをまず端末内で文字起こしするには、「この端末を優先」を選んでください。初期設定の「クラウドで文字起こし」は、音声をクラウドへ送ります。</p>
       <p>端末内で済むのは、この文字起こしと、いくつかの補助機能だけです。日本語の録音中の文字起こしは、クラウドのエンジンを使います。話者識別はクラウド処理です。要約と日本語のAIチャットは、確認したコードではクラウドのAIサービスへテキストを送ります。</p>
       <p>音声を外部へ送れない録音では、<a href="#fallback">クラウドへ自動で送る場合</a>を取り込み前に確認してください。</p></section>
 <section class="sec" id="steps" aria-labelledby="steps-h"><h2 id="steps-h">端末内の処理を優先する手順</h2>
       <ol class="steps">
         <li><h3>iOSの版を確かめる</h3><p>「この端末を優先」が表示されるのはiOS 26以降です。対応する機種と音声の言語で使えます。</p></li>
-        <li><h3>「ファイルの文字起こし方法」を開く</h3><p>Texterの「設定」→「ファイルをインポート」→「ファイルの文字起こし方法」（以前の版では「音声認識サービスを選択」）を開きます。</p></li>
-        <li><h3>「この端末を優先」を選ぶ</h3><p>以前の版ではSpeechAnalyzerを選びます。初回に言語データを端末へダウンロードするときは、通信が必要です。</p><p>「その他の方法」にある「端末の標準機能で文字起こし」（以前の版ではDefault）は、インターネット接続を使う場合があります。</p></li>
+        <li><h3>「ファイルの文字起こし方法」を開く</h3><p>Texterの「設定」→「ファイルをインポート」→「ファイルの文字起こし方法」を開きます。</p></li>
+        <li><h3>「この端末を優先」を選ぶ</h3><p>初回に言語データを端末へダウンロードするときは、通信が必要です。</p><p>「その他の方法」の「端末の標準機能で文字起こし」では、端末の外に音声を送る場合があります。</p></li>
         <li><h3>言語を選ぶ</h3><p>「この端末を優先」の欄の下で、文字起こしする言語を選びます。選ばなかった場合の言語は、端末の言語に近いものです。対応する言語が見つからないと、クラウドへ自動で切り替わる場合があります。</p></li>
-        <li><h3>音声ファイルを取り込む</h3><p>「設定」→「ファイルをインポート」→「音声ファイルをインポート」でファイルを選びます。無料版では、取り込みの前に動画広告が表示されます。</p></li>
-      </ol>
-      <p>下の画像は、2026-11-13にiPhoneのSimulatorで撮影した旧画面（開発版2.11.74）です。</p>
-      <figure class="shot"><a href="/assets/guides/offline/01-service.webp"><img src="/assets/guides/offline/01-service.webp" alt="旧版の「音声認識サービスを選択」でSpeechAnalyzerにチェックが付いている画面" width="600" height="1304" loading="lazy" decoding="async"></a><figcaption>旧画面：端末内の処理を優先する方式を選んだ状態</figcaption></figure><figure class="shot"><a href="/assets/guides/offline/02-language.webp"><img src="/assets/guides/offline/02-language.webp" alt="旧版の「音声認識言語」の画面で「自動検出」にチェックが付いている" width="600" height="1304" loading="lazy" decoding="async"></a><figcaption>旧画面：言語を選ぶ画面</figcaption></figure></section><aside class="cta inline" aria-label="アプリで試す"><div class="row"><a class="btn btn-solid" href="https://apps.apple.com/jp/app/id1482592304?pt=489812&amp;ct=guide-offline-after-steps&amp;mt=8" target="_blank" rel="noopener noreferrer" data-cta="guide-offline-after-steps" data-store="app_store">iPhoneで端末内の文字起こしを試す（App Store）</a></div></aside>
+        <li><h3>音声ファイルを取り込む</h3><p>「設定」→「ファイルをインポート」→「音声ファイルをインポート」でファイルを選んでください。無料プランでは、広告の視聴が必要な場合があります。</p></li>
+      </ol></section><aside class="cta inline" aria-label="アプリで試す"><div class="row"><a class="btn btn-solid" href="https://apps.apple.com/jp/app/id1482592304?pt=489812&amp;ct=guide-offline-after-steps&amp;mt=8" target="_blank" rel="noopener noreferrer" data-cta="guide-offline-after-steps" data-store="app_store">iPhoneで端末内の文字起こしを試す（App Store）</a></div></aside>
 <section class="sec" id="map" aria-labelledby="map-h"><h2 id="map-h">処理ごとの送信先</h2>
       <div class="scroll"><table class="compare"><thead><tr><th scope="col">処理</th><th scope="col">端末内で済む条件</th><th scope="col">通信が要る場合</th></tr></thead><tbody>
-        <tr><th scope="row">音声ファイルの文字起こし（取り込み）</th><td>「この端末を優先」で、端末内の処理が完了した場合。初回は言語データのダウンロードに通信が要る</td><td>「クラウドで文字起こし」と「クラウドで文字起こし（別の利用枠）」は音声をサーバーへ送る。端末内で処理できない場合も自動で送ることがある</td></tr>
+        <tr><th scope="row">音声ファイルの文字起こし（取り込み）</th><td>「この端末を優先」で、端末内の処理が完了した場合。初回は言語データのダウンロードに通信が要る</td><td>「クラウドで文字起こし」と「クラウドで文字起こし（別の利用枠）」は音声をサーバーへ送る。端末の標準機能を選んだ場合や、端末内で処理できない場合も送ることがある</td></tr>
         <tr><th scope="row">録音中の文字起こし</th><td>日本語、英語、中国語、韓国語では、端末内で済む方式はない。ほかの言語はAppleの音声認識を使い、端末が対応していて、ネットワークに接続できない状態のときだけ、端末内の認識を指定する</td><td>日本語、英語、中国語、韓国語は、クラウドの音声認識へ音声を送る。使うクラウドの音声認識は、サーバーの設定などで決まり、利用者は選べない。ほかの言語でも、接続できる状態では端末内の認識を指定しないので、Appleのサーバーが使われる場合がある</td></tr>
-        <tr><th scope="row">Apple Watchの録音の文字起こし（2.11.80で確認）</th><td>iOS 26以降で、Apple Intelligenceに対応しているiPhoneで「この端末を優先」を選んだ場合。iPhoneとWatchのTexterが2.11.80以降なら、何時間でも録音して文字にできる。無料で使える分も使わない。対応していないiPhoneや言語では、文字起こしが始まらないまま進まない。無料版は、ノート一覧の「広告を見てこの録音を文字起こし」を押すと始まる</td><td>初期設定の「クラウドで文字起こし」は、音声をインターネット経由で送り、ファイルの文字起こしの無料枠を使う。Watchの録音では「端末の標準機能で文字起こし」（旧Default）を選んでいても同じ。1ファイルの長さと容量に上限があり、超えた録音は文字にされない。iOS 26より前のiPhoneや、端末内の処理に対応していないiPhoneでは、長い録音を文字にできないことがある</td></tr>
+        <tr><th scope="row">Apple Watchの録音の文字起こし（2.11.80で確認）</th><td>iOS 26以降で、Apple Intelligenceに対応しているiPhoneで「この端末を優先」を選んだ場合。iPhoneとWatchのTexterが2.11.80以降なら、何時間でも録音して文字にできる。無料で使える分も使わない。対応していないiPhoneや言語では、文字起こしが始まらないまま進まない。無料版は、ノート一覧の「広告を見てこの録音を文字起こし」を押すと始まる</td><td>初期設定の「クラウドで文字起こし」は、音声をインターネット経由で送り、ファイルの文字起こしの無料枠を使う。Watchの録音では「端末の標準機能で文字起こし」を選んでいても同じ。1ファイルの長さと容量に上限があり、超えた録音は文字にされない。iOS 26より前のiPhoneや、端末内の処理に対応していないiPhoneでは、長い録音を文字にできないことがある</td></tr>
         <tr><th scope="row">タイトルの自動生成</th><td>iOS 26以降で、端末内のAIモデルが使える端末では、端末内だけで作る</td><td>端末内のAIモデルが使えないと、自動のタイトルは付かず、既定の名前のままになる。クラウドへの切り替えはない</td></tr>
         <tr><th scope="row">要約</th><td>端末内で処理する経路は、確認したコードにはなかった</td><td>クラウドのAIサービスへテキストを送る</td></tr>
         <tr><th scope="row">内容まとめ、やること</th><td>端末内のAIモデルを先に試す設定はあるが、確認したコードでは既定でオフ</td><td>既定では、クラウドのAIサービスへテキストを送る</td></tr>
         <tr><th scope="row">AIチャット</th><td>アプリの表示言語が日本語以外で、ツールを使わない短いノートなど、一部の条件では端末内</td><td>アプリの表示言語が日本語のときと、ノートの検索などのツールを使う会話は、クラウドのAIサービスへテキストを送る。「思い出す」の経路は、個別には確認していない</td></tr>
-        <tr><th scope="row">音声入力キーボード</th><td>iOS 26以降では、クラウドの認識が失敗した入力だけを、端末内のSpeechAnalyzerで文字にする</td><td>確定する文字は、クラウドの音声認識で作る。どの方式を使うかは、サーバーの設定で変わる</td></tr>
+        <tr><th scope="row">音声入力キーボード</th><td>iOS 26以降では、クラウドの認識が失敗した入力だけを端末内で文字にする</td><td>確定する文字は、クラウドの音声認識で作る。どの方式を使うかは、サーバーの設定で変わる</td></tr>
         <tr><th scope="row">AI文字起こし整形（設定でオンにしたとき）</th><td>端末内のAIモデルが使える端末では、端末内で処理する</td><td>使えない端末では、クラウドへ送る場合がある</td></tr>
         <tr><th scope="row">話者識別</th><td>端末内の方式は確認できなかった</td><td>クラウドで処理する</td></tr>
         <tr><th scope="row">録音中の翻訳</th><td>Appleの翻訳機能で処理する。言語パックのダウンロードが要る</td><td>翻訳画面のDeepLとGoogleはクラウド。「Google Offline」だけが端末内。翻訳画面の音声入力は、接続中ならAppleのサーバーで認識される場合がある</td></tr>
       </tbody></table></div>
       <p class="note">この表は、アプリのコード（バージョン2.11.71）で確認した既定の動きです。Apple Watchの録音の行だけは、バージョン2.11.80で確認しました。サーバーから配信される設定で変わる場合があります。</p></section>
 <section class="sec" id="fallback" aria-labelledby="fallback-h"><h2 id="fallback-h">音声を自動でクラウドへ送る場合</h2>
-      <p>「この端末を優先」で取り込んだファイルも、端末内で処理できないときは、音声を自動でクラウドへ送る場合があります。切り替え前に音声の送信を確認する画面はありません。</p>
+      <p>「この端末を優先」で取り込んだファイルも、端末内で処理できないときは、音声や元の動画を自動でクラウドへ送る場合があります。切り替え前に送信を確認する画面はありません。</p>
       <p>言語データの準備に失敗したときや、文字起こしの途中でエラーが起きたときに切り替わることがあります。Apple Watchの録音では、対応していないiPhoneや言語だと文字起こしが始まらない場合があります。そのときの操作は、<a href="/guides/apple-watch-recording-transcription/#trouble">Apple Watchガイドの対処方法</a>をご覧ください。</p></section>
 <section class="sec" id="storage" aria-labelledby="storage-h"><h2 id="storage-h">保存先と、外へ出る操作</h2>
       <ul>
@@ -229,7 +227,7 @@ footer p{margin:12px 0 0}
 <section class="sec" id="not-suited" aria-labelledby="not-suited-h"><h2 id="not-suited-h">向いていない場面</h2>
       <ul>
         <li>通信できない場所で、話者識別、要約、日本語のAIチャットを使いたい場合</li>
-        <li>どの音声も例外なく端末の外へ出さない、という保証が必要な場合。SpeechAnalyzerが失敗したときの切り替えがあり、通信の中身も実機で観測していないためです</li>
+        <li>どの音声も例外なく端末の外へ出さない、という保証が必要な場合。端末内で処理できないときの切り替えがあり、通信の中身も実機で観測していないためです</li>
         <li>iOS 26より前のiPhoneで、端末内の文字起こしを使いたい場合</li>
       </ul></section>
 <section class="sec" id="next" aria-labelledby="next-h"><h2 id="next-h">関連するページ</h2><p>料金と上限は<a href="/pricing/">料金と利用条件</a>、データの扱いは<a href="/faq/#data-sent">よくある質問</a>をご覧ください。標準のボイスメモとの使い分けは<a href="/guides/iphone-voice-memos-vs-texter/">ボイスメモとTexterの違い</a>で説明しています。Apple Watchの録音の流れは、<a href="/guides/apple-watch-recording-transcription/">Apple Watchで長時間録音して文字起こしする方法</a>をご覧ください。</p><p>録音から文字起こし、発言の確認までの流れは<a href="/interview/">取材・インタビューでの使い方</a>をご覧ください。クラウド方式の文字起こしや要約・AIチャットでは、処理のためにデータを外部サービスへ送ります。</p></section>
@@ -237,8 +235,8 @@ footer p{margin:12px 0 0}
       <dl class="facts">
         <dt>確認した人</dt><dd>Texter運営</dd>
         <dt>確認日</dt><dd>2026-11-05</dd>
-        <dt>確認したもの</dt><dd>iPhone版Texter（バージョン2.11.71）のソースコードと、日本語の画面の文言です。手順3と4の画面は、2026-11-13に、Simulatorで動かした開発版（バージョン2.11.74）で撮りました。</dd>
-        <dt>確認していないこと</dt><dd>実機での通信の観測、機内モードでの動作、SpeechAnalyzerが失敗したときの切り替えの再現、サーバーから配信される設定の本番の値、使えるiPhoneの機種と言語の一覧です。</dd>
+        <dt>確認したもの</dt><dd>iPhone版Texterの処理はバージョン2.11.71のコードで確認しました。手順には公開する版の日本語の画面名を使っています。</dd>
+        <dt>確認していないこと</dt><dd>実機での通信の観測、機内モードでの動作、端末内で処理できなかった場合の切り替えの再現、使えるiPhoneの機種と言語の一覧です。</dd>
       </dl></details></section>
 <section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Texterで試す</h2><p>Texterは、録音や音声ファイルから文字起こし、要約、やることの抽出までを行うアプリです。この手順はiPhone版のものです。無料で始められます。iPhone版の無料版では、手元の録音を取り込むと、目安として音声60分以上を文字にできます（この枠は、毎月は戻りません）。その場で録音しながらの文字起こしは1回3分、1日15分まで、要約は1日3回までです。処理の前に広告が表示される場合があります。条件は<a href="/pricing/">料金と利用条件</a>で確認できます。</p><div class="row"><a class="btn btn-solid" href="https://apps.apple.com/jp/app/id1482592304?pt=489812&amp;ct=guide-offline-end&amp;mt=8" target="_blank" rel="noopener noreferrer" data-cta="guide-offline-end" data-store="app_store">iPhoneで端末内の文字起こしを試す（App Store）</a></div></section>
 </main>

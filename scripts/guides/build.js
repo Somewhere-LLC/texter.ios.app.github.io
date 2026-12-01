@@ -310,7 +310,7 @@ function renderPricing() {
         name: p.title,
         description: p.description,
         inLanguage: 'ja',
-        dateModified: pricing.CHECKED,
+        dateModified: p.modified,
         isPartOf: { '@id': SITE_ID },
         about: { '@id': `${SITE}/#app` },
         publisher: { '@id': ORG_ID },

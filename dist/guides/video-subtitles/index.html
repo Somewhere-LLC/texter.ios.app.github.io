@@ -266,13 +266,13 @@ footer p{margin:12px 0 0}
       </ul></section>
 <section class="sec" id="data" aria-labelledby="data-h"><h2 id="data-h">字幕を映像に入れたいときと、データの扱い</h2>
       <p>字幕を映像に入れた動画を書き出すには、<a href="/guides/iphone-subtitled-video/">字幕付き動画のガイド</a>をご覧ください。</p>
-      <p>初期設定の「クラウドで文字起こし」（以前の版ではWhisper）では、音声を外部へ送ります。iOS 26以降では「この端末を優先」も選べますが、端末内で処理できない場合は自動で音声を送ることがあります。使う<a href="/faq/#import-service">文字起こし方法</a>によっては、SRTの項目が非表示です。<a href="/faq/#data-sent">データの扱い</a>と<a href="/pricing/">料金と上限</a>をご確認ください。</p></section>
+      <p>初期設定の「クラウドで文字起こし」は音声を外部へ送り、元の動画を送る場合もあります。iOS 26以降では「この端末を優先」も選択できますが、端末内で処理できない場合は音声や動画が自動でクラウドに送られることもあります。使う<a href="/faq/#import-service">文字起こし方法</a>によっては、SRTの項目が非表示です。<a href="/faq/#data-sent">データの扱い</a>と<a href="/pricing/">料金と上限</a>をご確認ください。</p></section>
 <section class="sec" id="method" aria-labelledby="method-h"><h2 id="method-h">検証の条件</h2><details class="raw"><summary>開いて読む</summary>
       <dl class="facts">
         <dt>検証した人</dt><dd>Texter運営</dd>
         <dt>検証日</dt><dd>2026-10-31</dd>
         <dt>環境</dt><dd>iPhone 17 ProのSimulator（iOS 26.5）で動かした開発版のTexter（バージョン2.11.68）。開発用の表示は、画像と動画でぼかすか隠しています。初回の説明画面は事前に飛ばしました。製品版の見え方とは細部が異なる場合があります。</dd>
-        <dt>動画</dt><dd>動画生成サービスRenoiseで作った、15秒の日本語の動画です。雑音はありません。音声認識はアプリの既定のWhisperです。実際に撮影した動画では、結果が異なる場合があります。</dd>
+        <dt>動画</dt><dd>動画生成サービスRenoiseで作った、15秒の日本語の動画です。雑音はありません。音声認識はアプリの初期設定のクラウド方式です。実際に撮影した動画では、結果が異なる場合があります。</dd>
         <dt>時刻の測定</dt><dd>ffmpegのsilencedetect（-35dB、0.25秒以上）で無音の区間を検出し、SRTの時刻と比べました。</dd>
         <dt>掲載したSRT</dt><dd>アプリが書き出したファイルをそのまま掲載しました。</dd>
         <dt>YouTubeでの確認</dt><dd>2026-11-12に、ウェブ版のYouTube Studio（パソコンのChrome）で行いました。動画は非公開の設定です。再生画面の字幕は、動画の持ち主としてログインした状態で確かめました。</dd>
