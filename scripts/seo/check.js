@@ -106,10 +106,11 @@ function checkFaq(file, lang, html, errors) {
   const methodTerms = lang === 'ja'
     ? ['ファイルの文字起こし方法', 'クラウドで文字起こし（おすすめ）', 'この端末を優先', 'その他の方法',
       '端末の標準機能で文字起こし', 'クラウドで文字起こし（別の利用枠）', '音声や動画を自動でクラウドへ送る',
-      '端末の外に音声を送って文字起こし', '有料プランか紹介特典が必要', '専用の文字起こし時間', '元の動画を送る', '広告の視聴']
+      '端末の外に音声を送って文字起こし', 'Premiumまたは対象の紹介特典が必要', '専用の文字起こし時間', '元の動画を送る', '動画広告が表示された場合は、視聴後に文字起こしが始まります']
     : ['File Transcription Method', 'Transcribe in the Cloud', 'Try This Device First', 'Other Methods',
       'Use Built-in Speech Recognition', 'Cloud Transcription (Separate Allowance)', 'automatically send audio or video to the cloud',
-      'may send audio off your device', 'requires a paid plan or a referral benefit', 'separate transcription time allowance', 'send the original video', 'watch an ad'];
+      'may send audio off your device', 'requires Premium or a qualifying referral benefit', 'separate transcription time allowance', 'send the original video',
+      'if Texter shows a video ad for Try This Device First, transcription starts after you watch it'];
   for (const term of methodTerms) {
     if (!methodAnswer.includes(term)) errors.push(`${file}#import-service: missing "${term}"`);
   }
@@ -118,6 +119,15 @@ function checkFaq(file, lang, html, errors) {
   if (!languageAnswer.includes(deviceLanguagePath)) errors.push(`${file}#wrong-language: missing on-device language setting`);
   const oldLabel = lang === 'ja' ? '音声認識サービスを選択' : 'Choose Your Preferred Speech Recognition Service';
   if (pageText.includes(oldLabel)) errors.push(`${file}: retired transcription method label`);
+  const privacyArticle = html.match(/<article\b[^>]*\bid="data-sent"[^>]*>[\s\S]*?<\/article>/)?.[0] || '';
+  const privacyQuestion = entries.find((entry) => entry.id === 'data-sent')?.q;
+  const privacyAnswer = faq.mainEntity.find((entry) => entry.name === privacyQuestion)?.acceptedAnswer.text || '';
+  const methodAnchor = '#import-service';
+  const target = `${facts.site}${data[lang].path}${methodAnchor}`;
+  if (!html.includes('id="import-service"') || privacyArticle.split(`href="${methodAnchor}"`).length !== 2
+      || privacyAnswer.split(`href="${target}"`).length !== 2 || privacyAnswer.includes(`href="${methodAnchor}"`)) {
+    errors.push(`${file}#data-sent: expected one link to the locale's transcription method answer in each format`);
+  }
   if (lang === 'en' && html.includes('¥')) errors.push(`${file}: English page shows a yen price`);
   if (lang === 'en') return;
   const steps = `/${voiceMemosGuide}#summary`;
@@ -322,6 +332,9 @@ if (process.argv.includes('--self-test')) {
     ['Japanese FAQ shows the retired method screen label', 'faq/index.html', (s) => s.replaceAll('ファイルの文字起こし方法', '音声認識サービスを選択')],
     ['English FAQ drops automatic upload', 'en/faq/index.html', (s) => s.replaceAll('automatically send audio or video to the cloud', 'stop transcription')],
     ['English FAQ drops the built-in method upload caveat', 'en/faq/index.html', (s) => s.replaceAll('may send audio off your device', 'always runs offline')],
+    ['English FAQ drops the video ad condition', 'en/faq/index.html', (s) => s.replaceAll('if Texter shows a video ad for Try This Device First, transcription starts after you watch it', 'on-device transcription begins without an ad')],
+    ['Japanese privacy FAQ loses its same-page link', 'faq/index.html', (s) => s.replace('href="#import-service">ファイルの文字起こし方法', 'href="#files">ファイルの文字起こし方法')],
+    ['English privacy FAQ has a relative structured link', 'en/faq/index.html', (s) => s.replace(`${facts.site}/en/faq/#import-service`, '#import-service')],
     ['English FAQ drops the on-device language setting', 'en/faq/index.html', (s) => s.replaceAll('If you use Try This Device First, open Speech Recognition Languages.', '')],
     ['on-device guide shows a retired screenshot', 'guides/iphone-offline-transcription/index.html', (s) => s.replace('</main>', '<img src="/assets/guides/offline/01-service.webp"></main>')],
     ['on-device guide hides automatic audio upload', 'guides/iphone-offline-transcription/index.html', (s) => s.replaceAll('自動でクラウドへ送る場合があります', '文字起こしできない場合があります')],
