@@ -336,7 +336,7 @@ if (process.argv.includes('--self-test')) {
     ['Japanese privacy FAQ loses its same-page link', 'faq/index.html', (s) => s.replace('href="#import-service">ファイルの文字起こし方法', 'href="#files">ファイルの文字起こし方法')],
     ['English privacy FAQ has a relative structured link', 'en/faq/index.html', (s) => s.replace(`${facts.site}/en/faq/#import-service`, '#import-service')],
     ['English FAQ drops the on-device language setting', 'en/faq/index.html', (s) => s.replaceAll('If you use Try This Device First, open Speech Recognition Languages.', '')],
-    ['on-device guide shows a retired screenshot', 'guides/iphone-offline-transcription/index.html', (s) => s.replace('</main>', '<img src="/assets/guides/offline/01-service.webp"></main>')],
+    ['on-device guide shows a retired screenshot', 'guides/iphone-offline-transcription/index.html', (s) => s.replace('</main>', '<img src="/assets/guides/offline/02-language.webp"></main>')],
     ['on-device guide hides automatic audio upload', 'guides/iphone-offline-transcription/index.html', (s) => s.replaceAll('自動でクラウドへ送る場合があります', '文字起こしできない場合があります')],
     ['FAQ import link misses the transcription steps', 'faq/index.html', (s) => s.replace('href="/guides/iphone-voice-memos-vs-texter/#summary"', 'href="/guides/iphone-voice-memos-vs-texter/"')],
     ['structured FAQ import link loses its fragment', 'faq/index.html', (s) => s.replace(`${facts.site}/${voiceMemosGuide}#summary`, `${facts.site}/${voiceMemosGuide}`)],
