@@ -115,7 +115,7 @@ function injectLp(lang) {
 }
 
 // JSON-LD can be read away from the page, so links inside answers must be absolute.
-const absolutize = (html) => html.replace(/href="\//g, `href="${SITE}/`);
+const absolutize = (html, url) => html.replace(/href="([/#][^"]*)"/g, (_, href) => `href="${new URL(href, url).href}"`);
 
 function render(lang) {
   const t = data[lang];
@@ -145,7 +145,7 @@ function render(lang) {
         mainEntity: entries.map((q) => ({
           '@type': 'Question',
           name: q.q,
-          acceptedAnswer: { '@type': 'Answer', text: absolutize(q.a) },
+          acceptedAnswer: { '@type': 'Answer', text: absolutize(q.a, url) },
         })),
       },
       {

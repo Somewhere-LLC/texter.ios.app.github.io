@@ -41,6 +41,9 @@ function checkLp(file, lang, html, errors) {
   // App Store links carry the campaign (pt/ct) so App Store Connect can split downloads by page.
   for (const m of html.matchAll(/href="(https:\/\/apps\.apple\.com[^"]*)"/g)) if (!/[?]pt=\d+&amp;ct=[a-z0-9-]+&amp;mt=8$/.test(m[1])) errors.push(`${file}: App Store link without campaign (pt/ct): ${m[1]}`);
   if (!html.includes("'app_store_click'")) errors.push(`${file}: store clicks are not sent to GA4 (app_store_click)`);
+  const separateMethod = lang === 'ja' ? '「別の利用枠」のクラウド文字起こし' : 'Cloud transcription with Separate Allowance';
+  const separatePlanItem = (html.match(/<li\b[^>]*>[\s\S]*?<\/li>/g) || []).find((item) => item.includes('id="awsHours"')) || '';
+  if (!text(separatePlanItem).includes(separateMethod)) errors.push(`${file}: missing separate cloud allowance label`);
   const graph = nodes(jsonLd(html, file, errors));
   const app = graph.find((n) => n['@type'] === 'SoftwareApplication');
   if (!app) return errors.push(`${file}: no SoftwareApplication`);
@@ -99,6 +102,32 @@ function checkFaq(file, lang, html, errors) {
   // Prices quoted in answers must be the ones the LP lists, each with its own period.
   const known = new Set(Object.values(facts.prices).map(yen));
   for (const m of pageText.matchAll(/¥[\d,]+/g)) if (!known.has(m[0])) errors.push(`${file}: price ${m[0]} is not in app-facts.prices`);
+  const methodAnswer = text(html.match(/<article\b[^>]*\bid="import-service"[^>]*>[\s\S]*?<\/article>/)?.[0] || '');
+  const methodTerms = lang === 'ja'
+    ? ['ファイルの文字起こし方法', 'クラウドで文字起こし（おすすめ）', 'この端末を優先', 'その他の方法',
+      '端末の標準機能で文字起こし', '「別の利用枠」では音声をクラウドで処理し、専用の文字起こし時間を使います', '音声や動画を自動でクラウドへ送る',
+      '端末の外に音声を送って文字起こし', 'Premiumまたは対象の紹介特典が必要', '元の動画を送る', '動画広告が表示された場合は、視聴後に文字起こしが始まります']
+    : ['File Transcription Method', 'Transcribe in the Cloud', 'Try This Device First', 'Other Methods',
+      'Use Built-in Speech Recognition', 'Separate Allowance uses cloud transcription with its own time allowance', 'automatically send audio or video to the cloud',
+      'may send audio off your device', 'requires Premium or a qualifying referral bonus', 'send the original video',
+      'if Texter shows a video ad for Try This Device First, transcription starts after you watch it'];
+  for (const term of methodTerms) {
+    if (!methodAnswer.includes(term)) errors.push(`${file}#import-service: missing "${term}"`);
+  }
+  const languageAnswer = text(html.match(/<article\b[^>]*\bid="wrong-language"[^>]*>[\s\S]*?<\/article>/)?.[0] || '');
+  const deviceLanguagePath = lang === 'ja' ? '「この端末を優先」を使用中なら「音声認識言語」' : 'If you use Try This Device First, open Speech Recognition Languages';
+  if (!languageAnswer.includes(deviceLanguagePath)) errors.push(`${file}#wrong-language: missing on-device language setting`);
+  const oldLabel = lang === 'ja' ? '音声認識サービスを選択' : 'Choose Your Preferred Speech Recognition Service';
+  if (pageText.includes(oldLabel)) errors.push(`${file}: retired transcription method label`);
+  const privacyArticle = html.match(/<article\b[^>]*\bid="data-sent"[^>]*>[\s\S]*?<\/article>/)?.[0] || '';
+  const privacyQuestion = entries.find((entry) => entry.id === 'data-sent')?.q;
+  const privacyAnswer = faq.mainEntity.find((entry) => entry.name === privacyQuestion)?.acceptedAnswer.text || '';
+  const methodAnchor = '#import-service';
+  const target = `${facts.site}${data[lang].path}${methodAnchor}`;
+  if (!html.includes('id="import-service"') || privacyArticle.split(`href="${methodAnchor}"`).length !== 2
+      || privacyAnswer.split(`href="${target}"`).length !== 2 || privacyAnswer.includes(`href="${methodAnchor}"`)) {
+    errors.push(`${file}#data-sent: expected one link to the locale's transcription method answer in each format`);
+  }
   if (lang === 'en' && html.includes('¥')) errors.push(`${file}: English page shows a yen price`);
   if (lang === 'en') return;
   const steps = `/${voiceMemosGuide}#summary`;
@@ -124,12 +153,23 @@ function checkGuide(rel, html, errors) {
     if (!fs.existsSync(path.join(root, m[1]))) errors.push(`${rel}: missing asset ${m[1]}`);
   }
   if (html.includes('__VIDEO__')) errors.push(`${rel}: video placeholder left in the page`);
+  if (rel === 'guides/index.html' && html.includes('端末の外へ音声を送らない設定')) {
+    errors.push(`${rel}: description incorrectly promises that audio stays on the device`);
+  }
+  if (rel === 'guides/iphone-offline-transcription/index.html') {
+    const fallback = text(html.match(/<section\b[^>]*\bid="fallback"[^>]*>[\s\S]*?<\/section>/)?.[0] || '');
+    if (!fallback.includes('音声や元の動画を自動でクラウドへ送る場合があります')) errors.push(`${rel}#fallback: missing automatic upload disclosure`);
+    if (html.includes('/assets/guides/offline/')) errors.push(`${rel}: screenshot shows retired method labels`);
+  }
 }
 
 function checkPricing(html, errors) {
   const shown = { ...facts.jaPlans, monthly: facts.prices.monthly, yearly: facts.prices.yearly };
   for (const [plan, price] of Object.entries(shown)) {
     if (!html.includes(yen(price))) errors.push(`pricing/index.html: ${plan} price ${yen(price)} not shown`);
+  }
+  for (const method of ['クラウドで文字起こし', '別の利用枠']) {
+    if (!html.includes(`<th scope="row">${method}</th>`)) errors.push(`pricing/index.html: missing plan row "${method}"`);
   }
 }
 
@@ -288,13 +328,26 @@ if (process.argv.includes('--self-test')) {
     ['FAQ store click tracking removed', 'faq/index.html', (s) => s.replaceAll("'app_store_click'", "'x'")],
     ['weekly plan back in LP JSON-LD', 'index.html', (s) => s.replace('"billingDuration": "P1M"', '"billingDuration": "P1W"')],
     ['LP feature heading renamed', 'en/index.html', (s) => s.replace('<h3>Topic map</h3>', '<h3>Topic graph</h3>')],
+    ['English LP hides the separate cloud allowance', 'en/index.html', (s) => s.replaceAll('Cloud transcription with Separate Allowance', 'Cloud transcription')],
     ['FAQ question edited only in HTML', 'faq/index.html', (s) => s.replace(`>${firstQ}</h3>`, '>別の質問</h3>')],
     ['FAQ shows the wrong modification date', 'en/faq/index.html', (s) => s.replace('<time datetime="', '<time datetime="wrong-')],
+    ['Japanese FAQ drops the recommended method label', 'faq/index.html', (s) => s.replaceAll('クラウドで文字起こし（おすすめ）', 'クラウドで文字起こし')],
+    ['Japanese FAQ shows the retired method screen label', 'faq/index.html', (s) => s.replaceAll('ファイルの文字起こし方法', '音声認識サービスを選択')],
+    ['English FAQ drops automatic upload', 'en/faq/index.html', (s) => s.replaceAll('automatically send audio or video to the cloud', 'stop transcription')],
+    ['English FAQ drops the built-in method upload caveat', 'en/faq/index.html', (s) => s.replaceAll('may send audio off your device', 'always runs offline')],
+    ['English FAQ drops the video ad condition', 'en/faq/index.html', (s) => s.replaceAll('if Texter shows a video ad for Try This Device First, transcription starts after you watch it', 'on-device transcription begins without an ad')],
+    ['Japanese privacy FAQ loses its same-page link', 'faq/index.html', (s) => s.replace('href="#import-service">ファイルの文字起こし方法', 'href="#files">ファイルの文字起こし方法')],
+    ['English privacy FAQ has a relative structured link', 'en/faq/index.html', (s) => s.replace(`${facts.site}/en/faq/#import-service`, '#import-service')],
+    ['English FAQ drops the on-device language setting', 'en/faq/index.html', (s) => s.replaceAll('If you use Try This Device First, open Speech Recognition Languages.', '')],
+    ['on-device guide shows a retired screenshot', 'guides/iphone-offline-transcription/index.html', (s) => s.replace('</main>', '<img src="/assets/guides/offline/02-language.webp"></main>')],
+    ['on-device guide hides automatic audio upload', 'guides/iphone-offline-transcription/index.html', (s) => s.replaceAll('自動でクラウドへ送る場合があります', '文字起こしできない場合があります')],
+    ['guide listing promises audio stays on the device', 'guides/index.html', (s) => s.replaceAll('端末内での文字起こしを優先する方法', '端末の外へ音声を送らない設定')],
     ['FAQ import link misses the transcription steps', 'faq/index.html', (s) => s.replace('href="/guides/iphone-voice-memos-vs-texter/#summary"', 'href="/guides/iphone-voice-memos-vs-texter/"')],
     ['structured FAQ import link loses its fragment', 'faq/index.html', (s) => s.replace(`${facts.site}/${voiceMemosGuide}#summary`, `${facts.site}/${voiceMemosGuide}`)],
     ['Voice Memos steps anchor is missing', 'guides/iphone-voice-memos-vs-texter/index.html', (s) => s.replace('id="summary"', 'id="renamed-summary"')],
     ['JSON-LD broken', 'en/faq/index.html', (s) => s.replace('"@type": "FAQPage"', '"@type": "FAQPage",,')],
     ['pricing page loses a plan price', 'pricing/index.html', (s) => s.replaceAll('¥500', '¥600')],
+    ['pricing page loses a cloud method row', 'pricing/index.html', (s) => s.replaceAll('<th scope="row">別の利用枠</th>', '<th scope="row">クラウドで文字起こし</th>')],
     ['guide points at a missing asset', 'guides/ai-minutes/index.html', (s) => s.replaceAll('demo.mp4', 'gone.mp4')],
     ['speaker guide points at a missing image', 'guides/multi-speaker-meeting-minutes/index.html', (s) => s.replaceAll('speaker-labels.png', 'gone.png')],
     ['guide JSON-LD broken', 'guides/video-subtitles/index.html', (s) => s.replace('"@type": "Article"', '"@type": "Article",,')],
