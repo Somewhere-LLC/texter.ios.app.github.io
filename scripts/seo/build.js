@@ -137,7 +137,7 @@ function render(lang) {
         url,
         name: t.title,
         inLanguage: t.htmlLang,
-        dateModified: data.updated,
+        dateModified: t.updated,
         isPartOf: { '@id': SITE_ID },
         about: { '@id': appId(lang) },
         publisher: { '@id': ORG_ID },
@@ -286,7 +286,7 @@ footer p{margin:12px 0 0}
   <nav aria-label="${esc(t.crumbLabel)}"><ol class="crumbs"><li><a href="${t.home}">Texter</a></li><li aria-current="page">${esc(t.crumb)}</li></ol></nav>
   <h1>${esc(t.h1)}</h1>
   <p class="intro">${t.intro}</p>
-  <p class="meta">${esc(t.updatedLabel)} <time datetime="${data.updated}">${data.updated}</time></p>
+  <p class="meta">${esc(t.updatedLabel)} <time datetime="${t.updated}">${t.updated}</time></p>
   <nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">${esc(t.tocTitle)}</h2><ul>${toc}</ul></nav>
 ${body}${lang === 'ja' ? '\n  <aside class="sec" aria-label="取材での活用"><h2>取材・インタビューに使いたい方へ</h2><p>文字起こしから内容の整理、過去の発言確認までの流れは、<a href="/interview/">取材向けの活用例と操作デモ</a>でご覧いただけます。</p></aside>' : '\n  <aside class="sec" aria-label="Using Texter for interviews"><h2>Writing from interviews?</h2><p>From transcription to summaries and checking past statements, explore the <a href="/en/interview/">interview workflow and interactive demo</a>.</p></aside>'}
   <section class="cta" aria-labelledby="cta-h">

@@ -4,9 +4,8 @@
 // Answers may use only <a>, <b>, <strong>, <br>, <ul>, <ol>, <li>, <p>.
 const howto = require('./faq-howto-data');
 const { arrange } = require('./faq-structure');
-const updated = '2026-11-26';
-
 const ja = {
+  updated: '2026-12-01',
   path: '/faq/',
   home: '/',
   htmlLang: 'ja',
@@ -101,6 +100,7 @@ const ja = {
 };
 
 const en = {
+  updated: '2026-11-26',
   path: '/en/faq/',
   home: '/en/',
   htmlLang: 'en',
@@ -194,4 +194,4 @@ const en = {
 ja.sections = arrange('ja', ja.sections);
 en.sections = arrange('en', en.sections);
 
-module.exports = { updated, ja, en };
+module.exports = { ja, en };
