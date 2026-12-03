@@ -8,6 +8,7 @@ const entries = [
   'index.html',
   'terms-of-service',
   'privacy-policy',
+  'legal-notice',
   'tokushoho',
   'faq',
   'guides',

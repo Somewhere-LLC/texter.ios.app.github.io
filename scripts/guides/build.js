@@ -19,7 +19,7 @@ const LANG = {
   ja: {
     lang: 'ja', locale: 'ja_JP', skip: '本文へ移動', navLabel: 'メイン', crumbLabel: 'パンくずリスト', tocLabel: '目次', home: '/', metaLabel: '検証日', guidesName: '活用ガイド', storeLabel: 'App Store', appStore: facts.appStore.ja, inlineAria: 'アプリで試す', tryLabel: '無料で試す（App Store）',
     nav: [['/guides/', '活用ガイド', 'opt'], ['/pricing/', '料金'], ['/faq/', 'よくある質問']],
-    footer: [['/', 'ホーム'], ['/guides/', '活用ガイド'], ['/pricing/', '料金と利用条件'], ['/faq/', 'よくある質問'], ['/terms-of-service/', '利用規約'], ['/privacy-policy/', 'プライバシーポリシー'], ['/tokushoho/', '特定商取引法に基づく表記']],
+    footer: [['/', 'ホーム'], ['/guides/', '活用ガイド'], ['/pricing/', '料金と利用条件'], ['/faq/', 'よくある質問'], ['/terms-of-service/', '利用規約'], ['/privacy-policy/', 'プライバシーポリシー'], ['/legal-notice/', '特定商取引法に基づく表記']],
   },
   en: {
     lang: 'en', locale: 'en_US', skip: 'Skip to content', navLabel: 'Main', crumbLabel: 'Breadcrumb', tocLabel: 'Contents', home: '/en/', metaLabel: 'Last verified', guidesName: '', storeLabel: 'App Store', appStore: facts.appStore.en, inlineAria: 'Try the app', tryLabel: 'Try for free (App Store)',

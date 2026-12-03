@@ -77,7 +77,7 @@ def check(pages, baseline):
 
 def self_test(pages, baseline):
     slop = "<p>処理は次のとおりです：</p>"
-    cases = [("ガイドに文末コロン", "guides/ai-minutes/index.html"), ("基準のあるページで警告が増加", "tokushoho/index.html")]
+    cases = [("ガイドに文末コロン", "guides/ai-minutes/index.html"), ("基準のあるページで警告が増加", "legal-notice/index.html")]
     missed = 0
     for name, rel in cases:
         broken = dict(pages)
