@@ -1,6 +1,6 @@
 // Facts about Texter that the structured data states. Each value must match what the pages show.
 // Sources: prices = LP pricing section (same values as the in-app plan comparison),
-// operator = /tokushoho/, store ids and minimum OS = App Store / Google Play listings.
+// operator = /legal-notice/, store ids and minimum OS = App Store / Google Play listings.
 // No aggregateRating: the LP shows neither the App Store score nor the rating count, and hard-coded
 // values would go stale. Without it the page is not eligible for Google's
 // Software App rich result (accepted); the entity data still applies.

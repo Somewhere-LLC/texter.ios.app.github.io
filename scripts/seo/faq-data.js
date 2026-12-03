@@ -37,7 +37,7 @@ const ja = {
     { label: 'お問い合わせ', href: 'mailto:support@texter.work' },
     { label: '利用規約', href: '/terms-of-service/' },
     { label: 'プライバシーポリシー', href: '/privacy-policy/' },
-    { label: '特定商取引法に基づく表記', href: '/tokushoho/' },
+    { label: '特定商取引法に基づく表記', href: '/legal-notice/' },
     { label: 'English', href: '/en/faq/', hreflang: 'en' },
   ],
   sections: [
