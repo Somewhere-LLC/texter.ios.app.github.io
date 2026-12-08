@@ -279,6 +279,7 @@ const sideButton = {
     name: 'サイドボタンの長押しでTexterの録音を始める操作', description: '設定アプリでサイドボタンにTexterを割り当て、ホーム画面で長押しして録音と文字起こしを始めるまでの実機の画面です。',
   },
   store: 'guide-side-button',
+  topLabel: 'Texterでサイドボタン録音を試す（App Store）',
   sections: [
     { id: 'summary', title: '結論', html: `
       <p>設定は1回だけです。「設定」アプリの「サイドボタン」でTexterを選ぶと、ホーム画面でサイドボタンを長押ししたときにTexterが開き、そのまま録音が始まります。会議が急に始まったときなど、アプリを探す時間を減らせます。</p>
