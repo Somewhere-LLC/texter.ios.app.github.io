@@ -142,7 +142,7 @@ footer p{margin:12px 0 0}
 @media (max-width:560px){.nav ul a{padding:8px 5px;font-size:13px}.shot{width:calc(50% - 8px);margin-right:6px}.shot.wide{width:100%;max-width:320px;margin-right:0}.steps>li{padding:16px}.facts{grid-template-columns:1fr}.facts dd{margin-bottom:8px}.compare{font-size:14px}.compare th,.compare td{padding:10px}}
 `;
 
-const shell = ({ title, description, url, ld, body, ogType, L = LANG.ja, robots = 'index, follow', alternates = '' }) => `<!DOCTYPE html>
+const shell = ({ title, description, url, ld, body, ogType, L = LANG.ja, robots = 'index, follow', alternates = '', scripts = '' }) => `<!DOCTYPE html>
 <html lang="${L.lang}">
 <head>
 <meta charset="utf-8">
@@ -196,7 +196,7 @@ ${body}
   <ul>${L.footer.map(([h, n]) => `<li><a href="${h}">${n}</a></li>`).join('')}</ul>
   <p>© 2026 Texter app - Kyoto, Japan.</p>
 </div></footer>
-${TRACK}
+${scripts}${TRACK}
 </body>
 </html>
 `;
@@ -346,7 +346,8 @@ function renderPricing() {
 <section class="sec" id="answers" aria-labelledby="answers-h"><h2 id="answers-h">よくある疑問</h2>${qa}</section>
 ${sections}
 <section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Texterを試す</h2><p>Texterは無料で始められます。</p><div class="row"><a class="btn btn-solid" href="${facts.appStore.ja}?pt=${APP_STORE_PT}&amp;ct=pricing-end&amp;mt=8" target="_blank" rel="noopener noreferrer" data-cta="pricing-end" data-store="app_store">App Storeで見る</a><a class="btn btn-line" href="${facts.googlePlay}" target="_blank" rel="noopener noreferrer" data-cta="pricing-end" data-store="google_play">Google Playで見る</a></div></section>`;
-  return shell({ title: p.title, description: p.description, url, ld, body, ogType: 'website' });
+  return shell({ title: p.title, description: p.description, url, ld, body, ogType: 'website',
+    scripts: '<script src="/assets/site-journey.js"></script>\n' });
 }
 
 function generate() {

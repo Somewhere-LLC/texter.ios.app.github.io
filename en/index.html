@@ -1240,9 +1240,13 @@ html[lang=en] .h1 .ch{white-space:pre}
     if (!raf) raf = requestAnimationFrame(tick);
   }
 
-  let grab = 0, hist = [];
+  function trackTimeline(index, previous) {
+    if (index !== previous) window.texterSiteJourney?.track('timeline_select', 'timeline-en-' + data[index].d);
+  }
+  let grab = 0, hist = [], dragStart = 0;
   track.addEventListener('pointerdown', e => {
     if (e.button !== 0) return;
+    dragStart = cur;
     const tr = track.getBoundingClientRect();
     const px = e.clientX - tr.left;
     grab = (e.target === handle) ? px - x : 0;       // respect where the handle was grabbed
@@ -1268,7 +1272,9 @@ html[lang=en] .h1 .ch{white-space:pre}
     let vel = 0;
     if (hist.length > 1) { const a = hist[0], b = hist[hist.length - 1]; const dt = (b.t - a.t) / 1000; if (dt > 0) vel = (b.x - a.x) / dt; }
     const proj = Math.max(centers[0], Math.min(centers[N - 1], x + project(vel)));
-    animateTo(nearest(proj), vel, { z: .8, r: .4 });   // momentum projection → snap → spring carrying release velocity
+    const next = nearest(proj);
+    animateTo(next, vel, { z: .8, r: .4 });   // momentum projection → snap → spring carrying release velocity
+    if (e.type === 'pointerup') trackTimeline(next, dragStart);
   }
   track.addEventListener('pointerup', release);
   track.addEventListener('pointercancel', release);
@@ -1277,7 +1283,10 @@ html[lang=en] .h1 .ch{white-space:pre}
     let to = null;
     if (step) to = cur + step; else if (e.key === 'Home') to = 0; else if (e.key === 'End') to = N - 1;
     if (to === null) return;
-    e.preventDefault(); animateTo(to, 0, { z: 1, r: .3 });
+    e.preventDefault();
+    const next = Math.max(0, Math.min(N - 1, to));
+    trackTimeline(next, cur);
+    animateTo(next, 0, { z: 1, r: .3 });
   });
 
   layout(); x = centers[0]; render();
@@ -1370,9 +1379,10 @@ html[lang=en] .h1 .ch{white-space:pre}
         window.addEventListener('resize', sync);
       })();
     </script>
+<script src="/assets/site-journey.js"></script>
 <script>
 // ストアへのクリックをガイドと同じイベント名・項目で送る（PR #8 のリニューアルで外れていた）
-(function(){document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="apps.apple.com"],a[href*="play.google.com"]');if(!a||!window.gtag)return;var store=/play\.google\.com/.test(a.href)?'google_play':'app_store';var s=a.closest('[id],header,footer');gtag('event',store==='google_play'?'google_play_click':'app_store_click',{location:a.dataset.cta||('lp-en-'+(s?(s.id||s.tagName.toLowerCase()):'page')),store:store});});})();
+(function(){document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="apps.apple.com"],a[href*="play.google.com"]');if(!a||!window.gtag)return;var store=/play\.google\.com/.test(a.href)?'google_play':'app_store';var s=a.closest('[id],header,footer');gtag('event',store==='google_play'?'google_play_click':'app_store_click',{location:a.dataset.cta||('lp-en-'+(s?(s.id||s.tagName.toLowerCase()):'page')),store:store});window.texterSiteJourney?.storeClicked(store);});})();
 // 料金の区画が画面に出たら一度だけ送る（週次レポートの「料金到達」）
 (function(){var p=document.getElementById('pricing');if(!p||!('IntersectionObserver' in window))return;var o=new IntersectionObserver(function(es){if(!es.some(function(e){return e.isIntersecting}))return;if(window.gtag)gtag('event','pricing_view');o.disconnect();},{threshold:0,rootMargin:'0px 0px -30% 0px'});o.observe(p);})();
 </script>
