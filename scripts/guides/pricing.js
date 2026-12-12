@@ -43,7 +43,7 @@ const plansTable = `<div class="scroll"><table class="compare plans"><caption>iP
 <tr><th scope="row">広告</th><td>あり</td><td>バナーは無料と同じ。チケットの処理に動画広告なし</td><td>なし</td><td>なし</td><td>なし</td><td>なし</td></tr>
 </tbody></table></div>
 <p class="note">「別の利用枠」は、専用の文字起こし時間を使うクラウド方式です。Premiumまたは対象の紹介特典が必要です。</p>
-<p class="note">月額には、初めての方向けの3日間の無料トライアルがあります（対象外の場合があります）。終了すると自動で課金が始まります。対応端末は、iPhone、iPad、Apple Watch、Apple Silicon搭載のMacです。</p>
+<p class="note">月額・年額の購入画面に無料体験が表示された方は、3日間無料で試せます。解約しない場合は体験終了後に課金され、自動更新されます。対応端末は、iPhone、iPad、Apple Watch、Apple Silicon搭載のMacです。</p>
 <ul class="note"><li>6ヶ月プラン（${yen(semiannual)}）は、新規にはアプリから選べません。枠は年額と同じです</li><li>週額プラン（${yen(weekly)}）は、解約時の案内でのみ表示されます。リアルタイムは1時間/月、「別の利用枠」は30分/月です</li><li>話者識別は、設定でオンにしたときに動きます。通信が必要です。無料とチケットで使えるのは、取り込む録音ファイルです。無料では、翻訳つきの話者識別は使えません。録音しながらの話者識別（ベータ）はPremiumで使えます。「別の利用枠」は最大10人に対応し、Premiumまたは対象の紹介特典が必要です</li><li>画像の文字起こしの1,000単位は、アプリ内部の集計単位です</li></ul>`;
 
 const sections = [

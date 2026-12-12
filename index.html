@@ -20,7 +20,7 @@
 
     <!-- SEO Meta Tags -->
     <meta name="description" content="会議や取材を録音すると、文字起こし・話者識別・要約・タスク整理までTexterが自動化。あとから過去の記録に質問して、元の発言まで戻れます。">
-    <meta name="keywords" content="文字起こし,音声認識,AI,議事録,AIノートテイカー,アクションアイテム,話者識別,Zoom文字起こし,OCR,翻訳,OpenAI,話題マップ,内容まとめ,トピックまとめ,ワードクラウド,ノート可視化,AI構造化">
+    <meta name="keywords" content="文字起こし,音声認識,AI,議事録,AIノートテイカー,やること,話者識別,Zoom文字起こし,OCR,翻訳,OpenAI,話題マップ,内容まとめ,トピックまとめ,ワードクラウド,ノート可視化,AI構造化">
     <meta name="author" content="Texter">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://texter.work/">
@@ -322,45 +322,62 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .one{margin-top:14px;font-size:clamp(1rem,1.3vw,1.2rem);color:var(--text);font-weight:500}
 
 /* scrubber */
-.scrub{position:relative;margin-top:clamp(18px,3vh,34px);--track:96px;--lane:124px}
+.scrub{position:relative;margin-top:clamp(18px,3vh,34px);--track:96px;--lane:174px;--date-start:8.4%;--date-end:4.4%;--date-span:21.8%}
 .scrub-title{display:flex;align-items:baseline;gap:14px 20px;flex-wrap:wrap}
 .scrub-title b{font-size:clamp(1.15rem,1.6vw,1.5rem);font-weight:700;color:var(--navy);letter-spacing:-.01em}
 .scrub-title span{font-size:14px;color:var(--sub)}
+.scrub-title .demo-jump{margin-inline-start:auto;min-height:44px;display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:650;color:var(--deep);text-underline-offset:.25em}
+.demo-jump svg{width:18px;height:18px}
 .scrub-meta{display:flex;justify-content:space-between;gap:16px;margin-top:6px;font-family:var(--f-mono);font-size:12px;letter-spacing:.04em;color:var(--sub)}
 .scrub-meta b{color:var(--navy);font-weight:500}
-.lane{position:relative;height:var(--lane);margin-top:8px}
-.card{position:absolute;left:0;bottom:10px;width:min(400px,100%);background:#fff;color:var(--text);border-radius:var(--r-12);padding:10px 14px 12px;will-change:transform;box-shadow:var(--shadow-soft),0 0 0 .5px rgba(23,37,90,.06)}
-.card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;color:var(--sub)}
-.card-top .cdate{font-family:var(--f-mono);font-feature-settings:"tnum" 1;letter-spacing:.02em}
-.card .eh{display:flex;align-items:center;gap:8px;margin-top:4px;font-size:15px;font-weight:600;color:#000}
-.card .num{width:20px;height:20px;border-radius:50%;background:var(--deep);color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex:none}
-.card:not(.hit) .num{display:none}
-.card-body{margin:4px 0 0 28px;font-size:13.5px;word-break:auto-phrase;line-height:1.6;color:var(--sub);min-height:2.6em}
-.card-foot{margin:6px 0 0 28px;display:flex;align-items:center;gap:16px;font-size:14px;font-weight:500;color:var(--deep);min-height:24px}
-.card-foot .playb{display:inline-flex;align-items:center;gap:5px;color:var(--deep);font-weight:500;font-size:14px}
+.lane{position:relative;display:grid;align-items:end;min-height:var(--lane);margin-top:8px;padding-bottom:10px}
+.card{position:relative;min-width:0;width:min(430px,100%);background:#fff;color:var(--text);border-radius:var(--r-12);padding:10px 14px 4px;will-change:transform;box-shadow:var(--shadow-soft),0 0 0 .5px rgba(23,37,90,.06)}
+.card-top{display:flex;align-items:baseline;gap:10px}
+.card-top .cdate{font:500 13px var(--f-mono);color:var(--deep);font-feature-settings:"tnum" 1;letter-spacing:.02em}
+.card .eh{font-size:15px;font-weight:700;color:var(--navy);line-height:1.5}
+.card-summary,.card-body{font-size:14px;word-break:auto-phrase;line-height:1.5}
+.card-summary{margin-top:4px;color:var(--sub)}
+.card-body{margin:7px 0 0;padding-inline-start:8px;border-inline-start:2px solid var(--ln);color:var(--navy)}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;font-weight:500;color:var(--deep);min-height:44px}
+.card-foot .playb{display:inline-flex;align-items:center;gap:5px;color:var(--deep);font-weight:500;font-size:14px;white-space:nowrap}
 .card-foot .playb svg{width:16px;height:16px}
-.card-foot .playb[aria-pressed="true"]{opacity:.6}
-.card:not(.hit) .card-foot .playb,.card:not(.hit) .card-foot .open{display:none}
-.card-foot .none{color:var(--sub);font-weight:400;font-size:13px}
-.card.hit .card-foot .none{display:none}
-.track{position:relative;height:var(--track);border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.card-foot .transcript-toggle{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--deep);font-size:13px;white-space:nowrap;text-underline-offset:.25em}
+.transcript-toggle::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1px 1px 0;transform:translateY(-2px) rotate(45deg)}
+.transcript-toggle[aria-expanded=true]::after{transform:translateY(1px) rotate(225deg)}
+.card-foot .transcript-toggle:is(:hover,[aria-expanded=true]){text-decoration:underline}
+.card-foot .moments{display:flex;align-items:center;gap:4px}
+.moments button{display:inline-flex;align-items:center;justify-content:center;gap:4px;position:relative;isolation:isolate;padding-inline:7px;min-width:44px;white-space:nowrap;font-size:12px;color:var(--sub)}
+.moments button[aria-pressed=true]::before{content:"";position:absolute;inset:8px 0;z-index:-1;border-radius:5px;background:#eef1ff}
+.card-foot time{font:500 11px var(--f-mono)}
+.record-transcript{max-width:42rem;margin:8px auto 0;padding:14px 16px;border-radius:var(--r-12);background:#fff;font-size:14px;color:var(--navy);box-shadow:var(--shadow-soft)}
+.record-transcript .record-audio-label{font-weight:700}
+.record-transcript audio{display:block;width:100%;max-width:22rem;margin:8px 0 14px}
+.record-transcript-lead{scroll-margin-block:12px}
+#recordTranscriptText{padding-top:14px;border-top:1px solid var(--ln);white-space:pre-line}
+.track{position:relative;height:var(--track);border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 .track.dragging{cursor:grabbing}
-.bars{position:absolute;inset:10px 0;display:flex;align-items:center;gap:clamp(6px,.9vw,14px)}
-.bars i{flex:1;min-width:0;height:100%;display:flex;align-items:center;gap:clamp(1px,.2vw,3px);opacity:.38;transition:opacity .2s}
-.bars i b{flex:1;min-width:1px;max-width:3px;border-radius:1px;background:var(--accent)}
-.bars i.tue{opacity:.62}
-.bars i.on{opacity:1}
-.bars i.on b{background:var(--deep)}
+.bars{position:absolute;inset:8px 0;display:grid;grid-template-columns:calc(var(--date-span) + var(--date-start)) repeat(2,var(--date-span)) calc(var(--date-span) + var(--date-end));pointer-events:none}
+.wave{position:relative;display:flex;align-items:center;justify-content:space-between;margin-inline:6%;opacity:.52;transition:opacity .24s}
+.wave.on{opacity:1}
+.wave i{width:min(1.5%,3px);border-radius:2px;background:var(--accent)}
+.wave:empty::after{content:"";width:100%;border-bottom:1px solid var(--ln)}
+.audio-cursor{position:absolute;bottom:4px;height:6px;width:2px;border-radius:1px;background:var(--deep);pointer-events:none}
 .playhead{position:absolute;top:-10px;bottom:calc(50% + 32px);left:0;width:2px;margin-left:-1px;background:var(--accent);will-change:transform;pointer-events:none}
-.handle{position:absolute;top:50%;left:0;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px var(--accent),0 8px 24px rgba(23,37,90,.16);will-change:transform;cursor:grab;transition:box-shadow .15s ease-out}
+.handle{position:absolute;top:50%;left:0;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px var(--accent),0 8px 24px rgba(23,37,90,.16);will-change:transform;cursor:grab;touch-action:none}
 .handle::before,.handle::after{content:"";position:absolute;left:50%;width:14px;height:5px;margin-left:-7px;background:var(--accent);border-radius:3px}
 .handle::before{top:-2px}.handle::after{bottom:-2px}
 .track.dragging .handle{box-shadow:inset 0 0 0 3px var(--deep),0 10px 28px rgba(23,37,90,.22)}
-.handle:focus-visible{outline:2px solid var(--deep);outline-offset:4px}
-.dates{position:relative;height:26px;font-family:var(--f-mono);font-size:11px;letter-spacing:.04em;color:var(--sub)}
-.dates span{position:absolute;top:6px;transform:translateX(-50%);white-space:nowrap}
-.dates span.cur{color:var(--deep);font-weight:500}
-.dates span:first-child{transform:translateX(-30%)}
+.scrub :is(button,.handle):focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+.dates{display:grid;grid-template-columns:repeat(4,1fr);padding-inline:var(--date-start) var(--date-end)}
+.dates button{position:relative;display:grid;place-content:start center;justify-items:center;row-gap:1px;min-height:44px;padding:10px 0 3px;font:500 13px/16px var(--f-mono);letter-spacing:.035em;color:var(--sub)}
+.dates button span{font:500 11px/14px var(--f-jp);letter-spacing:0;white-space:nowrap}
+.dates button::before{content:"";position:absolute;top:0;left:50%;width:1px;height:5px;background:currentColor}
+.dates button:hover,.dates button[aria-pressed=true]{color:var(--deep);font-weight:700}
+.dates button[aria-pressed=true] span{font-weight:700}
+.dates button[aria-pressed=true]::before{width:2px;height:8px}
+@media(prefers-reduced-motion:no-preference){
+  .scrub:not(.dragging) :is(.handle,.playhead,.card){transition:transform .44s cubic-bezier(.18,.82,.25,1.06)}
+}
 
 /* ---------- chapters ---------- */
 .chapter,.block{position:relative;padding-block:clamp(56px,6.5vw,104px)}
@@ -389,7 +406,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .feat svg{width:24px;height:24px;color:var(--deep)}
 .feat h3{margin-top:10px;font-size:17px;font-weight:700;letter-spacing:-.01em;line-height:1.4;color:var(--navy)}
 .feat p{margin-top:6px;font-size:15px;line-height:1.75;color:var(--sub)}
-.cap{margin-top:12px;font-size:12px;color:var(--sub)}
 .ico{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 
 /* ---------- Phone ---------- */
@@ -519,7 +535,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .inputbar .in i{position:absolute;right:6px;top:6px;width:32px;height:32px;border-radius:50%;background:#C7C7CC;display:flex;align-items:center;justify-content:center;color:#fff}
 .inputbar svg{width:18px;height:18px}
 
-/* S4 アクションアイテム */
+/* S4 やること */
 .acard{background:var(--cell);border-radius:16px;padding:16px;margin-bottom:12px}
 .acard .ah{display:flex;align-items:center;gap:8px;margin-bottom:10px}
 .acard .ah svg{width:20px;height:20px;color:var(--green)}
@@ -666,13 +682,12 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   .one{font-size:15px;margin-top:10px}
   .hero-side{order:4;margin-top:22px;flex-direction:column;align-items:stretch;gap:12px}
   .hero-side .stores .btn{flex:1}
-  .scrub{--track:80px;--lane:132px;margin-top:20px}
+  .scrub{--track:80px;--lane:165px;margin-top:20px}
   .scrub-title b{font-size:1.1rem}
   .scrub-title span{font-size:13px}
   .handle{width:56px;height:56px;margin:-28px 0 0 -28px}
   .playhead{bottom:calc(50% + 28px)}
   .card{width:100%}
-  .scrub-meta .hint{display:none}
   .ch-body .feats,.ch-body.flip .feats{grid-template-columns:1fr}
   .feat{border-left:0;border-top:1px solid rgba(23,37,90,.06)}
   .feat:first-child{border-top:0}
@@ -696,6 +711,176 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   .nav.is-hidden{transform:none;opacity:1}
   .s0 .live .cur{animation:none}
 }
+.hero-side{gap:9px;padding-bottom:0}
+.store-hint,.after-track{font-size:14px;color:#404e70}
+.store-hint span{margin-inline:5px}
+.hero-side a:not(.btn),.after-track a,.sample a{color:#3e4eb8;text-underline-offset:.26em}
+.hero .scrub{margin-top:clamp(26px,4vh,42px)}
+@media(min-width:1101px) and (max-height:850px){.hero .scrub{--lane:154px}}
+.scrub-title span{color:#4d5971}
+.scrub-meta{color:#485670}
+.scrub-meta b{font-family:var(--f-jp);font-weight:650}
+.card-foot button{min-height:44px;color:#3e4eb8;font-weight:600;line-height:1.4}
+.card-foot [hidden]{display:none}
+.card-foot button:hover,.after-track a:hover{text-decoration:underline;text-underline-offset:.25em}
+.card-foot .playb[data-playing=true] svg{display:none}
+.card-foot .playb[data-playing=true]::before{content:"";height:12px;width:4px;border-inline:4px solid currentColor}
+.after-track{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.after-track a{display:inline-flex;align-items:center;gap:8px;min-height:44px;text-decoration:none}
+.after-track a:first-child{font-weight:650}
+.after-track .small-demo-jump{display:none}
+.after-track svg{width:20px;height:20px}
+.after-track .mono{font-size:12px}
+.sample{margin-top:44px;align-items:center}
+.film{min-width:0;grid-column:1/span 5;text-align:center}
+#demo :is(.en,.eyebrow){text-transform:none}
+.player{position:relative;scroll-margin-top:12px}
+#filmStart{position:absolute;inset:0;width:100%;height:100%;border-radius:16px;background:linear-gradient(transparent 46%,#fff 59%,#ffffffe8);display:grid;place-items:start center;padding-top:76%}
+#filmStart[hidden]{display:none}
+#filmStart svg{width:22px;height:22px}
+#filmStart .mono{font-size:12px;font-weight:500}
+#filmStart:hover .btn{transform:translateY(-2px)}
+.film video{display:block;width:100%;height:auto;aspect-ratio:1206/1716;margin:auto;background:white;box-shadow:0 22px 42px #17255a19,0 0 0 1px #17255a26;border-radius:16px;overflow:hidden}
+.film figcaption,.sample .caption{font-size:13px;line-height:1.6;color:#455472;margin-top:14px}
+.sample-notes{grid-column:7/span 6;max-width:33em;align-self:center}
+.sample-notes>div{border-top:1px solid var(--line);padding:22px 0}
+.sample-notes .cue{display:flex;gap:1em;align-items:baseline;color:var(--navy);font-weight:700;font-size:clamp(17px,1.5vw,23px);margin-bottom:10px;line-height:1.55}
+.cue .mono{font-size:14px;font-weight:500;color:#3e4eb8}
+.sample audio{display:block;width:100%;max-width:420px;margin-top:13px}
+.sample-task{margin:8px 0;color:var(--navy);font-size:17px;font-weight:650}
+.sample-assignment{display:flex;gap:8px 24px;flex-wrap:wrap;color:var(--navy)}
+.sample-assignment div{display:flex;gap:8px}
+.sample-assignment dt{font-size:13px;color:var(--sub);align-self:center}
+.sample-assignment dd{margin:0;font-weight:650}
+.sample-task-detail{margin-top:8px;color:var(--sub)}
+html:not(.js) :is(.track,.dates,.card-foot,.menu-btn){display:none}
+#pricing{scroll-margin-top:8px;padding-top:calc(var(--nav) + 16px)}
+#demo{padding-top:clamp(24px,4vh,56px)}
+#demo .ch-head{margin-top:clamp(24px,3.5vh,48px)}
+@media(min-width:761px){
+  #demo .sample{margin-top:clamp(24px,4vh,44px)}
+  .film{width:min(100%,clamp(314px,54vh,508px));justify-self:center}
+}
+.small-break{display:none}
+.nav{background:rgba(250,252,255,.96)}
+@media(prefers-reduced-transparency:reduce){.nav{background:#fff}}
+#pricing .foot-note{color:#394969}
+@media(min-width:1101px) and (max-width:1160px){.hero-side .btn{padding:0 16px}}
+@media(max-width:760px){
+  .small-break{display:block}
+  .hero .hero-side{align-self:stretch;width:100%;gap:8px;margin-top:10px;text-align:center}
+  .hero .scrub{margin-top:22px}
+  .hero .one{font-size:15px;max-width:26em;line-height:1.65}
+  .hero .stores .btn,.sheet .stores .btn,.cta .stores .btn{font-size:15px;gap:6px;padding-inline:11px;flex:1;min-height:48px}
+  .scrub-title{display:block}
+  .scrub-title span{display:block;line-height:1.5}
+  .scrub-title .demo-jump{display:none}
+  .scrub-meta{margin-top:10px}
+  .scrub-meta{gap:8px}
+  .card{padding:10px 12px 4px}
+  .after-track{order:5;display:grid;gap:0;justify-content:center;justify-items:center;margin-top:4px}
+  .after-track .small-demo-jump{display:inline-flex}
+  .store-hint{font-size:13px}
+  .store-hint a{display:inline-block;padding:6px 2px}
+  .sample{display:flex;flex-direction:column;margin-top:30px;gap:20px}
+  .film{width:min(calc(100vw - 24px),440px)}
+  .sample-notes{max-width:min(100%,32em);width:100%}
+  .sample-notes .cue{gap:12px}
+  .ch-head{row-gap:16px}
+  .h2{font-size:clamp(25px,8.55vw,40px)}
+  .ch-rule{gap:6px}
+  .ch-rule .en,.eyebrow{font-size:11px;letter-spacing:.055em}
+  .nav .menu-btn{height:44px}
+}
+@media(max-width:380px){
+  .h1{font-size:9.3vw}
+  .hero .stores,.sheet .stores,.cta .stores{gap:7px}
+  .hero .stores .btn,.sheet .stores .btn,.cta .stores .btn{font-size:14px;padding-inline:6px}
+  .scrub-title span{font-size:12px}
+  .card-foot .playb{font-size:13px}
+  .eyebrow{gap:8px;letter-spacing:0}
+  .hero .scrub{margin-top:16px}
+  .card-summary,.card-body{font-size:13.5px}
+  .moments button{padding-inline:4px}
+}
+#checked{scroll-margin-top:16px}
+@media(max-width:380px){
+  .hero .one{text-wrap:balance}
+}
+@media(max-width:760px){
+  .hero .h1,.h2{overflow-wrap:anywhere}
+  .tc-rates,.tc-rates article{scroll-margin-top:10px}
+  .tc-fees>label{padding-inline:10px}
+}
+/* Device-specific plans */
+.tc-fees{min-width:0;margin:clamp(32px,4vw,52px) 0 0;padding:0;border:0;position:relative;display:grid;grid-template-columns:repeat(2,minmax(100px,auto)) 1fr;row-gap:22px}
+.tc-fees>label{display:grid;place-items:center;min-height:48px;padding:0 24px;cursor:pointer;font-size:15px;font-weight:650;color:var(--navy);background:rgba(255,255,255,.52)}
+.tc-fees>label:first-of-type{border-radius:24px 0 0 24px}
+.tc-fees>label:last-of-type{border-radius:0 24px 24px 0}
+.tc-fees>input:checked+label{color:#fff;background:var(--navy);box-shadow:var(--shadow-soft)}
+.tc-fees>input:focus-visible+label{outline:3px solid var(--deep);outline-offset:3px;z-index:1}
+.tc-options{display:none;grid-column:1/-1;min-width:0}
+#tc-ios:checked~.tc-iphone,#tc-android:checked~.tc-droid{display:block}
+.tc-actions{display:flex;gap:clamp(16px,2vw,32px);align-items:center;position:absolute;top:0;right:0}
+.tc-actions .btn{min-height:48px}
+.tc-more{display:inline-flex;align-items:center;gap:6px;min-height:44px;text-underline-offset:4px;color:var(--navy);font-weight:600;font-size:15px}
+.tc-more span{font-family:var(--f-mono);color:var(--deep)}
+.tc-rates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:var(--r-card);background:rgba(255,255,255,.83);box-shadow:var(--shadow-soft)}
+.tc-rates article{min-width:0;padding:clamp(22px,2.4vw,34px)}
+.tc-rates article+article{border-left:1px solid var(--line)}
+.tc-rates h3{color:var(--navy);font-size:clamp(17px,1.55vw,22px);line-height:1.4}
+.tc-rates h3 span{display:block;font:500 12px/1.4 var(--f-mono);color:var(--deep);letter-spacing:.14em;margin-bottom:12px}
+.tc-rates .price{margin:24px 0 18px}
+.tc-rates .price small{font-size:14px}
+.tc-rates p:not(.price),.tc-case p{font-size:15px;line-height:1.75;color:var(--text);word-break:normal;line-break:strict}
+.tc-rates p:nth-of-type(2){padding-top:16px;border-top:1px solid var(--line)}
+.tc-rates p:nth-of-type(3){margin-top:10px}
+.tc-case{margin-top:16px;border-bottom:1px solid var(--line)}
+.tc-case summary{display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;list-style:none;padding:16px 0;color:var(--navy);font-weight:650;line-height:1.55}
+.tc-case summary::-webkit-details-marker{display:none}
+.tc-case summary::after{content:"+";font:400 22px/1 var(--f-mono);color:var(--navy)}
+.tc-case[open] summary::after{content:"−"}
+.tc-case p{max-width:46em}
+.tc-case .tc-more{margin:6px 0 12px}
+@media(max-width:760px){
+  .tc-fees{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px;margin-top:24px}
+  #pricing .ch-head{row-gap:16px}
+  #pricing .lead{font-size:15px;line-height:1.65}
+  #pricing .lead br:first-child{display:none}
+  .tc-actions{position:static;justify-content:space-between;margin-bottom:14px;gap:6px;flex-wrap:wrap}
+  .tc-actions .btn{font-size:14px;padding:0 15px;gap:6px;min-height:44px}
+  .tc-more{font-size:14px;gap:3px}
+  .tc-rates{grid-template-columns:1fr}
+  .tc-rates article{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;column-gap:8px;padding:20px}
+  .tc-rates article+article{border:0;border-top:1px solid var(--line)}
+  .tc-rates h3{font-size:16px;line-height:1.4}
+  .tc-rates h3 span{margin-bottom:5px;font-size:11px}
+  .tc-rates p:not(.price){grid-column:1/-1;font-size:14px;line-height:1.65}
+  .tc-rates p:nth-of-type(2){border:0;padding-top:10px}
+  .tc-rates p:nth-of-type(3){margin-top:5px}
+  .tc-rates .price{margin:0;text-align:right;font-size:clamp(25px,7.5vw,32px)}
+  .tc-rates .price small{display:block;font-size:12px;margin:4px 0 0}
+}
+@media(max-width:359px){
+  .tc-rates article{padding:18px 15px}
+  .tc-actions .btn{padding:0 12px}
+}
+.tc-rates .cycles{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:5px 12px;margin:18px 0;color:var(--navy);font-size:15px;font-weight:600}
+.cycles dd{font-variant-numeric:tabular-nums;letter-spacing:-.02em;font-weight:800;font-size:22px;line-height:1.25;text-align:right;margin:0}
+.tc-rates .cycles+p{border-top:1px solid var(--line);padding-top:16px}
+.tc-rates .cycles+p+p{border-top:none;padding-top:0;margin-top:10px}
+@media(max-width:760px){
+  .tc-rates article:last-child h3,.tc-rates .cycles{grid-column:1/-1}
+  .tc-rates .cycles{margin:10px 0;gap:6px;font-size:14px}
+  .cycles dd{font-size:20px}
+  .tc-rates .cycles+p{padding-top:10px}
+  .tc-rates .cycles+p+p{margin-top:5px}
+}
+.tc-rates ul,.sample details{grid-column:1/-1;font-size:14px;line-height:1.8;margin-top:12px}
+.sample summary{cursor:pointer;color:var(--navy);padding-block:10px}
+.sample details p+p{margin-top:1em}
+.hero .one{line-break:strict;text-wrap:balance}
+.cycles small{font-size:14px}
     </style>
 </head>
 <body>
@@ -734,7 +919,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     <a class="brand" href="/" aria-label="Texter ホーム"><img src="/img/appicon.png" alt="" width="28" height="28">Texter</a>
     <nav aria-label="メイン">
       <ul>
-        <li><a href="#record">機能</a></li>
+        <li><a href="#demo">実演</a></li><li><a href="#record">機能</a></li>
         <li><a href="#pricing">料金</a></li>
         <li><a href="#reviews">レビュー</a></li>
         <li><a href="/guides/">活用ガイド</a></li>
@@ -752,7 +937,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     <button class="menu-btn" style="display:inline-flex" id="menuClose">閉じる</button>
   </div>
   <ol>
-    <li><a href="#record"><span>04:00</span>機能</a></li>
+    <li><a href="#demo"><span>00:03</span>実演</a></li><li><a href="#record"><span>04:00</span>機能</a></li>
     <li><a href="#pricing"><span>40:00</span>料金</a></li>
     <li><a href="#reviews"><span>48:00</span>レビュー</a></li>
     <li><a href="/guides/"><span>GUIDE</span>活用ガイド</a></li>
@@ -771,33 +956,90 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     <p class="eyebrow"><span class="tc">00:00</span><span>Texter</span><span class="dim">AI文字起こし・議事録アプリ</span></p>
     <div class="hero-top">
       <h1 class="h1" id="hero-title" aria-label="録るだけで、議事録もタスクも。"><span aria-hidden="true"><span class="line">録るだけで、</span><span class="line">議事録もタスクも。</span></span></h1>
-      <p class="one">文字起こし・話者識別・要約・タスク整理まで自動。</p>
+      <p class="one">録音を文字にして、要約・タスク整理まで。<br>あとから過去の発言も確かめられます。</p>
     </div>
-    <div class="hero-side">
+    <div class="hero-side" id="download">
       <div class="stores">
-        <a class="btn btn-solid" href="https://apps.apple.com/jp/app/id1482592304?pt=489812&amp;ct=lp&amp;mt=8" target="_blank" rel="noopener noreferrer"><svg><use href="#i-apple"/></svg>App Store</a>
-        <a class="btn btn-line" href="https://play.google.com/store/apps/details?id=com.matz.Texter" target="_blank" rel="noopener noreferrer"><svg><use href="#i-gplay"/></svg>Google Play</a>
+        <a class="btn btn-solid" data-cta="lp-top" href="https://apps.apple.com/jp/app/id1482592304?pt=489812&amp;ct=lp&amp;mt=8" target="_blank" rel="noopener noreferrer" aria-label="iPhone・iPad用をApp Storeで見る"><svg aria-hidden="true"><use href="#i-apple"/></svg>App Store</a>
+        <a class="btn btn-line" data-cta="lp-top" href="https://play.google.com/store/apps/details?id=com.matz.Texter" target="_blank" rel="noopener noreferrer" aria-label="Android用をGoogle Playで見る"><svg aria-hidden="true"><use href="#i-gplay"/></svg>Google Play</a>
       </div>
+      <p class="store-hint">無料でダウンロード<span> · </span><a href="#pricing">無料枠と料金</a></p>
     </div>
-
-    <p class="hero-route"><a href="/interview/">取材・インタビューに使う方へ →</a></p>
     <div class="scrub" id="scrub">
-      <div class="scrub-title"><b>その瞬間に、戻れる。</b><span>先月の会議を、ドラッグで辿ってみてください。</span></div>
-      <div class="scrub-meta"><span><b>Q.</b> 先月の定例で決まった納期は？</span><span class="hint">ハンドルをドラッグして、7月の記録をさかのぼる</span></div>
+      <div class="scrub-title"><b>その瞬間に、戻れる。</b><span>公開後、申込フォームはどう変わった？</span><a class="demo-jump" href="#film"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>10/7の実演を見る</a></div>
+      <div class="scrub-meta"><b>キャンペーンの記録</b><span>架空の会話・合成音声</span></div>
       <div class="lane">
-        <div class="card hit" id="card">
-          <div class="card-top"><span id="cardLabel">根拠</span><span class="cdate" id="cardDate">7/15（火）</span></div>
-          <div class="eh"><span class="num">1</span><span id="cardTag">週次定例</span></div>
-          <p class="card-body" id="cardBody">「じゃあ納期は29日の金曜で。デザインの確認を先に終わらせておいてね。」</p>
-          <div class="card-foot"><button type="button" class="playb" id="cardPlay"><svg class="ico"><use href="#i-play"/></svg><span id="cardFootT">12:34から再生</span></button><span class="open">ノートを開く</span><span class="none" id="cardNone"></span></div>
+        <div class="card" id="card">
+          <div class="card-top"><time class="cdate" id="cardDate" datetime="10-07">10/7</time><h2 class="eh" id="cardTag">最終確認は、誰がいつまでに？</h2></div>
+          <p class="card-summary" id="cardSummary">14日公開。田中さんが12日までに最終確認。</p>
+          <blockquote class="card-body" id="cardQuote">「田中さん、12日までに最終確認お願いできますか。」</blockquote>
+          <div class="card-foot">
+            <button type="button" class="playb" id="cardPlay"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span id="cardFootT">発言を聞く</span><time id="singleMomentTime" hidden></time></button>
+            <div class="moments" id="moments" role="group" aria-label="聞き直す発言" hidden></div>
+            <button type="button" class="transcript-toggle" id="recordTranscriptToggle" aria-expanded="false" aria-controls="recordTranscript" hidden>全文と音声</button>
+          </div>
         </div>
       </div>
       <div class="track" id="track">
-        <div class="bars" id="bars"></div>
-        <div class="playhead" id="playhead"></div>
-        <div class="handle" id="handle" role="slider" tabindex="0" aria-label="7月の記録をさかのぼる" aria-valuemin="1" aria-valuemax="23" aria-valuenow="11" aria-valuetext="7月15日 週次定例"></div>
+        <div class="bars" id="bars" aria-hidden="true"></div><div class="audio-cursor" id="audioCursor" hidden aria-hidden="true"></div><div class="playhead" id="playhead"></div>
+        <div class="handle" id="handle" role="slider" tabindex="0" aria-label="キャンペーンの記録の日付" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" aria-valuetext="10月7日" aria-describedby="cardSummary"></div>
       </div>
-      <div class="dates" id="dates" aria-hidden="true"></div>
+      <div class="dates" id="dates" aria-label="記録の日付を選択" role="group">
+        <button type="button" aria-pressed="true"><time datetime="10-07">10/7</time> <span>公開を決定</span></button>
+        <button type="button" aria-pressed="false"><time datetime="10-14">10/14</time> <span>離脱を発見</span></button>
+        <button type="button" aria-pressed="false"><time datetime="10-21">10/21</time> <span>理由が判明</span></button>
+        <button type="button" aria-pressed="false"><time datetime="10-28">10/28</time> <span>変化を確認</span></button>
+      </div>
+      <div class="record-transcript" id="recordTranscript" hidden>
+        <div class="record-transcript-lead">
+          <p class="record-audio-label" id="recordAudioLabel">会話全体を聞く</p>
+          <audio controls preload="metadata" id="recordAudio" aria-labelledby="recordAudioLabel"></audio>
+        </div>
+        <p id="recordTranscriptText"></p>
+      </div>
+      <audio preload="none" id="excerpt" src="assets/campaign.mp3"></audio>
+      <p class="sr" role="status" id="audioState"></p>
+      <noscript><audio controls preload="none" src="assets/campaign.mp3"></audio></noscript>
+    </div>
+    <div class="after-track"><a class="small-demo-jump" href="#film"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>10/7の会話が議事録になるまで <span class="mono">00:19</span></a><a href="/interview/" target="_blank" rel="noopener noreferrer">取材・インタビューに使う方へ →</a></div>
+  </div>
+</section>
+<section class="chapter field f-key" id="demo" data-tc="00:03" aria-labelledby="demo-title">
+  <div class="wrap">
+    <div class="ch-rule"><p class="eyebrow"><span class="tc">00:03</span><span>Texterのある仕事風景</span></p><span class="en">iPhone</span></div>
+    <div class="grid ch-head">
+      <h2 class="h2" id="demo-title"><span class="w">会話が、</span><span class="w">次の行動につながる。</span></h2>
+      <p class="lead">10月7日の会話が、議事録と「やること」に。iPhone版のTexterで担当と期限を確かめ、元の発言にも戻れます。</p>
+    </div>
+    <div class="sample grid">
+      <figure class="film">
+        <div class="player" id="film">
+          <video controls playsinline preload="none" width="1206" height="1716" aria-label="キャンペーン会議の文字起こし、要約、担当と期限、原音再生。字幕付き19秒" poster="assets/campaign.webp" src="assets/campaign.mp4"><track kind="captions" src="assets/campaign.vtt" srclang="ja" label="日本語"></video>
+          <button hidden type="button" id="filmStart" aria-label="iPhoneでの実演動画を再生、19秒"><span class="btn btn-solid"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>動画を再生 <span class="mono">00:19</span></span></button>
+        </div>
+        <p hidden id="filmError" role="alert">動画を再生できませんでした。<a href="#audio">会話の音声と文字起こしを確認する</a></p>
+        <figcaption>iPhone版の実画面をシミュレータで撮影・編集。<br>架空の会話・合成音声・日本語字幕あり</figcaption>
+      </figure>
+      <div class="sample-notes">
+        <div id="checked"><p class="cue"><span class="mono">00:06</span>決まったことと、持ち越したこと</p>
+          <p>公開は<strong>14日</strong>に決定。広告予算は、翌日の打ち合わせで見積もりを確認してから決めることに。</p>
+        </div>
+        <div><p class="cue"><span class="mono">00:12</span>「やること」に担当と期限</p>
+          <p class="sample-task">キャンペーンの最終確認</p>
+          <dl class="sample-assignment"><div><dt>担当</dt><dd>田中さん</dd></div><div><dt>期限</dt><dd>12日まで</dd></div></dl>
+          <p class="sample-task-detail">スマートフォンで、申し込みが完了するところまで確認する。</p>
+        </div>
+        <div id="audio"><p class="cue"><span class="mono">00:15</span>元の会話を聞き直す</p>
+          <audio controls id="meeting" preload="none" src="assets/campaign.mp3" aria-label="合成音声による打ち合わせの全編、39秒"></audio>
+          <details><summary>文字起こし全文を読む（39秒）</summary>
+            <p>［スピーカー1］<br>じゃあ、キャンペーンの公開は14日にしましょう。田中さん、12日までに最終確認お願いできますか。</p>
+            <p>［スピーカー2］<br>はい、私のほうで確認します。前回、スマホからだと申込ボタンが見つけにくいっていう声が多かったので、今回は実際に申込が完了するところまで通して見ておきますね。あ、そういえば、広告の予算はもう決まりました？</p>
+            <p>［スピーカー1］<br>いえ、まだです。明日の打ち合わせで見積もりを見て決めましょう。前回は初日に申込が集中して、問い合わせの対応が追いつかなかったんですよね。今回は、初日から一気に広告を出すか、何日かに分けるか、そこも一緒に相談したいです。</p>
+          </details>
+          <p class="caption">音声はクラウドで文字にしました。最後の場面は「文ごとに分割表示」を使っています。iOS版の要約は本文200文字からです。<a href="/faq/#data-sent">送信するデータを確認</a></p>
+          <a href="/guides/ai-minutes/">別の会議で議事録の作り方を見る（47秒）→</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -808,7 +1050,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     <div class="ch-rule"><p class="eyebrow"><span class="tc">04:00</span><span>01 — 記録する</span></p><span class="en">RECORD</span></div>
     <div class="grid ch-head">
       <h2 class="h2" id="record-title"><span class="w">録音も、取り込みも、</span><span class="w">手首からも。</span></h2>
-      <p class="lead">記録の入口はどこにでも。思い立った瞬間に始められます。</p>
+      <p class="lead">ここからはiPhone版の機能を図解します。Android版ではApple Watch録音と音声入力キーボードは使えません。<a href="/pricing/#android">機能の違いを見る</a></p>
     </div>
     <div class="grid ch-body">
       <figure class="fig reveal" data-typing>
@@ -836,7 +1078,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
         </div>
 
         </div></div>
-        <figcaption class="cap">※ 画面はイメージです</figcaption>
       </figure>
       <div class="feats">
         <article class="feat reveal"><div class="k"><span class="mono">01.1</span><svg class="ico"><use href="#i-mic"/></svg></div><h3>録音してそのまま文字起こし</h3><p>録音ボタンひとつで、話しながらリアルタイムに文字化。長時間の会議や講義もそのまま記録できます。</p></article>
@@ -877,10 +1118,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
         </div>
 
         </div></div>
-        <figcaption class="cap">※ 画面はイメージです</figcaption>
       </figure>
       <div class="feats">
-        <article class="feat reveal"><div class="k"><span class="mono">02.1</span><svg class="ico"><use href="#i-lines"/></svg></div><h3>高精度な文字起こしと話者識別</h3><p>録音ファイルをクラウドで文字起こしすると、句読点も自動で整います。話者識別を使うと誰の発言かを分けて記録でき、無料でも60分まで使えます。</p></article>
+        <article class="feat reveal"><div class="k"><span class="mono">02.1</span><svg class="ico"><use href="#i-lines"/></svg></div><h3>高精度な文字起こしと話者識別</h3><p>録音ファイルをクラウドで文字起こしすると、句読点も自動で整います。話者識別はiPhone版で音声60分まで無料です。Android版ではPremiumが必要です。</p></article>
         <article class="feat reveal"><div class="k"><span class="mono">02.2</span><svg class="ico"><use href="#i-spark"/></svg></div><h3>要約と内容まとめ</h3><p>会議・取材・講義など20種のテンプレートで要約。内容まとめは2カラム比較やフローチャートなど、内容に合う形式をAIが選びます。<a href="/guides/interview-transcription-writing/#actual-sample">実際の文字起こし・要約を見る</a></p></article>
         <article class="feat reveal"><div class="k"><span class="mono">02.3</span><svg class="ico"><use href="#i-globe"/></svg></div><h3>99言語の文字起こしと翻訳</h3><p>音声・動画ファイルは99言語の文字起こしに対応。DeepL・Google翻訳と連携し、文字起こしをその場で翻訳できます。</p></article>
       </div>
@@ -912,7 +1152,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
               <div class="eh"><span class="num">1</span>週次定例</div>
               <div class="ed">7/15</div>
               <p class="ex">「じゃあ納期は29日の金曜で。デザインの確認を先に終わらせておいてね。」</p>
-              <div class="links"><button type="button" class="play" data-t="12:34"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z"/></svg>12:34から再生</button><span>ノートを開く</span></div>
+              <div class="links"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z"/></svg>12:34から再生</span><span>ノートを開く</span></div>
             </div>
             <div class="ubub" style="margin-top:18px">見積もりはいつ送る？</div>
             <div class="ai"><img src="/img/appicon.png" alt="">Texter AI</div>
@@ -922,7 +1162,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
               <div class="eh"><span class="num">1</span>週次定例</div>
               <div class="ed">7/15</div>
               <p class="ex">「見積もりは28日に送ります。」</p>
-              <div class="links"><button type="button" class="play" data-t="14:02"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z"/></svg>14:02から再生</button><span>ノートを開く</span></div>
+              <div class="links"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z"/></svg>14:02から再生</span><span>ノートを開く</span></div>
             </div>
             <div class="fb"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v10H4V10zM7 10l4-7c1.5 0 2.5 1 2.5 2.5V9h5a2 2 0 0 1 2 2.3l-1.2 6.8A2 2 0 0 1 17.3 20H7"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 14V4h3v10zM17 14l-4 7c-1.5 0-2.5-1-2.5-2.5V15h-5a2 2 0 0 1-2-2.3l1.2-6.8A2 2 0 0 1 6.7 4H17"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>コピー</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>共有</span></div>
           </div>
@@ -930,7 +1170,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
         </div>
 
         </div></div>
-        <figcaption class="cap">※ 画面はイメージです</figcaption>
       </figure>
       <div class="feats">
         <article class="feat reveal"><div class="k"><span class="mono">03.1</span><svg class="ico"><use href="#i-chat"/></svg></div><h3>すべてのノートに聞く</h3><p>「先月の定例で決まった納期は？」のように、ノートをまたいで質問。探すのではなく、聞くだけです。</p></article>
@@ -947,12 +1186,12 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     <div class="ch-rule"><p class="eyebrow"><span class="tc">18:00</span><span>04 — 行動する</span></p><span class="en">ACT</span></div>
     <div class="grid ch-head">
       <h2 class="h2" id="act-title"><span class="w">やることまで、</span><span class="w">自動で拾う。</span></h2>
-      <p class="lead">AIがタスク候補を抽出し、会議後の整理を手伝います。担当者や期限を確認して活用できます。<a href="/guides/iphone-meeting-action-items-reminder/">やることから通知を設定する方法</a></p>
+      <p class="lead">会話の中の依頼を、担当者や期限と一緒に「やること」にまとめます。<a href="/guides/iphone-meeting-action-items-reminder/">やることから通知を設定する方法</a></p>
     </div>
     <div class="grid ch-body flip">
       <figure class="fig reveal">
         <div class="phone" aria-hidden="true"><div class="island"></div><div class="screen">
-<!-- S4 アクションアイテム -->
+<!-- S4 やること -->
         <div class="s s4 psheet canvas active" data-s="4">
           <div class="grabber"></div>
           <div class="navbar"><span class="l"><span class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span></span><span class="t">内容まとめ</span><span class="r"><span class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></span></span></div>
@@ -960,7 +1199,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
             <p class="ttl">週次定例</p>
             <p class="tsub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19a6 6 0 0 1 12 0M14.5 18.5A4.5 4.5 0 0 1 21 15.5v3"/></svg>納期・デザイン確認・見積もりの確認</p>
             <div class="acard">
-              <div class="ah"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l1.5 1.5L8 6M4 13l1.5 1.5L8 12M4 19l1.5 1.5L8 18M11 7h9M11 13h9M11 19h9"/></svg><b>アクションアイテム</b><span class="pp">すべてリマインダーへ</span></div>
+              <div class="ah"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l1.5 1.5L8 6M4 13l1.5 1.5L8 12M4 19l1.5 1.5L8 18M11 7h9M11 13h9M11 19h9"/></svg><b>やること</b><span class="pp">すべてリマインダーへ</span></div>
               <div class="arow"><div><div class="at">デザイン確認を完了する</div><div class="am"><span class="who">話者B</span>8/29まで</div></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 15l6-6M10 9h5v5"/></svg></div>
               <div class="arow"><div><div class="at">見積もりの送付</div><div class="am"><span class="who">話者A</span>7/28</div></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 15l6-6M10 9h5v5"/></svg></div>
               <div class="arow"><div><div class="at">仕様書のレビュー依頼</div><div class="am"><span class="who">自分</span>明日</div></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 15l6-6M10 9h5v5"/></svg></div>
@@ -974,12 +1213,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
         </div>
 
         </div></div>
-        <figcaption class="cap">※ 画面はイメージです</figcaption>
       </figure>
       <div class="feats">
-        <article class="feat reveal"><div class="k"><span class="mono">04.1</span><svg class="ico"><use href="#i-check"/></svg></div><h3>タスクを自動抽出</h3><p>「〜しておいて」「来週までに」。会話からタスク候補をAIが抽出し、リストにまとめます。内容は元の発言と照合してください。</p></article>
+        <article class="feat reveal"><div class="k"><span class="mono">04.1</span><svg class="ico"><use href="#i-check"/></svg></div><h3>タスクを自動抽出</h3><p>「来週までに確認します」。こうした約束をAIが拾い上げます。内容は元の発言と照合してください。</p></article>
         <article class="feat reveal"><div class="k"><span class="mono">04.2</span><svg class="ico"><use href="#i-bell"/></svg></div><h3>ワンタップでリマインダー</h3><p>期限・担当者も読み取って、そのままリマインダーに登録。設定した日時に通知でお知らせします。</p></article>
-        <article class="feat reveal"><div class="k"><span class="mono">04.3</span><svg class="ico"><use href="#i-share"/></svg></div><h3>共有・書き出し</h3><p>文字起こし・要約・アクションアイテムをテキストやPDF、Markdownで書き出し。チームへの共有もその場で。</p></article>
+        <article class="feat reveal"><div class="k"><span class="mono">04.3</span><svg class="ico"><use href="#i-share"/></svg></div><h3>共有・書き出し</h3><p>文字起こし・要約・やることをテキストやPDF、Markdownで書き出し。チームへの共有もその場で。</p></article>
       </div>
     </div>
   </div>
@@ -1015,7 +1253,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     <ol class="rows" style="list-style:none;padding:0;margin-bottom:0">
       <li class="row reveal"><span class="n">1</span><h3>インタビューする人へ</h3><p>取材の録音を文字にして、要約で整理。過去の取材にも、根拠の発言つきで質問できます。<a href="/interview/">取材・インタビューでの使い方</a></p><svg class="ico"><use href="#i-arrow"/></svg></li>
       <li class="row reveal"><span class="n">2</span><h3>動画を作る人へ</h3><p>動画を取り込んで文字起こし。字幕ファイルのSRTか、字幕を入れた動画で書き出せます。<a href="/subtitle/">動画の字幕づくり</a></p><svg class="ico"><use href="#i-arrow"/></svg></li>
-      <li class="row reveal"><span class="n">3</span><h3>聴覚サポートに</h3><p>会話をその場で文字にして、画面で見せられます。無料版のリアルタイム文字起こしは、1回3分・1日15分までです。<a href="/hearing-support/">聴覚サポートでの使い方</a></p><svg class="ico"><use href="#i-arrow"/></svg></li>
+      <li class="row reveal"><span class="n">3</span><h3>聴覚サポートに</h3><p>会話をその場で文字にして、画面で見せられます。iPhone無料版のリアルタイム文字起こしは、1回3分・1日15分までです。<a href="/hearing-support/">聴覚サポートでの使い方</a></p><svg class="ico"><use href="#i-arrow"/></svg></li>
     </ol>
     <p class="foot-note">会議の議事録づくりは<a href="/guides/ai-minutes/">録音から議事録を作る方法</a>、そのほかの使い方は<a href="/guides/">活用ガイド</a>をご覧ください。</p>
   </div>
@@ -1027,76 +1265,70 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     <div class="ch-rule"><p class="eyebrow"><span class="tc">40:00</span><span>07 — 料金</span></p><span class="en">PRICING</span></div>
     <div class="grid ch-head">
       <h2 class="h2" id="pricing-title"><span class="w">まずは、</span><span class="w">無料で。</span></h2>
-      <p class="lead">もっと使いたくなったら、Premiumへ。</p>
+      <p class="lead">無料で使える範囲と、チケット・Premiumの違いを端末ごとに比べられます。</p>
     </div>
-    <p class="foot-note">以下はiPhone版・日本の料金と利用枠です。Android版は条件が異なります。<a href="/pricing/#android">対応表と利用条件</a></p>
-    <div class="toggle"><span class="lbl act" id="lblM">月額</span><button class="sw" id="planSw" role="switch" aria-checked="false" aria-label="年額払い"></button><span class="lbl" id="lblY">年額</span><span class="off" id="offChip" hidden>月額払い比 約59%OFF</span></div>
-    <div class="grid plans">
-      <div class="plan">
-        <div class="nm"><span>FREE</span></div>
-        <p class="price">¥0</p>
-        <p class="eq">&nbsp;</p>
-        <p class="desc">まずは無料で試してみる</p>
-        <ul>
-          <li><svg class="ico"><use href="#i-tick"/></svg>リアルタイム文字起こし（1回3分、1日15分）</li>
-          <li><svg class="ico"><use href="#i-tick"/></svg>画像文字起こし（5回/日）</li>
-          <li><svg class="ico"><use href="#i-tick"/></svg>リアルタイム翻訳</li>
-          <li><svg class="ico"><use href="#i-tick"/></svg>ファイルの文字起こし（処理時間の累積枠）</li>
-          <li><svg class="ico"><use href="#i-tick"/></svg>録音ファイルの話者識別（音声60分まで）</li>
-          <li><svg class="ico"><use href="#i-tick"/></svg>要約・AIチャット（各1日3回）</li>
-        </ul>
-        <p class="desc"><a href="/pricing/#sixty-minutes">60分の録音を処理する条件</a></p>
-        <a class="btn btn-line" href="https://apps.apple.com/jp/app/id1482592304?pt=489812&amp;ct=lp&amp;mt=8" target="_blank" rel="noopener noreferrer">無料で始める</a>
+    <fieldset class="tc-fees" id="ticket-plan">
+      <legend class="sr">日本の料金を表示する端末</legend>
+      <input type="radio" name="tc-os" id="tc-ios" class="sr" checked>
+      <label for="tc-ios">iPhone</label>
+      <input type="radio" name="tc-os" id="tc-android" class="sr">
+      <label for="tc-android">Android</label>
+      <div class="tc-options tc-iphone">
+        <div class="tc-actions">
+          <a class="tc-more" href="/pricing/#plans" target="_blank" rel="noopener noreferrer">料金と利用上限 <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-solid" href="https://apps.apple.com/jp/app/id1482592304?pt=489812&amp;ct=lp&amp;mt=8" target="_blank" rel="noopener noreferrer" data-cta="lp-pricing"><svg aria-hidden="true"><use href="#i-apple"/></svg>App Store</a>
+        </div>
+        <div class="tc-rates">
+          <article>
+            <h3><span>FREE</span>短い録音を試す</h3>
+            <p class="price">¥0</p>
+            <p>録音しながらの文字起こしは1回3分、1日15分まで。要約とAIチャットはそれぞれ1日3回までです。</p>
+            <p>iOS 26以降の対応端末・言語では「この端末を優先」で端末内で処理できる場合は無料です。広告の視聴が必要な場合があります。クラウドの無料枠は処理時間の累積制で、毎月の補充はありません。</p>
+          </article>
+          <article>
+            <h3><span>TICKET</span>録音ファイルを単発で</h3>
+            <p class="price">¥500<small>/ 音声1時間</small></p>
+            <p>クラウドの無料枠を使い切ると、チケットを購入できる場合があります。自動更新はありません。</p>
+            <p>1ファイルは1GB・2時間まで。録音中の文字起こしや要約の枠は増えません。<a href="/pricing/#ticket">購入条件</a></p>
+          </article>
+          <article>
+            <h3><span>PREMIUM</span>繰り返し使う</h3>
+
+            <dl class="cycles"><dt>1か月</dt><dd>¥1,800<small>/月</small></dd><dt>1年</dt><dd>¥8,800<small>/年</small></dd></dl><p>録音中の文字起こしは月額なら月<span id="rtHours">5</span>時間、年額なら月10時間です。どちらも自動更新です。</p>
+            <p>標準のクラウド文字起こしは月の時間枠なし。1件1GB・2時間まで。</p><ul><li>「別の利用枠」のクラウド文字起こしは月額で月<span id="awsHours">3</span>時間、年額で月5時間。<a href="/pricing/#file-limits">方式別の上限</a></li></ul>
+          </article>
+        </div>
+        <details class="tc-case">
+          <summary id="recording-options-title">60分の録音が月に何本あれば、月額のほうが安い？</summary>
+          <p>60分ちょうどの録音なら、月4本からです。月3本はチケット3枚で¥1,500、月4本は4枚で¥2,000。Premiumは月額¥1,800です。クラウドの無料枠を使い切り、チケットを購入できる場合の比較です。</p>
+          <a class="tc-more" href="/pricing/#sixty-minutes" target="_blank" rel="noopener noreferrer">60分の録音に使える方法を比べる <span aria-hidden="true">↗</span></a>
+        </details>
       </div>
-      <div class="plan">
-        <div class="nm"><span>PREMIUM</span></div>
-        <p class="price" id="pPrice">¥1,800<small>/月</small></p>
-        <p class="eq" id="pEq">&nbsp;</p>
-        <p class="desc">月額の対象者には3日間無料トライアル。適用条件・期間は購入画面で確認できます。</p>
-        <ul>
-          <li><svg class="ico"><use href="#i-tick"/></svg>ファイル文字起こしは月の枠なし（1GB・2時間/件までの方式）</li>
-          <li><svg class="ico"><use href="#i-tick"/></svg>話者識別は60分の上限なし。録音しながらも使える</li>
-          <li><svg class="ico"><use href="#i-tick"/></svg><span>リアルタイム音声認識 (<span id="rtHours">5</span>時間/月)</span></li>
-          <li><svg class="ico"><use href="#i-tick"/></svg><span>「別の利用枠」のクラウド文字起こし：<span id="awsHours">3</span>時間/月</span></li>
-          <li><svg class="ico"><use href="#i-tick"/></svg>「ノートに聞く」AIチャット（すべてのノート対応）</li>
-          <li><svg class="ico"><use href="#i-tick"/></svg>要約テンプレート 20種</li>
-          <li><svg class="ico"><use href="#i-tick"/></svg>アクションアイテム抽出</li>
-          <li><svg class="ico"><use href="#i-tick"/></svg>画像文字起こし 1,000単位/日</li>
-          <li><svg class="ico"><use href="#i-tick"/></svg>自動無音カット・動画字幕生成</li>
-          <li><svg class="ico"><use href="#i-tick"/></svg>話題マップ・内容まとめ</li>
-          <li><svg class="ico"><use href="#i-tick"/></svg>ワードクラウド</li>
-          <li><svg class="ico"><use href="#i-tick"/></svg>広告非表示</li>
-        </ul>
-        <p class="desc"><a href="/pricing/#file-limits">方式別の上限</a>をご確認ください。自動更新の契約で、無料トライアル後は課金が始まります。</p>
-        <a class="btn btn-solid" href="https://apps.apple.com/jp/app/id1482592304?pt=489812&amp;ct=lp&amp;mt=8" target="_blank" rel="noopener noreferrer">App Storeでプランを確認する</a>
+      <div class="tc-options tc-droid">
+        <div class="tc-actions">
+          <a class="tc-more" href="/pricing/#android" target="_blank" rel="noopener noreferrer">料金と利用上限 <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-solid" href="https://play.google.com/store/apps/details?id=com.matz.Texter" target="_blank" rel="noopener noreferrer" data-cta="lp-pricing"><svg aria-hidden="true"><use href="#i-gplay"/></svg>Google Play</a>
+        </div>
+        <div class="tc-rates">
+          <article>
+            <h3><span>FREE</span>まずは無料で試す</h3>
+            <p class="price">¥0</p>
+            <p>録音ファイルの文字起こしは月20分が目安です。無料枠を超えると、次の取り込み時に案内が表示されます。</p>
+          </article>
+          <article>
+            <h3><span>TICKET</span>録音ファイルを単発で</h3>
+            <p class="price">¥500<small>/ 音声1時間</small></p>
+            <p>クラウド取込専用。1ファイルは256MB・2時間まで。自動更新はありません。</p>
+          </article>
+          <article>
+            <h3><span>PREMIUM</span>繰り返し使う</h3>
+
+            <dl class="cycles"><dt>1か月</dt><dd>¥1,800<small>/月</small></dd><dt>6か月</dt><dd>¥5,400</dd><dt>1年</dt><dd>¥8,800<small>/年</small></dd></dl><p>自動更新のプランです。更新条件はGoogle Playの購入画面でご確認ください。</p>
+          </article>
+        </div>
       </div>
-      <div class="plan" id="ticket-plan">
-        <div class="nm"><span>TICKET</span></div>
-        <p class="price">¥500<small>/音声1時間</small></p>
-        <p class="eq">自動更新なし</p>
-        <p class="desc">今回の1本だけ、文字にしたい</p>
-        <ul>
-          <li><svg class="ico"><use href="#i-tick"/></svg>ファイル文字起こし専用のチケット</li>
-          <li><svg class="ico"><use href="#i-tick"/></svg>残った時間は失効しません</li>
-          <li><svg class="ico"><use href="#i-tick"/></svg>録音ファイルの話者識別にも使えます</li>
-          <li class="no"><span aria-hidden="true">×</span>自動無音カットには使えません</li>
-          <li class="no"><span aria-hidden="true">×</span>要約・AIチャットの回数は増えません</li>
-        </ul>
-        <p class="desc">クラウド文字起こしの無料枠を使い切ったときに、アプリの上限画面で案内されます。Premium加入中など、表示されない条件があります。</p>
-        <a class="btn btn-line" href="/pricing/#ticket">チケットの範囲と購入条件を見る</a>
-      </div>
-    </div>
-    <section class="recording-options" aria-labelledby="recording-options-title">
-      <h3 id="recording-options-title">録音済みの60分、どれで文字にする？</h3>
-      <dl>
-        <div><dt>まず無料で試す</dt><dd>iOS 26以降の対応端末では、広告視聴で端末内文字起こしを利用できます。クラウドの無料枠は処理時間で数える累積制で、音声60分を保証する枠ではありません。</dd></div>
-        <div><dt>無料枠を使い切り、文字起こしだけをしたい</dt><dd>チケットが表示される場合は、60分まで1枚 ¥500。要約やAIチャットの枠は増えません。</dd></div>
-        <div><dt>録音ファイルの話者を分けたい</dt><dd>無料でも音声60分まで使えます。枠を使い切ったあとは、チケットでも使えます。</dd></div>
-        <div><dt>60分の上限なしで話者を分けたい、繰り返し取材してAIも使いたい</dt><dd>Premiumでは、話者識別に60分の上限がなく、録音しながらも使えます。要約・AIチャットの回数制限もありません。ファイルの文字起こしには方式ごとの上限があります。</dd></div>
-      </dl>
-      <p>リアルタイム録音の無料枠（1回3分・1日15分）とは別です。<a href="/pricing/#sixty-minutes">対応条件と60分の比較を見る</a></p>
-    </section>
-    <p class="foot-note">週額 ¥600 は解約時の案内でのみ表示されます。条件の比較は<a href="/pricing/">料金と利用条件</a>をご覧ください。</p>
+    </fieldset>
+    <p class="foot-note">日本の標準料金です。購入画面に無料体験が表示された方は、3日間無料で試せます。対象プランはiPhoneが月額・年額、Androidが月額です。解約しない場合は体験終了後に課金され、自動更新されます。価格と適用条件は購入画面でご確認ください。<a href="/pricing/#method" target="_blank" rel="noopener noreferrer">料金の確認方法</a></p>
   </div>
 </section>
 
@@ -1166,6 +1398,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   </div>
 </footer>
 
+<script src="assets/campaign-history.js"></script>
 <script>
 (() => {
   'use strict';
@@ -1182,7 +1415,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     for (const c of t) { const s = document.createElement('span'); s.className = 'ch'; s.textContent = c; s.style.setProperty('--i', ci++); line.appendChild(s); }
   });
 
-  function mulberry32(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
   /* ---------- reveal + wipe (once) + the recording screen types when it comes into view ---------- */
   function typeOnce(fig) {
@@ -1197,142 +1429,337 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 
   const onResize = [];
-  /* ---------- Hero scrubber: 23 weekday recordings in July ---------- */
-  const DAYS = [1,2,3,4,7,8,9,10,11,14,15,16,17,18,21,22,23,24,25,28,29,30,31];
-  const WD = '日月火水木金土';
-  const KINDS = ['打ち合わせ', '取材', '1on1', '講義メモ', 'ブレスト'];
-  const rnd = mulberry32(715);
-  const data = DAYS.map(d => {
-    const w = WD[(d + 1) % 7], tue = w === '火';
-    return { d, w, tue, kind: tue ? '週次定例' : KINDS[Math.floor(rnd() * KINDS.length)], notes: 1 + Math.floor(rnd() * 3), acts: 1 + Math.floor(rnd() * 6), h: tue ? .66 + rnd() * .2 : .22 + rnd() * .46 };
+  // The first 10.24 seconds of campaign.mp3, one peak (dB) per 80 ms.
+  const peaks = [
+    -23,-19,-22,-24,-24,-43,-20,-21,-22,-21,-20,-18,-28,-18,-28,-19,-18,-19,-23,-22,-26,-19,-18,-17,-27,-24,-22,-27,-23,-22,-21,-23,
+    -38,-44,-49,-47,-48,-50,-54,-43,-23,-25,-22,-23,-22,-26,-44,-26,-23,-21,-20,-20,-23,-22,-23,-23,-19,-18,-19,-20,-22,-22,-25,-22,
+    -26,-30,-22,-20,-21,-25,-23,-22,-22,-24,-27,-29,-35,-27,-28,-34,-44,-54,-43,-20,-19,-36,-45,-48,-47,-26,-18,-20,-37,-17,-21,-19,
+    -17,-17,-16,-25,-25,-14,-14,-17,-17,-15,-18,-43,-46,-43,-45,-44,-43,-41,-42,-44,-47,-48,-49,-18,-20,-24,-21,-20,-19,-22,-51,-18
+  ];
+  const track = $('#track'), handle = $('#handle'), card = $('#card'), bars = $('#bars');
+  const scrubber = $('#scrub'), playhead = $('#playhead'), cursor = $('#audioCursor');
+  const excerpt = $('#excerpt'), play = $('#cardPlay'), state = $('#audioState');
+  const cardDate = $('#cardDate'), cardTag = $('#cardTag'), cardSummary = $('#cardSummary'), cardQuote = $('#cardQuote');
+  const momentList = $('#moments'), singleTime = $('#singleMomentTime'), dates = $$('#dates button');
+  const transcript = $('#recordTranscript'), transcriptText = $('#recordTranscriptText'), transcriptToggle = $('#recordTranscriptToggle');
+  const recordAudio = $('#recordAudio');
+  const assets = new URL('.', excerpt.src);
+  const firstRecord = {
+    date: '10/7', title: cardTag.textContent, summary: cardSummary.textContent,
+    audio: 'campaign.mp3', duration: peaks.length * .08,
+    peaks: peaks.map(db => Math.pow(10,(db + 14) / 32)),
+    moments: [
+      {start:3.08,end:6.54,label:'依頼',quote:cardQuote.textContent},
+      {start:6.54,end:8.86,label:'返事',quote:'「はい、私のほうで確認します。」'}
+    ]
+  };
+  const history = window.texterCampaignHistory || [];
+  const records = dates.map(button => {
+    const date = button.querySelector('time').textContent;
+    return date === firstRecord.date ? firstRecord : history.find(record => record.date === date) || {
+      date, title:'会話を準備中', summary:'この日の会話はまだ追加されていません。', peaks:[], moments:[]
+    };
   });
-  const HIT = 10; data[HIT].h = .98;
-  const N = data.length;
-
-  const track = $('#track'), barsEl = $('#bars'), handle = $('#handle'), playhead = $('#playhead'), card = $('#card'), datesEl = $('#dates');
-  if (track && barsEl && handle && card) {
-  const cardLabel = $('#cardLabel'), cardDate = $('#cardDate'), cardTag = $('#cardTag'), cardBody = $('#cardBody'), cardFootT = $('#cardFootT'), cardNone = $('#cardNone');
-  const wr = mulberry32(29);
-  const bars = data.map(b => {
-    const i = document.createElement('i'); if (b.tue) i.className = 'tue';
-    for (let k = 0; k < 7; k++) { const l = document.createElement('b'); const env = Math.sin(((k + .5) / 7) * Math.PI); l.style.height = (Math.max(.08, b.h * (.35 + env * .65) * (.7 + wr() * .3)) * 100).toFixed(1) + '%'; i.appendChild(l); }
-    barsEl.appendChild(i); return i;
+  const waveforms = records.map(record => {
+    const wave = document.createElement('div');
+    wave.className = 'wave';
+    const samples = record.peaks;
+    const count = Math.min(42,samples.length);
+    for (let i = 0; i < count; i++) {
+      const start = Math.floor(i * samples.length / count);
+      const end = Math.floor((i + 1) * samples.length / count);
+      const average = samples.slice(start,end).reduce((sum,peak) => sum + peak,0) / (end - start);
+      const bar = document.createElement('i');
+      bar.style.height = Math.max(5,Math.min(100,average * 100)) + '%';
+      wave.appendChild(bar);
+    }
+    bars.appendChild(wave);
+    return wave;
   });
-  const labels = [];
-  data.forEach((b, i) => { if (b.tue) { const s = document.createElement('span'); s.textContent = `7/${b.d}`; s.dataset.i = i; datesEl.appendChild(s); labels.push(s); } });
-
-  let W = 0, centers = [], x = 0, v = 0, target = null, cur = -1, dragging = false, raf = 0, last = 0;
-  let spring = { z: .8, r: .4 };
-
-  function layout() {
-    const tr = track.getBoundingClientRect();
-    W = tr.width;
-    centers = bars.map(b => { const r = b.getBoundingClientRect(); return r.left - tr.left + r.width / 2; });
-    labels.forEach(l => { l.style.left = centers[+l.dataset.i] + 'px'; });
+  let selected = -1, activeMoment = 0, resume = false, raf = 0, gesture;
+  let centers = [], waveRanges = [];
+  const clamp = (value,min,max) => Math.max(min,Math.min(max,value));
+  const textDate = date => date.replace('/','月') + '日';
+  function setMomentTime(time,start) {
+    const tenths = Math.floor(start * 10 + .5);
+    const seconds = String(Math.floor(tenths % 600 / 10)).padStart(2,'0');
+    time.dateTime = 'PT' + start + 'S';
+    time.textContent = Math.floor(tenths / 600) + ':' + seconds + '.' + (tenths % 10);
   }
-  const nearest = px => { let bi = 0, bd = Infinity; centers.forEach((c, i) => { const d = Math.abs(c - px); if (d < bd) { bd = d; bi = i; } }); return bi; };
-  const rubber = (o, dim, c = .55) => (o * dim * c) / (dim + c * Math.abs(o));
-  const project = (vel, dr = .998) => (vel / 1000) * dr / (1 - dr);
-
-  function setIndex(i) {
-    if (i === cur) return; cur = i;
-    const b = data[i];
-    bars.forEach((el, k) => el.classList.toggle('on', k === i));
-    labels.forEach(l => l.classList.toggle('cur', +l.dataset.i === i));
-    const hit = i === HIT;
-    card.classList.toggle('hit', hit);
-    cardDate.textContent = `7/${b.d}（${b.w}）`;
-    cardTag.textContent = b.kind;
-    if (hit) {
-      cardLabel.textContent = '根拠';
-      cardBody.textContent = '「じゃあ納期は29日の金曜で。デザインの確認を先に終わらせておいてね。」';
-      cardFootT.textContent = '12:34から再生';
-      cardNone.textContent = '';
+  function showTranscript(open) {
+    transcript.hidden = !open;
+    transcriptToggle.setAttribute('aria-expanded',String(open));
+    if (open && !recordAudio.hasAttribute('src')) recordAudio.src = excerpt.src;
+    if (!open) recordAudio.pause();
+  }
+  transcriptToggle.addEventListener('click',() => {
+    const open = transcript.hidden;
+    showTranscript(open);
+    if (open) recordAudio.parentElement.scrollIntoView({block:'nearest',behavior:'instant'});
+  });
+  function measure() {
+    const left = track.getBoundingClientRect().left;
+    centers = dates.map(button => {
+      const rect = button.getBoundingClientRect();
+      return rect.left + rect.width / 2 - left;
+    });
+    waveRanges = waveforms.map(wave => {
+      const rect = wave.getBoundingClientRect();
+      return {left:rect.left - left,width:rect.width};
+    });
+  }
+  function cardOffset(x) {
+    return clamp(x - card.offsetWidth / 2,0,track.clientWidth - card.offsetWidth);
+  }
+  function position(x) {
+    card.style.transform = 'translateX(' + cardOffset(x) + 'px)';
+    handle.style.transform = playhead.style.transform = 'translateX(' + x + 'px)';
+  }
+  function showState(message,visible = false) {
+    state.classList.toggle('sr',!visible);
+    state.textContent = message;
+  }
+  function showPlayback() {
+    const playing = !excerpt.paused;
+    play.dataset.playing = String(playing);
+    $('#cardFootT').textContent = playing ? '一時停止' : resume ? '続きを聞く' : '発言を聞く';
+    if (!playing) cursor.hidden = true;
+  }
+  function stopPlayback() {
+    resume = false;
+    excerpt.pause();
+    showPlayback();
+  }
+  function showMoment(index) {
+    activeMoment = index;
+    const moment = records[selected].moments[index];
+    cardQuote.hidden = !moment;
+    if (!moment) return;
+    cardQuote.textContent = moment.quote.startsWith('「') ? moment.quote : '「' + moment.quote + '」';
+    $$('#moments button').forEach((button,i) => button.setAttribute('aria-pressed',String(i === index)));
+  }
+  function selectDate(index) {
+    if (index === selected) return;
+    const record = records[index];
+    stopPlayback();
+    showState('');
+    selected = index;
+    cardDate.textContent = record.date;
+    cardDate.dateTime = dates[index].querySelector('time').dateTime;
+    cardTag.textContent = record.title;
+    cardSummary.textContent = record.summary;
+    showTranscript(false);
+    $('#recordAudioLabel').textContent = record.date + 'の会話全体を聞く';
+    if (recordAudio.hasAttribute('src')) {
+      recordAudio.removeAttribute('src');
+      recordAudio.load();
+    }
+    transcriptToggle.hidden = !record.details;
+    transcriptText.textContent = record.details || '';
+    handle.setAttribute('aria-valuenow',index + 1);
+    handle.setAttribute('aria-valuetext',textDate(record.date) + ' ' + record.title);
+    dates.forEach((button,i) => button.setAttribute('aria-pressed',String(i === index)));
+    waveforms.forEach((wave,i) => wave.classList.toggle('on',i === index));
+    const hasAudio = Boolean(record.audio && record.moments.length);
+    play.hidden = !hasAudio;
+    singleTime.hidden = !hasAudio || record.moments.length !== 1;
+    momentList.hidden = !hasAudio || record.moments.length < 2;
+    if (!singleTime.hidden) setMomentTime(singleTime,record.moments[0].start);
+    if (hasAudio) {
+      const source = new URL(record.audio,assets).href;
+      if (excerpt.src !== source) excerpt.src = source;
     } else {
-      cardLabel.textContent = 'この日の記録';
-      cardBody.textContent = `議事録 ${b.notes}件 · アクションアイテム ${b.acts}件`;
-      cardNone.textContent = b.tue ? '質問の答えは、この日の定例ではありません' : '質問に関係する発言はありません';
+      excerpt.removeAttribute('src');
+      excerpt.load();
     }
-    handle.setAttribute('aria-valuenow', i + 1);
-    handle.setAttribute('aria-valuetext', `7月${b.d}日 ${b.kind}${hit ? '、納期が決まった発言 12分34秒' : ''}`);
+    momentList.replaceChildren(...(momentList.hidden ? [] : record.moments).map((moment,i) => {
+      const button = document.createElement('button'), time = document.createElement('time');
+      button.type = 'button';
+      setMomentTime(time,moment.start);
+      button.append(time,moment.label);
+      button.addEventListener('click',() => {
+        stopPlayback();
+        showMoment(i);
+        showState(cardQuote.textContent);
+      });
+      return button;
+    }));
+    showMoment(0);
   }
-
-  function render() {
-    handle.style.transform = `translateX(${x}px)`;
-    playhead.style.transform = `translateX(${x}px)`;
-    const cw = card.offsetWidth;
-    const cx = Math.max(0, Math.min(W - cw, x - cw / 2));
-    card.style.transform = `translateX(${cx}px)`;
-    setIndex(nearest(Math.max(centers[0], Math.min(centers[N - 1], x))));
+  function snap(index,announce = true) {
+    selectDate(index);
+    position(centers[index]);
+    if (announce) showState(textDate(records[index].date) + '。' + records[index].summary);
   }
-
-  function tick(t) {
-    const dt = Math.min(.034, last ? (t - last) / 1000 : .016); last = t;
-    if (!dragging && target !== null) {
-      const k = Math.pow(2 * Math.PI / spring.r, 2), c = 4 * Math.PI * spring.z / spring.r;
-      for (let s = 0; s < 4; s++) { const h = dt / 4; const a = -k * (x - target) - c * v; v += a * h; x += v * h; }
-      if (Math.abs(v) < 4 && Math.abs(x - target) < .25) { x = target; v = 0; target = null; }
+  dates.forEach((button,i) => button.addEventListener('click',() => snap(i)));
+  handle.addEventListener('keydown',event => {
+    const step = {ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1}[event.key];
+    if (!step && event.key !== 'Home' && event.key !== 'End') return;
+    event.preventDefault();
+    const next = step ? selected + step : event.key === 'Home' ? 0 : records.length - 1;
+    snap(clamp(next,0,records.length - 1),false);
+  });
+  const dragX = clientX => clamp(clientX - gesture.trackLeft - gesture.grab,centers[0],centers[centers.length - 1]);
+  const indexAt = x => Math.round((x - centers[0]) / (centers[1] - centers[0]));
+  function drag(clientX) {
+    const x = dragX(clientX);
+    scrubber.classList.add('dragging');
+    track.classList.add('dragging');
+    selectDate(indexAt(x));
+    position(x);
+  }
+  track.addEventListener('pointerdown',event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    const grabbedHandle = event.target === handle;
+    const grab = grabbedHandle ? event.clientX - handle.getBoundingClientRect().left - handle.offsetWidth / 2 : 0;
+    // A finger on the track can scroll until it commits to moving horizontally.
+    const pending = event.pointerType === 'touch' && !grabbedHandle;
+    gesture = {id:event.pointerId,pending,grab,start:event.clientX,trackLeft:track.getBoundingClientRect().left,lastX:event.clientX,lastTime:event.timeStamp,velocity:0};
+    track.setPointerCapture(gesture.id);
+    if (!pending) drag(event.clientX);
+  });
+  track.addEventListener('pointermove',event => {
+    if (gesture?.id !== event.pointerId) return;
+    if (gesture.pending && Math.abs(event.clientX - gesture.start) < 7) return;
+    gesture.pending = false;
+    const elapsed = event.timeStamp - gesture.lastTime;
+    if (elapsed > 0) gesture.velocity = (event.clientX - gesture.lastX) / elapsed;
+    gesture.lastTime = event.timeStamp;
+    gesture.lastX = event.clientX;
+    drag(event.clientX);
+  });
+  function finishDrag(index) {
+    const wasDragging = !gesture.pending;
+    gesture = null;
+    scrubber.classList.remove('dragging');
+    track.classList.remove('dragging');
+    snap(index,wasDragging || index !== selected);
+  }
+  track.addEventListener('pointerup',event => {
+    if (gesture?.id !== event.pointerId) return;
+    const maxGlide = (centers[1] - centers[0]) * .28;
+    const glide = !gesture.pending && !reduce() && event.timeStamp - gesture.lastTime < 75
+      ? clamp(gesture.velocity * 85,-maxGlide,maxGlide) : 0;
+    const x = clamp(dragX(event.clientX) + glide,centers[0],centers[centers.length - 1]);
+    finishDrag(indexAt(x));
+  });
+  track.addEventListener('lostpointercapture',event => {
+    if (gesture?.id === event.pointerId) finishDrag(selected);
+  });
+  function syncPlayback() {
+    const record = records[selected];
+    const lastMoment = record.moments[record.moments.length - 1];
+    const time = excerpt.currentTime;
+    if (time >= lastMoment.end) {
+      stopPlayback();
+      return;
     }
-    render();
-    raf = (target !== null) ? requestAnimationFrame(tick) : 0;
-    if (!raf) last = 0;
+    const following = record.moments[activeMoment + 1];
+    if (following && time >= following.start) showMoment(activeMoment + 1);
+    if (!reduce()) {
+      const progress = clamp(time / record.duration,0,1);
+      const wave = waveRanges[selected];
+      cursor.style.left = wave.left + progress * wave.width + 'px';
+      cursor.hidden = false;
+    }
   }
-  function animateTo(i, vel = 0, sp = { z: .8, r: .4 }) {
-    i = Math.max(0, Math.min(N - 1, i));
-    if (reduce()) { x = centers[i]; v = 0; target = null; render(); return; }
-    target = centers[i]; v = vel; spring = sp;
-    if (!raf) raf = requestAnimationFrame(tick);
+  function tick() {
+    if (excerpt.paused) return;
+    syncPlayback();
+    if (!excerpt.paused) raf = requestAnimationFrame(tick);
   }
-
-  let grab = 0, hist = [];
-  track.addEventListener('pointerdown', e => {
-    if (e.button !== 0) return;
-    const tr = track.getBoundingClientRect();
-    const px = e.clientX - tr.left;
-    grab = (e.target === handle) ? px - x : 0;       // respect where the handle was grabbed
-    dragging = true; target = null; v = 0;
-    track.setPointerCapture(e.pointerId); track.classList.add('dragging');
-    hist = [{ x: px - grab, t: e.timeStamp }];
-    move(px - grab);
-    if (e.target !== handle) handle.focus({ preventScroll: true });
+  excerpt.addEventListener('timeupdate',() => { if (!excerpt.paused) syncPlayback(); });
+  excerpt.addEventListener('playing',() => {
+    showState('');
+    resume = true;
+    showPlayback();
+    cancelAnimationFrame(raf);
+    tick();
   });
-  function move(raw) {
-    const lo = centers[0], hi = centers[N - 1];
-    x = raw < lo ? lo - rubber(lo - raw, W) : raw > hi ? hi + rubber(raw - hi, W) : raw;
-    render();
-  }
-  track.addEventListener('pointermove', e => {
-    if (!dragging) return;
-    const px = e.clientX - track.getBoundingClientRect().left - grab;
-    hist.push({ x: px, t: e.timeStamp }); while (hist.length > 2 && e.timeStamp - hist[0].t > 100) hist.shift();
-    move(px);
+  excerpt.addEventListener('pause',() => {
+    if (excerpt.paused) cancelAnimationFrame(raf);
+    showPlayback();
   });
-  function release(e) {
-    if (!dragging) return; dragging = false; track.classList.remove('dragging');
-    let vel = 0;
-    if (hist.length > 1) { const a = hist[0], b = hist[hist.length - 1]; const dt = (b.t - a.t) / 1000; if (dt > 0) vel = (b.x - a.x) / dt; }
-    const proj = Math.max(centers[0], Math.min(centers[N - 1], x + project(vel)));
-    animateTo(nearest(proj), vel, { z: .8, r: .4 });   // momentum projection → snap → spring carrying release velocity
-  }
-  track.addEventListener('pointerup', release);
-  track.addEventListener('pointercancel', release);
-  handle.addEventListener('keydown', e => {
-    const step = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 5, PageDown: -5 }[e.key];
-    let to = null;
-    if (step) to = cur + step; else if (e.key === 'Home') to = 0; else if (e.key === 'End') to = N - 1;
-    if (to === null) return;
-    e.preventDefault(); animateTo(to, 0, { z: 1, r: .3 });
+  excerpt.addEventListener('ended',() => {
+    resume = false;
+    showPlayback();
   });
+  recordAudio.addEventListener('play',() => {
+    if (!recordAudio.paused) stopPlayback();
+  });
+  play.addEventListener('click',() => {
+    if (!excerpt.paused) {
+      excerpt.pause();
+      return;
+    }
+    recordAudio.pause();
+    if (!resume) excerpt.currentTime = records[selected].moments[activeMoment].start;
+    const record = records[selected];
+    excerpt.play().catch(error => {
+      if (error.name === 'AbortError' || record !== records[selected]) return;
+      resume = false;
+      showPlayback();
+      showState('再生できませんでした。表示中の発言をお読みいただけます。',true);
+    });
+    showPlayback();
+  });
+  measure();
+  snap(0,false);
+  if (!reduce() && 'IntersectionObserver' in window && typeof handle.animate === 'function') {
+    let entrance = [];
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      observer.disconnect();
+      if (reduce() || selected !== 0) return;
+      const start = Math.max(handle.offsetWidth / 2,centers[0] - track.clientWidth * .08);
+      const slide = (element,from,to) => element.animate(
+        [{transform:'translateX(' + from + 'px)'},{transform:'translateX(' + to + 'px)'}],
+        {duration:620,easing:'cubic-bezier(.2,.75,.25,1)'}
+      );
+      entrance = [slide(handle,start,centers[0]),slide(playhead,start,centers[0]),slide(card,cardOffset(start),cardOffset(centers[0]))];
+    },{threshold:.15});
+    const cancelEntrance = () => {
+      observer.disconnect();
+      entrance.forEach(animation => animation.cancel());
+      entrance = [];
+    };
+    observer.observe(track);
+    scrubber.addEventListener('pointerdown',cancelEntrance,{capture:true,once:true});
+    scrubber.addEventListener('keydown',cancelEntrance,{capture:true,once:true});
+  }
+  onResize.push(() => {
+    measure();
+    position(centers[selected]);
+  });
+  const video = $('.film video'), filmStart = $('#filmStart');
+  video.controls = false;
+  filmStart.hidden = false;
+  filmStart.addEventListener('click',() => {
+    video.controls = true;
+    filmStart.hidden = true;
+    video.focus({preventScroll:true});
+    video.scrollIntoView({block:'center',behavior:reduce() ? 'instant' : 'smooth'});
+    video.play().catch(error => {
+      if (error.name === 'AbortError') return;
+      $('#filmError').hidden = false;
+    });
+  });
+  const media = $$('audio, video');
+  media.forEach(item => item.addEventListener('play', () => media.forEach(other => { if (item !== other) other.pause(); })));
 
-  layout(); x = centers[0]; render();
-  let glided = false;
-  function glide() { if (glided) return; glided = true; layout(); if (reduce()) { x = centers[HIT]; render(); return; } animateTo(HIT, 0, { z: 1, r: .5 }); }
-  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(glide, 420));
-  setTimeout(glide, 2200);
-
-  /* play buttons (evidence): pressed state only, the screens are illustrative */
-  $$('.playb, .play').forEach(b => b.addEventListener('click', () => { b.setAttribute('aria-pressed', 'true'); setTimeout(() => b.removeAttribute('aria-pressed'), 900); }));
-  onResize.push(() => { layout(); if (cur >= 0) { x = centers[cur]; target = null; render(); } });
+  // Match the download button and default plan to the device.
+  if (/Android/i.test(navigator.userAgent)) {
+    const download = $(".btn-dl");
+    download.href = $("#download .btn-line").href;
+    $('#tc-android').checked = true;
+    $$('.stores').forEach(group => {
+      const play = group.querySelector('a[href^="https://play.google.com/"]');
+      const apple = group.querySelector('a[href^="https://apps.apple.com/"]');
+      if (!play || !apple) return;
+      play.classList.replace('btn-line', 'btn-solid');
+      apple.classList.replace('btn-solid', 'btn-line');
+      group.prepend(play);
+    });
   }
 
   /* ---------- nav: quietly leaves while reading down and comes back on the way up ---------- */
@@ -1347,22 +1774,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   addEventListener('scroll', kick, { passive: true });
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => onResize.forEach(fn => fn()), 120); });
 
-  /* ---------- pricing switch ---------- */
-  const sw = $('#planSw'), pPrice = $('#pPrice'), pEq = $('#pEq'), off = $('#offChip'), lblM = $('#lblM'), lblY = $('#lblY');
-  if (sw && pPrice && pEq && off && lblM && lblY) {
-  function setPlan(yearly) {
-    sw.setAttribute('aria-checked', String(yearly));
-    pPrice.innerHTML = yearly ? '¥8,800<small>/年</small>' : '¥1,800<small>/月</small>';
-    pEq.textContent = yearly ? '月あたり約¥733' : ' ';
-    off.hidden = !yearly; lblM.classList.toggle('act', !yearly); lblY.classList.toggle('act', yearly);
-    // quotas follow the in-app plan comparison table (iOS PlanComparisonSpeech* / PlanComparisonAws*)
-    const rt = $('#rtHours'), aws = $('#awsHours');
-    if (rt) rt.textContent = yearly ? '10' : '5';
-    if (aws) aws.textContent = yearly ? '5' : '3';
-  }
-  sw.addEventListener('click', () => setPlan(sw.getAttribute('aria-checked') !== 'true'));
-  lblM.addEventListener('click', () => setPlan(false)); lblY.addEventListener('click', () => setPlan(true));
-  }
 
   /* ---------- mobile sheet ---------- */
   const menuBtn = $('#menuBtn'), closeBtn = $('#menuClose');
