@@ -5,6 +5,8 @@
   const storageKey = 'texter-site-journey';
   const maxAge = 24 * 60 * 60 * 1000;
   let state;
+  let mediaSession;
+  const playedMedia = new Set();
 
   function emit(name, fields) {
     if (typeof window.gtag === 'function') window.gtag('event', name, fields);
@@ -41,14 +43,32 @@
 
   function mark(location) { emit('site_journey', {location}); }
 
+  function noteDemo(session, occurredAt) {
+    if (!session.home || (session.demoAt && session.demoAt <= occurredAt)) return false;
+    if (!session.demoAt) mark('demo');
+    session.demoAt = occurredAt;
+    return true;
+  }
+
   function track(name, location, fields = {}) {
     emit(name, {location, ...fields});
-    if (!['timeline_select', 'transcript_open', 'audio_play', 'video_start'].includes(name) || location.startsWith('timeline-en-')) return;
+    if (!['timeline_select', 'transcript_open'].includes(name) || location.startsWith('timeline-en-')) return;
+    withSession(noteDemo);
+  }
+
+  function mediaPlayed(name, location, fields, onSession) {
     withSession((session, occurredAt) => {
-      if (!session.home || (session.demoAt && session.demoAt <= occurredAt)) return false;
-      if (!session.demoAt) mark('demo');
-      session.demoAt = occurredAt;
-      return true;
+      if (mediaSession !== session.id) {
+        mediaSession = session.id;
+        playedMedia.clear();
+      }
+      const key = name + ':' + location;
+      if (!playedMedia.has(key)) {
+        playedMedia.add(key);
+        emit(name, {location, ...fields});
+      }
+      onSession?.(session.id);
+      return noteDemo(session, occurredAt);
     });
   }
 
@@ -121,5 +141,5 @@
     });
   }
 
-  window.texterSiteJourney = {track, storeClicked};
+  window.texterSiteJourney = {track, mediaPlayed, storeClicked};
 })();

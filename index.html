@@ -1447,11 +1447,9 @@ html:not(.js) :is(.track,.dates,.card-foot,.menu-btn){display:none}
   const trackEvent = (name, location, fields) => window.texterSiteJourney?.track(name, location, fields);
   const recordKey = () => 'timeline-' + records[selected].date.replace('/', '');
   const excerptKey = () => recordKey() + '-excerpt-' + (activeMoment + 1);
-  const heard = new Set(), errors = new Set();
+  const errors = new Set();
   function trackAudio(location) {
-    if (heard.has(location)) return;
-    heard.add(location);
-    trackEvent('audio_play', location);
+    window.texterSiteJourney?.mediaPlayed('audio_play', location);
   }
   function trackMediaError(media, location, failure) {
     if (failure?.name === 'AbortError' || media.error?.code === 1 || errors.has(location)) return;
@@ -1774,7 +1772,7 @@ html:not(.js) :is(.track,.dates,.card-foot,.menu-btn){display:none}
   const video = $('.film video'), filmStart = $('#filmStart');
   const videoFields = {video_provider:'html5', video_title:'iphone_demo'};
   const milestones = [25, 50, 75];
-  let milestone = 0, demoVisible = false, videoStarted = false, videoCompleted = false;
+  let demoVisible = false, viewing, watchFrom, viewingReady = false, playAttempt = 0, seekCount = 0;
   const videoObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
     if (entries.some(entry => entry.isIntersecting && entry.intersectionRatio >= .25)) viewDemo();
   }, {threshold:.25}) : null;
@@ -1786,33 +1784,67 @@ html:not(.js) :is(.track,.dates,.card-foot,.menu-btn){display:none}
   }
   videoObserver?.observe(video);
   video.addEventListener('playing',() => {
-    if (videoStarted || video.paused) return;
-    videoStarted = true;
+    if (video.paused) return;
     viewDemo();
-    trackEvent('video_start', 'demo-video', videoFields);
+    const attempt = ++playAttempt;
+    const initialSeekCount = seekCount;
+    const startedAt = video.currentTime;
+    viewingReady = false;
+    watchFrom = undefined;
+    window.texterSiteJourney?.mediaPlayed('video_start', 'demo-video', videoFields, id => {
+      if (attempt !== playAttempt) return;
+      if (viewing?.id !== id) viewing = {id, ranges:[], milestone:0, completed:false};
+      viewingReady = !video.paused;
+      if (viewingReady && !video.seeking) watchFrom = initialSeekCount === seekCount ? startedAt : video.currentTime;
+    });
   });
-  function viewedPercent() {
-    if (!Number.isFinite(video.duration) || video.duration <= 0) return 0;
-    const ranges = video.played;
-    let watched = 0;
-    for (let i = 0; i < ranges.length; i++) watched += ranges.end(i) - ranges.start(i);
-    return watched * 100 / video.duration;
+  function addViewedRange(start, end) {
+    const ranges = viewing.ranges;
+    let first = 0;
+    while (first < ranges.length && ranges[first][1] < start) first++;
+    let last = first;
+    while (last < ranges.length && ranges[last][0] <= end) {
+      start = Math.min(start, ranges[last][0]);
+      end = Math.max(end, ranges[last][1]);
+      last++;
+    }
+    ranges.splice(first, last - first, [start, end]);
   }
-  function progress(percent) {
-    while (milestone < milestones.length && percent >= milestones[milestone]) {
-      const value = milestones[milestone++];
+  function recordVideoProgress() {
+    if (watchFrom === undefined || video.seeking || !Number.isFinite(video.duration) || video.duration <= 0) return 0;
+    const time = video.currentTime;
+    const played = video.played;
+    // The browser retains played ranges when the page stays open. Count only the current playback segment.
+    for (let i = 0; i < played.length; i++) {
+      const start = Math.max(watchFrom, played.start(i));
+      const end = Math.min(time, played.end(i));
+      if (end > start) addViewedRange(start, end);
+    }
+    watchFrom = time;
+    const percent = viewing.ranges.reduce((total, [start, end]) => total + end - start, 0) * 100 / video.duration;
+    while (viewing.milestone < milestones.length && percent >= milestones[viewing.milestone]) {
+      const value = milestones[viewing.milestone++];
       trackEvent('video_progress', 'demo-video-' + value, {...videoFields, video_percent:value});
     }
+    return percent;
   }
-  video.addEventListener('timeupdate',() => {
-    if (videoStarted && milestone < milestones.length) progress(viewedPercent());
+  video.addEventListener('timeupdate', recordVideoProgress);
+  video.addEventListener('seeking',() => {
+    seekCount++;
+    watchFrom = undefined;
+  });
+  video.addEventListener('seeked',() => {
+    if (viewingReady && !video.paused && !video.seeking) watchFrom = video.currentTime;
+  });
+  video.addEventListener('pause',() => {
+    if (!video.paused || video.ended) return;
+    recordVideoProgress();
+    viewingReady = false;
+    watchFrom = undefined;
   });
   video.addEventListener('ended',() => {
-    if (!videoStarted || videoCompleted) return;
-    const percent = viewedPercent();
-    progress(percent);
-    if (percent < 95) return;
-    videoCompleted = true;
+    if (recordVideoProgress() < 95 || viewing.completed) return;
+    viewing.completed = true;
     trackEvent('video_complete', 'demo-video', {...videoFields, video_percent:100});
   });
   video.addEventListener('error',() => trackMediaError(video, 'demo-video'));
