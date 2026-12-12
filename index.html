@@ -1399,6 +1399,7 @@ html:not(.js) :is(.track,.dates,.card-foot,.menu-btn){display:none}
 </footer>
 
 <script src="assets/campaign-history.js"></script>
+<script src="assets/site-journey.js"></script>
 <script>
 (() => {
   'use strict';
@@ -1443,6 +1444,20 @@ html:not(.js) :is(.track,.dates,.card-foot,.menu-btn){display:none}
   const momentList = $('#moments'), singleTime = $('#singleMomentTime'), dates = $$('#dates button');
   const transcript = $('#recordTranscript'), transcriptText = $('#recordTranscriptText'), transcriptToggle = $('#recordTranscriptToggle');
   const recordAudio = $('#recordAudio');
+  const trackEvent = (name, location, fields) => window.texterSiteJourney?.track(name, location, fields);
+  const recordKey = () => 'timeline-' + records[selected].date.replace('/', '');
+  const excerptKey = () => recordKey() + '-excerpt-' + (activeMoment + 1);
+  const errors = new Set();
+  function trackAudio(location) {
+    window.texterSiteJourney?.mediaPlayed('audio_play', location);
+  }
+  function trackMediaError(media, location, failure) {
+    if (failure?.name === 'AbortError' || media.error?.code === 1 || errors.has(location)) return;
+    errors.add(location);
+    const code = ({2:'network', 3:'decode', 4:'unsupported'})[media.error?.code] ||
+      ({NotAllowedError:'blocked', NotSupportedError:'unsupported'})[failure?.name] || 'other';
+    trackEvent('media_error', location, {media_error_code:code});
+  }
   const assets = new URL('.', excerpt.src);
   const firstRecord = {
     date: '10/7', title: cardTag.textContent, summary: cardSummary.textContent,
@@ -1495,7 +1510,10 @@ html:not(.js) :is(.track,.dates,.card-foot,.menu-btn){display:none}
   transcriptToggle.addEventListener('click',() => {
     const open = transcript.hidden;
     showTranscript(open);
-    if (open) recordAudio.parentElement.scrollIntoView({block:'nearest',behavior:'instant'});
+    if (open) {
+      trackEvent('transcript_open', recordKey());
+      recordAudio.parentElement.scrollIntoView({block:'nearest',behavior:'instant'});
+    }
   });
   function measure() {
     const left = track.getBoundingClientRect().left;
@@ -1586,10 +1604,11 @@ html:not(.js) :is(.track,.dates,.card-foot,.menu-btn){display:none}
     }));
     showMoment(0);
   }
-  function snap(index,announce = true) {
+  function snap(index,announce = true,previous = selected) {
     selectDate(index);
     position(centers[index]);
     if (announce) showState(textDate(records[index].date) + '。' + records[index].summary);
+    if (previous >= 0 && index !== previous) trackEvent('timeline_select', recordKey());
   }
   dates.forEach((button,i) => button.addEventListener('click',() => snap(i)));
   handle.addEventListener('keydown',event => {
@@ -1614,7 +1633,7 @@ html:not(.js) :is(.track,.dates,.card-foot,.menu-btn){display:none}
     const grab = grabbedHandle ? event.clientX - handle.getBoundingClientRect().left - handle.offsetWidth / 2 : 0;
     // A finger on the track can scroll until it commits to moving horizontally.
     const pending = event.pointerType === 'touch' && !grabbedHandle;
-    gesture = {id:event.pointerId,pending,grab,start:event.clientX,trackLeft:track.getBoundingClientRect().left,lastX:event.clientX,lastTime:event.timeStamp,velocity:0};
+    gesture = {id:event.pointerId,pending,grab,start:event.clientX,trackLeft:track.getBoundingClientRect().left,lastX:event.clientX,lastTime:event.timeStamp,velocity:0,selection:selected};
     track.setPointerCapture(gesture.id);
     if (!pending) drag(event.clientX);
   });
@@ -1630,10 +1649,11 @@ html:not(.js) :is(.track,.dates,.card-foot,.menu-btn){display:none}
   });
   function finishDrag(index) {
     const wasDragging = !gesture.pending;
+    const previous = gesture.selection;
     gesture = null;
     scrubber.classList.remove('dragging');
     track.classList.remove('dragging');
-    snap(index,wasDragging || index !== selected);
+    snap(index,wasDragging || index !== selected,previous);
   }
   track.addEventListener('pointerup',event => {
     if (gesture?.id !== event.pointerId) return;
@@ -1655,7 +1675,10 @@ html:not(.js) :is(.track,.dates,.card-foot,.menu-btn){display:none}
       return;
     }
     const following = record.moments[activeMoment + 1];
-    if (following && time >= following.start) showMoment(activeMoment + 1);
+    if (following && time >= following.start) {
+      showMoment(activeMoment + 1);
+      trackAudio(excerptKey());
+    }
     if (!reduce()) {
       const progress = clamp(time / record.duration,0,1);
       const wave = waveRanges[selected];
@@ -1670,6 +1693,7 @@ html:not(.js) :is(.track,.dates,.card-foot,.menu-btn){display:none}
   }
   excerpt.addEventListener('timeupdate',() => { if (!excerpt.paused) syncPlayback(); });
   excerpt.addEventListener('playing',() => {
+    if (!excerpt.paused) trackAudio(excerptKey());
     showState('');
     resume = true;
     showPlayback();
@@ -1687,6 +1711,18 @@ html:not(.js) :is(.track,.dates,.card-foot,.menu-btn){display:none}
   recordAudio.addEventListener('play',() => {
     if (!recordAudio.paused) stopPlayback();
   });
+  const meeting = $('#meeting'), demoTranscript = meeting.parentElement.querySelector('details');
+  demoTranscript.addEventListener('toggle',() => {
+    if (demoTranscript.open) trackEvent('transcript_open', 'demo-107');
+  });
+  for (const [audio, location] of [[excerpt, excerptKey], [recordAudio, () => recordKey() + '-full'], [meeting, () => 'demo-107-full']]) {
+    if (audio !== excerpt) audio.addEventListener('playing',() => {
+      if (!audio.paused) trackAudio(location());
+    });
+    audio.addEventListener('error',() => {
+      if (audio.getAttribute('src')) trackMediaError(audio, location());
+    });
+  }
   play.addEventListener('click',() => {
     if (!excerpt.paused) {
       excerpt.pause();
@@ -1695,8 +1731,10 @@ html:not(.js) :is(.track,.dates,.card-foot,.menu-btn){display:none}
     recordAudio.pause();
     if (!resume) excerpt.currentTime = records[selected].moments[activeMoment].start;
     const record = records[selected];
+    const location = excerptKey();
     excerpt.play().catch(error => {
       if (error.name === 'AbortError' || record !== records[selected]) return;
+      trackMediaError(excerpt, location, error);
       resume = false;
       showPlayback();
       showState('再生できませんでした。表示中の発言をお読みいただけます。',true);
@@ -1732,6 +1770,84 @@ html:not(.js) :is(.track,.dates,.card-foot,.menu-btn){display:none}
     position(centers[selected]);
   });
   const video = $('.film video'), filmStart = $('#filmStart');
+  const videoFields = {video_provider:'html5', video_title:'iphone_demo'};
+  const milestones = [25, 50, 75];
+  let demoVisible = false, viewing, watchFrom, viewingReady = false, playAttempt = 0, seekCount = 0;
+  const videoObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+    if (entries.some(entry => entry.isIntersecting && entry.intersectionRatio >= .25)) viewDemo();
+  }, {threshold:.25}) : null;
+  function viewDemo() {
+    if (demoVisible) return;
+    demoVisible = true;
+    videoObserver?.disconnect();
+    trackEvent('demo_view', 'demo-video');
+  }
+  videoObserver?.observe(video);
+  video.addEventListener('playing',() => {
+    if (video.paused) return;
+    viewDemo();
+    const attempt = ++playAttempt;
+    const initialSeekCount = seekCount;
+    const startedAt = video.currentTime;
+    viewingReady = false;
+    watchFrom = undefined;
+    window.texterSiteJourney?.mediaPlayed('video_start', 'demo-video', videoFields, id => {
+      if (attempt !== playAttempt) return;
+      if (viewing?.id !== id) viewing = {id, ranges:[], milestone:0, completed:false};
+      viewingReady = !video.paused;
+      if (viewingReady && !video.seeking) watchFrom = initialSeekCount === seekCount ? startedAt : video.currentTime;
+    });
+  });
+  function addViewedRange(start, end) {
+    const ranges = viewing.ranges;
+    let first = 0;
+    while (first < ranges.length && ranges[first][1] < start) first++;
+    let last = first;
+    while (last < ranges.length && ranges[last][0] <= end) {
+      start = Math.min(start, ranges[last][0]);
+      end = Math.max(end, ranges[last][1]);
+      last++;
+    }
+    ranges.splice(first, last - first, [start, end]);
+  }
+  function recordVideoProgress() {
+    if (watchFrom === undefined || video.seeking || !Number.isFinite(video.duration) || video.duration <= 0) return 0;
+    const time = video.currentTime;
+    const played = video.played;
+    // The browser retains played ranges when the page stays open. Count only the current playback segment.
+    for (let i = 0; i < played.length; i++) {
+      const start = Math.max(watchFrom, played.start(i));
+      const end = Math.min(time, played.end(i));
+      if (end > start) addViewedRange(start, end);
+    }
+    watchFrom = time;
+    const percent = viewing.ranges.reduce((total, [start, end]) => total + end - start, 0) * 100 / video.duration;
+    while (viewing.milestone < milestones.length && percent >= milestones[viewing.milestone]) {
+      const value = milestones[viewing.milestone++];
+      trackEvent('video_progress', 'demo-video-' + value, {...videoFields, video_percent:value});
+    }
+    return percent;
+  }
+  video.addEventListener('timeupdate', recordVideoProgress);
+  video.addEventListener('seeking',() => {
+    seekCount++;
+    watchFrom = undefined;
+  });
+  video.addEventListener('seeked',() => {
+    if (viewingReady && !video.paused && !video.seeking) watchFrom = video.currentTime;
+  });
+  video.addEventListener('pause',() => {
+    if (!video.paused || video.ended) return;
+    recordVideoProgress();
+    viewingReady = false;
+    watchFrom = undefined;
+  });
+  video.addEventListener('ended',() => {
+    if (recordVideoProgress() < 95 || viewing.completed) return;
+    viewing.completed = true;
+    trackEvent('video_complete', 'demo-video', {...videoFields, video_percent:100});
+  });
+  video.addEventListener('error',() => trackMediaError(video, 'demo-video'));
   video.controls = false;
   filmStart.hidden = false;
   filmStart.addEventListener('click',() => {
@@ -1741,6 +1857,7 @@ html:not(.js) :is(.track,.dates,.card-foot,.menu-btn){display:none}
     video.scrollIntoView({block:'center',behavior:reduce() ? 'instant' : 'smooth'});
     video.play().catch(error => {
       if (error.name === 'AbortError') return;
+      trackMediaError(video, 'demo-video', error);
       $('#filmError').hidden = false;
     });
   });
@@ -1759,6 +1876,11 @@ html:not(.js) :is(.track,.dates,.card-foot,.menu-btn){display:none}
       play.classList.replace('btn-line', 'btn-solid');
       apple.classList.replace('btn-solid', 'btn-line');
       group.prepend(play);
+    });
+  }
+  for (const os of ['ios', 'android']) {
+    $('#tc-' + os).addEventListener('change',event => {
+      if (event.target.checked) trackEvent('pricing_os_select', 'pricing-' + os);
     });
   }
 
@@ -1827,7 +1949,7 @@ html:not(.js) :is(.track,.dates,.card-foot,.menu-btn){display:none}
     </script>
 <script>
 // ストアへのクリックをガイドと同じイベント名・項目で送る（PR #8 のリニューアルで外れていた）
-(function(){document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="apps.apple.com"],a[href*="play.google.com"]');if(!a||!window.gtag)return;var store=/play\.google\.com/.test(a.href)?'google_play':'app_store';var s=a.closest('[id],header,footer');gtag('event',store==='google_play'?'google_play_click':'app_store_click',{location:a.dataset.cta||('lp-'+(s?(s.id||s.tagName.toLowerCase()):'page')),store:store});});})();
+(function(){document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="apps.apple.com"],a[href*="play.google.com"]');if(!a||!window.gtag)return;var store=/play\.google\.com/.test(a.href)?'google_play':'app_store';var s=a.closest('[id],header,footer');gtag('event',store==='google_play'?'google_play_click':'app_store_click',{location:a.dataset.cta||('lp-'+(s?(s.id||s.tagName.toLowerCase()):'page')),store:store});window.texterSiteJourney?.storeClicked(store);});})();
 // 料金の区画が画面に出たら一度だけ送る（週次レポートの「料金到達」）
 (function(){var p=document.getElementById('pricing');if(!p||!('IntersectionObserver' in window))return;var o=new IntersectionObserver(function(es){if(!es.some(function(e){return e.isIntersecting}))return;if(window.gtag)gtag('event','pricing_view');o.disconnect();},{threshold:0,rootMargin:'0px 0px -30% 0px'});o.observe(p);})();
 </script>
