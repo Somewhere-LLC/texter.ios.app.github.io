@@ -295,7 +295,7 @@ function renderIndex() {
         inLanguage: 'ja',
         isPartOf: { '@id': SITE_ID },
         publisher: { '@id': ORG_ID },
-        hasPart: guides.map((g) => ({ '@id': `${SITE}/guides/${g.slug}/#article` })),
+        hasPart: [...guides, ...research].map((g) => ({ '@id': `${SITE}/${g.base || 'guides'}/${g.slug}/#article` })),
       },
       crumbLd(url, items),
     ],
@@ -305,7 +305,7 @@ function renderIndex() {
 <p class="lead">${esc(index.lead)}</p>
 <aside class="toc" aria-label="取材での活用"><h2>取材・インタビューに使いたい方へ</h2><p><a href="/interview/">文字起こしから引用確認までの使い方</a>を、取材版の操作デモと料金の選び方で紹介しています。</p></aside>
 <aside class="toc" aria-label="動画づくりでの活用"><h2>動画に字幕を付けたい方へ</h2><p><a href="/subtitle/">SRTと字幕付き動画の作り方</a>を、実際の出力と料金の選び方で紹介しています。</p></aside>
-${groups.map((gr) => `<section class="sec" aria-labelledby="${gr.id}-h"><h2 id="${gr.id}-h">${esc(gr.title)}</h2><div class="cards">${guides.filter((g) => g.group === gr.id).map((g) => `<a class="card" href="/guides/${g.slug}/"><strong>${esc(g.h1)}</strong><span>${esc(g.card)}</span></a>`).join('')}</div></section>`).join('\n')}
+${groups.map((gr) => `<section class="sec" aria-labelledby="${gr.id}-h"><h2 id="${gr.id}-h">${esc(gr.title)}</h2><div class="cards">${[...guides, ...research].filter((g) => g.group === gr.id).map((g) => `<a class="card" href="/${g.base || 'guides'}/${g.slug}/"><strong>${esc(g.h1)}</strong><span>${esc(g.card)}</span></a>`).join('')}</div></section>`).join('\n')}
 <section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">手元の録音を1本、文字にしてみる</h2><p>${CONDITIONS}</p><div class="row"><a class="btn btn-solid" href="${facts.appStore.ja}?pt=${APP_STORE_PT}&amp;ct=guides-index-end&amp;mt=8" target="_blank" rel="noopener noreferrer" data-cta="guides-index-end" data-store="app_store">App Storeで見る</a><a class="btn btn-line" href="${facts.googlePlay}" target="_blank" rel="noopener noreferrer" data-cta="guides-index-end" data-store="google_play">Google Playで見る</a></div></section>`;
   return shell({ title: index.title, description: index.description, url, ld, body, ogType: 'website' });
 }

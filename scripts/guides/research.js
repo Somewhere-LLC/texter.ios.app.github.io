@@ -77,6 +77,8 @@ const offlineTest = {
   title: `機内モードのiPhoneで文字起こしはできるか｜30分・90分の録音で${total}回測った結果`,
   description: `2026年12月、機内モードにしてWi-Fiも切ったiPhone 12 Pro（iOS 26.6.1）で、Texterに30分と90分の録音を取り込みました。${total}回とも通信のないまま最後まで文字になり、30分の録音は${mmss(shortMin)}〜${mmss(shortMax)}、90分の録音は約${Math.round(longMed / 60)}分で終わりました。条件と全回の値（CSV）を載せています。`,
   crumb: '機内モードでの文字起こしの実測',
+  group: 'record',
+  card: `機内モードで30分と90分の録音を${total}回取り込み、${total}回とも最後まで文字になった実測です。全回の値をCSVで載せています。`,
   h1: '機内モードのiPhoneで文字起こしはできるか',
   lead: `2026年12月、機内モードにしてWi-Fiも切ったiPhone 12 Pro（iOS 26.6.1）で、Texter ${SETUP.app}に30分と90分の録音を取り込みました。${total}回とも、通信のないまま最後まで文字になっています。30分の録音は${mmss(shortMin)}〜${mmss(shortMax)}、90分の録音は約${Math.round(longMed / 60)}分で終わりました。`,
   image: '/img/ogp.png',
