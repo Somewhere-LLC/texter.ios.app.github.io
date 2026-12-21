@@ -216,19 +216,19 @@ ${CMP_CATS.map((c, i) => `        <tr><th scope="row">${c}</th><td>${CMP_BD_TOTA
       </tbody></table></div>`;
 // Examples: only the ones a person confirmed by listening to the original audio (heard: true) are shown.
 const CMP_EXAMPLES = [
-  { src: '説明会', said: '検証受託者', vm: '減少自宅者', tx: '検証受託者', kind: '専門用語・固有名詞', heard: false },
-  { src: '会議', said: '幼保連携型認定こども園', vm: '養法連携型認定子動面園', tx: '幼保連携型認定こども園', kind: '専門用語・固有名詞', heard: false },
-  { src: '会議', said: '児童ポルノ法', vm: '児童これの方', tx: '児童ポルノ法', kind: '専門用語・固有名詞', heard: false },
-  { src: '講義', said: '匿名加工情報', vm: '匿名加工情報', tx: '匿名化行情報', kind: '専門用語・固有名詞（Texterの誤り）', heard: false },
-  { src: '講義', said: '精緻化', vm: '地化', tx: '正規化', kind: '専門用語・固有名詞（両方の誤り）', heard: false },
-  { src: '説明会', said: '1700万円', vm: '1700000円', tx: '1700万円', kind: '数字（金額が10分の1になる）', heard: false },
-  { src: '説明会', said: '1団体当たりの金額', vm: '時間帯あたりの金額', tx: '1団体あたりの金額', kind: '数字', heard: false },
-  { src: '説明会', said: '用いず', vm: 'チーズ', tx: '用いず', kind: '否定', heard: false },
-  { src: '講義', said: '独立規制機関である個人情報保護委員会', vm: '（文がまとまって抜けた）', tx: '独立規制機関である個人情報保護委員会', kind: 'まとまった抜け', heard: false },
-  { src: '会議', said: '子ども大綱', vm: '子ども対抗', tx: '子ども大綱', kind: '同じ読みの別の字（意味が変わる）', heard: false },
-  { src: '会議', said: '仮称でございます', vm: '箇所でございます', tx: '科章でございます', kind: 'その他の置き換え（両方の誤り）', heard: false },
-  { src: '説明会', said: '協定書等を整理', vm: '協定として', tx: '協定書等を指定整理', kind: '余分（Texterの誤り）', heard: false },
-  { src: '講義', said: '自主的な規律', vm: '主的な規律', tx: '知識的な規律', kind: 'その他の置き換え（Texterの誤り）', heard: false },
+  { src: '説明会', said: '検証受託者', vm: '減少自宅者', tx: '検証受託者', kind: '専門用語・固有名詞', heard: true },
+  { src: '会議', said: '幼保連携型認定こども園', vm: '養法連携型認定子動面園', tx: '幼保連携型認定こども園', kind: '専門用語・固有名詞', heard: true },
+  { src: '会議', said: '児童ポルノ法', vm: '児童これの方', tx: '児童ポルノ法', kind: '専門用語・固有名詞', heard: true },
+  { src: '講義', said: '匿名加工情報', vm: '匿名加工情報', tx: '匿名化行情報', kind: '専門用語・固有名詞（Texterの誤り）', heard: true },
+  { src: '講義', said: '精緻化', vm: '地化', tx: '正規化', kind: '専門用語・固有名詞（両方の誤り）', heard: true },
+  { src: '説明会', said: '1700万円', vm: '1700000円', tx: '1700万円', kind: '数字（金額が10分の1になる）', heard: true },
+  { src: '説明会', said: '1団体当たりの金額', vm: '時間帯あたりの金額', tx: '1団体あたりの金額', kind: '数字', heard: true },
+  { src: '説明会', said: '用いず', vm: 'チーズ', tx: '用いず', kind: '否定', heard: true },
+  { src: '講義', said: '独立規制機関である個人情報保護委員会', vm: '（文がまとまって抜けた）', tx: '独立規制機関である個人情報保護委員会', kind: 'まとまった抜け', heard: true },
+  { src: '会議', said: '子ども大綱', vm: '子ども対抗', tx: '子ども大綱', kind: '同じ読みの別の字（意味が変わる）', heard: true },
+  { src: '会議', said: '仮称でございます', vm: '箇所でございます', tx: '科章でございます', kind: 'その他の置き換え（両方の誤り）', heard: true },
+  { src: '説明会', said: '協定書等を整理', vm: '協定として', tx: '協定書等を指定整理', kind: '余分（Texterの誤り）', heard: true },
+  { src: '講義', said: '自主的な規律', vm: '主的な規律', tx: '知識的な規律', kind: 'その他の置き換え（Texterの誤り）', heard: true },
 ];
 const cmpExamples = CMP_EXAMPLES.filter((e) => e.heard);
 const cmpExampleTable = cmpExamples.length ? `
