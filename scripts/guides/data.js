@@ -708,7 +708,7 @@ const offlineTranscription = {
   card: '端末内の文字起こしを優先する設定と、音声を送る場合を説明します。',
   verified: '2026-11-05',
   published: '2026-11-05',
-  modified: '2026-12-01',
+  modified: '2026-12-21',
   metaLabel: '確認日',
   iosOnly: true,
   title: 'iPhoneで端末内の文字起こしを優先する方法｜Texterで音声を送る条件',
@@ -722,7 +722,8 @@ const offlineTranscription = {
     { id: 'summary', title: '結論', html: `
       <p>音声ファイルをまず端末内で文字起こしするには、「この端末を優先」を選んでください。初期設定の「クラウドで文字起こし」は、音声をクラウドへ送ります。</p>
       <p>端末内で済むのは、この文字起こしと、いくつかの補助機能だけです。日本語の録音中の文字起こしは、クラウドのエンジンを使います。話者識別はクラウド処理です。要約と日本語のAIチャットは、確認したコードではクラウドのAIサービスへテキストを送ります。</p>
-      <p>音声を外部へ送れない録音では、<a href="#fallback">クラウドへ自動で送る場合</a>を取り込み前に確認してください。</p>` },
+      <p>音声を外部へ送れない録音では、<a href="#fallback">クラウドへ自動で送る場合</a>を取り込み前に確認してください。</p>
+      <p>機内モードにしたiPhone 12 Proで、30分と90分の録音を11回取り込んだ実測は、<a href="/research/iphone-offline-transcription-test/">機内モードのiPhoneで文字起こしはできるか</a>にまとめました。11回とも、通信のないまま最後まで文字になりました。</p>` },
     { id: 'steps', cta: 'after-steps', title: '端末内の処理を優先する手順', html: `
       <ol class="steps">
         <li><h3>iOSの版を確かめる</h3><p>「この端末を優先」が表示されるのはiOS 26以降です。対応する機種と音声の言語で使えます。</p></li>
@@ -767,7 +768,7 @@ const offlineTranscription = {
         <dt>確認した人</dt><dd>Texter運営</dd>
         <dt>確認日</dt><dd>2026-11-05</dd>
         <dt>確認したもの</dt><dd>iPhone版Texterの処理はバージョン2.11.71のコードで確認しました。手順には公開する版の日本語の画面名を使っています。</dd>
-        <dt>確認していないこと</dt><dd>実機での通信の観測、機内モードでの動作、端末内で処理できなかった場合の切り替えの再現、使えるiPhoneの機種と言語の一覧です。</dd>
+        <dt>確認していないこと</dt><dd>実機での通信の観測、端末内で処理できなかった場合の切り替えの再現、使えるiPhoneの機種と言語の一覧です。機内モードでの動作は、2026年12月にiPhone 12 Proで確かめました（<a href="/research/iphone-offline-transcription-test/">測定の結果</a>）。</dd>
       </dl>` },
   ],
   ctaTitle: 'Texterで試す',

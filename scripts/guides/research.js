@@ -1,0 +1,150 @@
+// Research pages (/research/<slug>/). Rendered with the guide template; the results tables and the CSV come from the same list, so they cannot drift apart.
+
+// Measured on 2026-12-20 and 21. `sec` keeps the measured value; pages show whole seconds.
+const RECORDINGS = [
+  { id: 'meeting', name: '審議会の会議', minutes: 30 },
+  { id: 'briefing', name: '説明会（専門用語が多い）', minutes: 30 },
+  { id: 'lecture', name: '講義', minutes: 30 },
+  { id: 'joined', name: '会議・説明会・講義をつないだ録音', minutes: 90 },
+];
+const TRIALS = [
+  { rec: 'meeting', run: 1, sec: 88.54 },
+  { rec: 'meeting', run: 2, sec: 90.37 },
+  { rec: 'briefing', run: 1, sec: 88.48 },
+  { rec: 'briefing', run: 2, sec: 89.29 },
+  { rec: 'briefing', run: 3, sec: 88.54 },
+  { rec: 'lecture', run: 1, sec: 134.8 },
+  { rec: 'lecture', run: 2, sec: 134.25 },
+  { rec: 'lecture', run: 3, sec: 132.29 },
+  { rec: 'joined', run: 1, sec: 355.91 },
+  { rec: 'joined', run: 2, sec: 366.3 },
+  { rec: 'joined', run: 3, sec: 355.67 },
+];
+// Trials planned or redone, including those where the measuring tool stopped before a result could be read.
+const ATTEMPTS = 15;
+const SETUP = { device: 'iPhone 12 Pro', ios: '26.6.1', app: '2.11.88', network: '機内モード・Wi-Fiオフ' };
+for (const t of TRIALS) if (!(t.sec > 0)) throw new Error(`research: trial ${t.rec}-${t.run} has no result`);
+for (const r of RECORDINGS) if (r.name.includes(',')) throw new Error(`research: CSV field with a comma: ${r.name}`);
+
+const whole = (s) => Math.round(s);
+const mmss = (s0) => { const s = whole(s0); return `${Math.floor(s / 60)}分${String(s % 60).padStart(2, '0')}秒`; };
+const perMin = (s, m) => (s / m).toFixed(1);
+// With an even count, the median is the mean of the two middle values.
+const median = (xs) => { const s = [...xs].sort((a, b) => a - b); const m = Math.floor(s.length / 2); return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+const rows = RECORDINGS.map((r) => {
+  const secs = TRIALS.filter((t) => t.rec === r.id).map((t) => t.sec);
+  if (!secs.length) throw new Error(`research: no trials for ${r.id}`);
+  return { ...r, n: secs.length, med: median(secs), min: Math.min(...secs), max: Math.max(...secs) };
+});
+const nameOf = (t) => RECORDINGS.find((x) => x.id === t.rec).name;
+const minutesOf = (t) => RECORDINGS.find((x) => x.id === t.rec).minutes;
+const csvPath = '/research/iphone-offline-transcription-test/results.csv';
+
+// The BOM lets spreadsheet apps that assume a local encoding open the Japanese text correctly.
+const csv = '\uFEFF' + ['録音,録音の長さ（分）,回,結果,かかった時間（秒）,音声1分あたり（秒）,端末,iOS,アプリの版,通信']
+  .concat(TRIALS.map((t) => `${nameOf(t)},${minutesOf(t)},${t.run},最後まで文字になった,${whole(t.sec)},${perMin(t.sec, minutesOf(t))},${SETUP.device},${SETUP.ios},${SETUP.app},${SETUP.network}`))
+  .join('\n') + '\n';
+
+const summaryTable = `
+      <div class="scroll"><table class="compare"><thead><tr><th scope="col">録音（長さ）</th><th scope="col">最後まで文字になった回数</th><th scope="col">かかった時間（中央値）</th><th scope="col">最短〜最長</th><th scope="col">音声1分あたり</th></tr></thead><tbody>
+${rows.map((r) => `        <tr><th scope="row">${r.name}（${r.minutes}分）</th><td>${r.n}回中${r.n}回</td><td>${mmss(r.med)}</td><td>${mmss(r.min)}〜${mmss(r.max)}</td><td>${perMin(r.med, r.minutes)}秒</td></tr>`).join('\n')}
+      </tbody></table></div>`;
+
+const trialTable = `
+      <div class="scroll"><table class="compare" id="trials"><thead><tr><th scope="col">録音</th><th scope="col">回</th><th scope="col">かかった時間（秒）</th><th scope="col">音声1分あたり（秒）</th></tr></thead><tbody>
+${TRIALS.map((t) => `        <tr><th scope="row">${nameOf(t)}</th><td>${t.run}</td><td>${whole(t.sec)}</td><td>${perMin(t.sec, minutesOf(t))}</td></tr>`).join('\n')}
+      </tbody></table></div>`;
+
+const total = TRIALS.length;
+const shortRows = rows.filter((r) => r.minutes === 30);
+const shortMin = Math.min(...shortRows.map((r) => r.min));
+const shortMax = Math.max(...shortRows.map((r) => r.max));
+const longMed = rows.find((r) => r.id === 'joined').med;
+const rateLow = Math.min(...rows.map((r) => r.med / r.minutes)).toFixed(1);
+const rateHigh = Math.max(...rows.map((r) => r.med / r.minutes)).toFixed(1);
+const runsNote = rows.map((r) => `${r.name}${r.n}回`).join('、');
+const shortCount = shortRows.length;
+
+const offlineTest = {
+  slug: 'iphone-offline-transcription-test',
+  base: 'research',
+  published: '2026-12-21',
+  modified: '2026-12-21',
+  verified: '2026-12-21',
+  metaLabel: '公開日',
+  metaDate: '2026-12-21',
+  iosOnly: true,
+  title: `機内モードのiPhoneで文字起こしはできるか｜30分・90分の録音で${total}回測った結果`,
+  description: `2026年12月、機内モードにしてWi-Fiも切ったiPhone 12 Pro（iOS 26.6.1）で、Texterに30分と90分の録音を取り込みました。${total}回とも通信のないまま最後まで文字になり、30分の録音は${mmss(shortMin)}〜${mmss(shortMax)}、90分の録音は約${Math.round(longMed / 60)}分で終わりました。条件と全回の値（CSV）を載せています。`,
+  crumb: '機内モードでの文字起こしの実測',
+  group: 'record',
+  card: `機内モードで30分と90分の録音を${total}回取り込み、${total}回とも最後まで文字になった実測です。全回の値をCSVで載せています。`,
+  h1: '機内モードのiPhoneで文字起こしはできるか',
+  lead: `2026年12月、機内モードにしてWi-Fiも切ったiPhone 12 Pro（iOS 26.6.1）で、Texter ${SETUP.app}に30分と90分の録音を取り込みました。${total}回とも、通信のないまま最後まで文字になっています。30分の録音は${mmss(shortMin)}〜${mmss(shortMax)}、90分の録音は約${Math.round(longMed / 60)}分で終わりました。`,
+  image: '/img/ogp.png',
+  store: 'research-offline',
+  dataset: {
+    name: `機内モードのiPhone 12 ProでTexterが音声ファイルを文字起こしした時間（${total}回）`,
+    description: `機内モードにしてWi-Fiも切ったiPhone 12 Pro（iOS 26.6.1）で、Texter ${SETUP.app}の「この端末を優先」を使い、30分の録音${shortCount}本と90分の録音1本を取り込んだ${total}回の結果です。回ごとの結果と、かかった時間（秒）を記録しています。`,
+    csv: csvPath,
+    measured: '2026-12-20/2026-12-21',
+  },
+  csv,
+  sections: [
+    { id: 'summary', title: '結論', html: `
+      <p>iPhone 12 Pro（iOS 26.6.1）では、できました。Texterで「この端末を優先」を選び、言語データを入れた状態で機内モードにして測っています。30分と90分の録音を取り込むと、${total}回とも最後まで文字になりました。</p>
+      <p>かかった時間は、音声1分あたり約${rateLow}〜${rateHigh}秒です。90分の録音も、約${Math.round(longMed / 60)}分で文字になりました。ほかの機種は測っていません。「この端末を優先」は、iOS 26以降の対応するiPhoneで選べます。</p>` },
+    { id: 'results', title: '測定の結果', html: `${summaryTable}
+      <p class="note">中央値は、録音ごとの値の真ん中です（2回の録音は2つの値の平均）。審議会の会議の残り1回は、測定の道具が止まって記録できませんでした。回数が少ないので、目安の値としてご覧ください。音声1分あたりの秒は、元の録音の長さで割った値です。</p>
+      <h3>全${total}回の値</h3>${trialTable}
+      <p>${total}回とも、最後まで文字になりました。同じ値を<a href="${csvPath}" download>CSVファイル</a>でも公開しています。</p>` },
+    { id: 'steps', cta: 'after-steps', title: '自分のiPhoneで試す手順', html: `
+      <ol class="steps">
+        <li><h3>iOS 26以降か確かめる</h3><p>「この端末を優先」は、iOS 26以降の対応するiPhoneで選べます。</p></li>
+        <li><h3>通信できる場所で「この端末を優先」を選ぶ</h3><p>Texterの「設定」→「ファイルをインポート」→「ファイルの文字起こし方法」で選びます。</p></li>
+        <li><h3>通信できるうちに、短い音声を1つ文字にする</h3><p>初回は、取り込んだときに言語データをダウンロードします。短い音声を1つ取り込み、文字になるまで待ってください。</p></li>
+        <li><h3>機内モードにして、音声ファイルを取り込む</h3><p>「設定」→「ファイルをインポート」→「音声ファイルをインポート」で、ファイルを選びます。</p></li>
+      </ol>
+      <p>方式の選び方は、<a href="/guides/iphone-offline-transcription/">端末内の文字起こしを優先する方法</a>で説明しています。</p>` },
+    { id: 'conditions', title: '測った条件', html: `
+      <dl class="facts">
+        <dt>端末</dt><dd>iPhone 12 Pro（iOS 26.6.1）</dd>
+        <dt>アプリ</dt><dd>Texter ${SETUP.app}（App Storeの配信版）</dd>
+        <dt>文字起こしの方法</dt><dd>この端末を優先。言語データは、測る前から端末に入っていた</dd>
+        <dt>ほかの設定</dt><dd>「無音を自動削除」はオン、「AI文字起こし整形」はオフ</dd>
+        <dt>通信</dt><dd>機内モードをオンにし、Wi-Fiもオフにした。毎回、取り込む前に外部のサイトへつながらないことを確かめた</dd>
+        <dt>電源</dt><dd>Macと有線でつなぎ、給電しながら測った</dd>
+        <dt>録音</dt><dd>官公庁が公開している動画の、日本語の音声。審議会の会議、説明会、講義をそれぞれ30分ずつ切り出した${shortCount}本と、${shortCount}本をつないだ90分の1本。形式はm4a（モノラル）。比較的聞き取りやすい音声で、出典は下に書いた</dd>
+        <dt>回数</dt><dd>${runsNote}、合わせて${total}回</dd>
+        <dt>測った日</dt><dd>2026年12月20日〜21日</dd>
+        <dt>測った人</dt><dd>Texter運営</dd>
+      </dl>` },
+    { id: 'how', title: '測り方', html: `
+      <p>アプリの操作は、自動のテストで行いました。「ファイル」の画面で録音を選んだ時刻から、一覧のノートが処理済みの表示になった時刻までを、かかった時間としました。終わりの時刻には、最大で約2.5秒の誤差があります。値は秒の整数に丸めました。</p>
+      <p>「最後まで文字になった」は、ノートの本文に、録音の最後の約1分に出てくる語句が入っていたことを指します。</p>
+      <p>各回の間は10分あけました。記録できたのは、予定とやり直しを合わせた${ATTEMPTS}回のうち${total}回です。残りの${ATTEMPTS - total}回は、アプリの結果を読み取る前に測定の道具が止まったため、数に入れていません。</p>` },
+    { id: 'limits', title: '確かめていないこと', html: `
+      <ul>
+        <li>iPhone 12 Pro以外の機種と、iOS 26.6.1以外の版</li>
+        <li>言語データが入っていない状態からの、初回の準備</li>
+        <li>雑音の多い録音や、複数の人が同時に話す録音</li>
+        <li>文字起こしの正確さ</li>
+        <li>無料プランでの動き</li>
+        <li>90分より長い録音と、バッテリーだけで動かしたときの時間</li>
+        <li>通信を戻した後の動き</li>
+      </ul>
+      <p>アプリの版や、サーバーから配る設定によって、結果が変わる場合があります。通信できる状態では、端末内で処理できないときに、音声を自動でクラウドへ送る場合があります。条件は<a href="/guides/iphone-offline-transcription/#fallback">端末内の文字起こしを優先する方法</a>をご覧ください。</p>` },
+    { id: 'sources', title: '録音の出典', html: `
+      <p>次の動画の音声を使いました。どれも<a href="https://www.digital.go.jp/resources/open_data/public_data_license_v1.0" target="_blank" rel="noopener noreferrer">公共データ利用規約（第1.0版）</a>に基づいて利用しています。Texter運営が、各動画の先頭の30分を切り出して音声の形式を変え、${shortCount}本をつないだ90分の録音も作りました。音声と文字起こしの結果は公開していません。</p>
+      <ul>
+        <li>こども家庭庁「<a href="https://www.youtube.com/watch?v=iOibzrpiMT8" target="_blank" rel="noopener noreferrer">こども家庭審議会（第１回）</a>」（審議会の会議）</li>
+        <li>こども家庭庁「<a href="https://www.youtube.com/watch?v=g_4iQUWcSa0" target="_blank" rel="noopener noreferrer">こども・子育て分野における生成AI利用実証団体の公募説明会</a>」（説明会）</li>
+        <li>個人情報保護委員会「<a href="https://www.youtube.com/watch?v=8i1DH_5xdWo" target="_blank" rel="noopener noreferrer">個人情報保護法の概要_行政機関等向け</a>」（講義）</li>
+      </ul>` },
+  ],
+  ctaTitle: 'Texterで試す',
+  ctaLabel: 'iPhoneで通信なしの文字起こしを試す',
+  ctaBody: 'Texterは、録音や音声ファイルから文字起こし、要約、やることの抽出までを行うアプリです。この手順はiPhone版のものです。',
+};
+
+module.exports = { research: [offlineTest] };

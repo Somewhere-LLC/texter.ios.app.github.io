@@ -3,6 +3,7 @@ const facts = require('../seo/app-facts');
 const { VERIFIED, guides, index, groups } = require('./data');
 for (const g of guides) if (!g.card || !groups.some((gr) => gr.id === g.group)) throw new Error(`guide needs card and group: ${g.slug}`);
 const pricing = require('./pricing');
+const { research } = require('./research');
 
 const SITE = facts.site;
 const ORG_ID = `${SITE}/#organization`;
@@ -212,9 +213,11 @@ function renderGuide(g0, lang = 'ja') {
   const L = LANG[lang];
   const g = lang === 'en' ? { ...g0, ...g0.en } : g0;
   const verified = g.verified || VERIFIED;
-  const url = lang === 'en' ? `${SITE}/en/guides/${g.slug}/` : `${SITE}/guides/${g.slug}/`;
+  // Research pages live under /research/ (Japanese only) and have no index yet, so their breadcrumb goes from the home page straight to the page.
+  const base = g0.base || 'guides';
+  const url = lang === 'en' ? `${SITE}/en/guides/${g.slug}/` : `${SITE}/${base}/${g.slug}/`;
   // An English guide has no guide index, so its breadcrumb goes from the English home straight to the page.
-  const items = lang === 'en' ? [{ name: 'Texter', href: '/en/' }, { name: g.crumb }] : [{ name: 'Texter', href: '/' }, { name: '活用ガイド', href: '/guides/' }, { name: g.crumb }];
+  const items = lang === 'en' ? [{ name: 'Texter', href: '/en/' }, { name: g.crumb }] : base === 'research' ? [{ name: 'Texter', href: '/' }, { name: g.crumb }] : [{ name: 'Texter', href: '/' }, { name: '活用ガイド', href: '/guides/' }, { name: g.crumb }];
   const pair = g0.en ? [['ja', `${SITE}/guides/${g.slug}/`], ['en', `${SITE}/en/guides/${g.slug}/`], ['x-default', `${SITE}/guides/${g.slug}/`]] : [];
   const alternates = pair.map(([l, h]) => `\n<link rel="alternate" hreflang="${l}" href="${h}">`).join('');
   const v = g.video;
@@ -239,6 +242,18 @@ function renderGuide(g0, lang = 'ja') {
         publisher: { '@id': ORG_ID },
         ...(v ? { video: { '@id': `${url}#video` } } : {}),
       },
+      ...(g.dataset ? [{
+        '@type': 'Dataset',
+        '@id': `${url}#dataset`,
+        name: g.dataset.name,
+        description: g.dataset.description,
+        url,
+        inLanguage: L.lang,
+        temporalCoverage: g.dataset.measured,
+        creator: { '@id': ORG_ID },
+        isPartOf: { '@id': SITE_ID },
+        distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: `${SITE}${g.dataset.csv}` }],
+      }] : []),
       ...(v ? [{
         '@type': 'VideoObject',
         '@id': `${url}#video`,
@@ -280,7 +295,7 @@ function renderIndex() {
         inLanguage: 'ja',
         isPartOf: { '@id': SITE_ID },
         publisher: { '@id': ORG_ID },
-        hasPart: guides.map((g) => ({ '@id': `${SITE}/guides/${g.slug}/#article` })),
+        hasPart: [...guides, ...research].map((g) => ({ '@id': `${SITE}/${g.base || 'guides'}/${g.slug}/#article` })),
       },
       crumbLd(url, items),
     ],
@@ -290,7 +305,7 @@ function renderIndex() {
 <p class="lead">${esc(index.lead)}</p>
 <aside class="toc" aria-label="取材での活用"><h2>取材・インタビューに使いたい方へ</h2><p><a href="/interview/">文字起こしから引用確認までの使い方</a>を、取材版の操作デモと料金の選び方で紹介しています。</p></aside>
 <aside class="toc" aria-label="動画づくりでの活用"><h2>動画に字幕を付けたい方へ</h2><p><a href="/subtitle/">SRTと字幕付き動画の作り方</a>を、実際の出力と料金の選び方で紹介しています。</p></aside>
-${groups.map((gr) => `<section class="sec" aria-labelledby="${gr.id}-h"><h2 id="${gr.id}-h">${esc(gr.title)}</h2><div class="cards">${guides.filter((g) => g.group === gr.id).map((g) => `<a class="card" href="/guides/${g.slug}/"><strong>${esc(g.h1)}</strong><span>${esc(g.card)}</span></a>`).join('')}</div></section>`).join('\n')}
+${groups.map((gr) => `<section class="sec" aria-labelledby="${gr.id}-h"><h2 id="${gr.id}-h">${esc(gr.title)}</h2><div class="cards">${[...guides, ...research].filter((g) => g.group === gr.id).map((g) => `<a class="card" href="/${g.base || 'guides'}/${g.slug}/"><strong>${esc(g.h1)}</strong><span>${esc(g.card)}</span></a>`).join('')}</div></section>`).join('\n')}
 <section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">手元の録音を1本、文字にしてみる</h2><p>${CONDITIONS}</p><div class="row"><a class="btn btn-solid" href="${facts.appStore.ja}?pt=${APP_STORE_PT}&amp;ct=guides-index-end&amp;mt=8" target="_blank" rel="noopener noreferrer" data-cta="guides-index-end" data-store="app_store">App Storeで見る</a><a class="btn btn-line" href="${facts.googlePlay}" target="_blank" rel="noopener noreferrer" data-cta="guides-index-end" data-store="google_play">Google Playで見る</a></div></section>`;
   return shell({ title: index.title, description: index.description, url, ld, body, ogType: 'website' });
 }
@@ -356,7 +371,11 @@ function generate() {
     out[`guides/${g.slug}/index.html`] = renderGuide(g);
     if (g.en) out[`en/guides/${g.slug}/index.html`] = renderGuide(g, 'en');
   }
+  for (const r of research) {
+    out[`research/${r.slug}/index.html`] = renderGuide(r);
+    if (r.csv) out[`research/${r.slug}/results.csv`] = r.csv;
+  }
   return out;
 }
 
-module.exports = { generate, guides };
+module.exports = { generate, guides, research };
