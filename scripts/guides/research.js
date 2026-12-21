@@ -147,4 +147,131 @@ const offlineTest = {
   ctaBody: 'Texterは、録音や音声ファイルから文字起こし、要約、やることの抽出までを行うアプリです。この手順はiPhone版のものです。',
 };
 
-module.exports = { research: [offlineTest] };
+// Voice Memos vs Texter, measured on 2026-12-21. Counts are edits against a human-made answer; `ref` is the answer's length after normalization.
+const CMP_SOURCES = [
+  { id: 'meeting', name: '審議会の会議', window: '5分48秒〜10分48秒' },
+  { id: 'briefing', name: '説明会（専門用語が多い）', window: '16分16秒〜21分16秒' },
+  { id: 'lecture', name: '講義', window: '1分48秒〜6分48秒' },
+];
+// main: fillers removed from both sides. reading: compared by reading (kana).
+const CMP = {
+  meeting: { ref: 1590, readRef: 2104, vm: { main: 138, read: 91 }, tx: { main: 8, read: 5 } },
+  briefing: { ref: 1562, readRef: 2177, vm: { main: 178, read: 175 }, tx: { main: 23, read: 12 } },
+  lecture: { ref: 1453, readRef: 2086, vm: { main: 312, read: 413 }, tx: { main: 17, read: 8 } },
+};
+const CMP_SETUP = { device: 'iPhone 17 Pro', ios: '27.0', vmApp: '4.0', app: '2.11.88' };
+for (const r of CMP_SOURCES) if (!CMP[r.id]) throw new Error(`research: no comparison for ${r.id}`);
+const cmpSum = (k) => CMP_SOURCES.reduce((a, r) => a + k(CMP[r.id]), 0);
+const CMP_TOTAL = { ref: cmpSum((c) => c.ref), readRef: cmpSum((c) => c.readRef), vm: { main: cmpSum((c) => c.vm.main), read: cmpSum((c) => c.vm.read) }, tx: { main: cmpSum((c) => c.tx.main), read: cmpSum((c) => c.tx.read) } };
+const pct = (e, n) => `${(e / n * 100).toFixed(1)}%`;
+const num = (n) => n.toLocaleString('en-US');
+const cmpCsvPath = '/research/iphone-voice-memos-vs-texter-accuracy/results.csv';
+const cmpRows = [...CMP_SOURCES.map((r) => ({ name: r.name, c: CMP[r.id] })), { name: '3本の合計', c: CMP_TOTAL }];
+
+const cmpCsv = '\uFEFF' + ['音声,アプリ,誤りの数,正解の文字数,誤りの率（%）,読みで比べた誤りの数,読みの正解の文字数,読みで比べた誤りの率（%）,端末,iOS,アプリの版']
+  .concat(cmpRows.flatMap(({ name, c }) => [['ボイスメモ', 'vm', CMP_SETUP.vmApp], ['Texter', 'tx', CMP_SETUP.app]].map(([app, k, ver]) =>
+    `${name},${app},${c[k].main},${c.ref},${(c[k].main / c.ref * 100).toFixed(2)},${c[k].read},${c.readRef},${(c[k].read / c.readRef * 100).toFixed(2)},${CMP_SETUP.device},${CMP_SETUP.ios},${ver}`)))
+  .join('\n') + '\n';
+
+const cmpTable = `
+      <div class="scroll"><table class="compare"><thead><tr><th scope="col">音声（5分）</th><th scope="col">ボイスメモ</th><th scope="col">Texter</th></tr></thead><tbody>
+${cmpRows.map(({ name, c }) => `        <tr><th scope="row">${name}</th><td>${pct(c.vm.main, c.ref)}（${num(c.vm.main)}字）</td><td>${pct(c.tx.main, c.ref)}（${num(c.tx.main)}字）</td></tr>`).join('\n')}
+      </tbody></table></div>`;
+
+// Every CSV row, so the check can compare the page with the CSV (columns listed in `trialCols`).
+const cmpTrialTable = `
+      <div class="scroll"><table class="compare" id="trials"><thead><tr><th scope="col">音声</th><th scope="col">アプリ</th><th scope="col">誤りの数</th><th scope="col">正解の文字数</th><th scope="col">誤りの率（%）</th><th scope="col">読みで比べた誤りの率（%）</th></tr></thead><tbody>
+${cmpRows.flatMap(({ name, c }) => [['ボイスメモ', 'vm'], ['Texter', 'tx']].map(([app, k]) => `        <tr><th scope="row">${name}</th><td>${app}</td><td>${c[k].main}</td><td>${c.ref}</td><td>${(c[k].main / c.ref * 100).toFixed(2)}</td><td>${(c[k].read / c.readRef * 100).toFixed(2)}</td></tr>`)).join('\n')}
+      </tbody></table></div>`;
+
+const vmAll = pct(CMP_TOTAL.vm.main, CMP_TOTAL.ref);
+const txAll = pct(CMP_TOTAL.tx.main, CMP_TOTAL.ref);
+
+const voiceMemosCompare = {
+  slug: 'iphone-voice-memos-vs-texter-accuracy',
+  base: 'research',
+  published: '2026-12-21',
+  modified: '2026-12-21',
+  verified: '2026-12-21',
+  metaLabel: '公開日',
+  metaDate: '2026-12-21',
+  iosOnly: true,
+  title: 'iPhoneのボイスメモとTexterの文字起こしを比べた結果｜同じ録音・人が作った正解で採点',
+  description: `2026年12月、iPhone 17 Pro（iOS 27.0）のボイスメモで会議・説明会・講義の5分ずつを録音し、同じ録音をTexterでも文字にしました。人が作った正解と比べた文字の誤りの率は、3本の合計でボイスメモ${vmAll}、Texter${txAll}でした。条件と全部の値（CSV）を載せています。`,
+  crumb: 'ボイスメモとTexterの文字起こしの比較',
+  group: 'record',
+  card: `同じ録音をボイスメモとTexterで文字にし、人が作った正解と比べました。誤りの率はボイスメモ${vmAll}、Texter${txAll}です。`,
+  h1: 'iPhoneのボイスメモとTexterの文字起こしを比べた結果',
+  lead: `2026年12月、iPhone 17 Pro（iOS 27.0）のボイスメモで、会議・説明会・講義の音声を5分ずつ録音しました。同じ録音を共有からTexterへ送り、両方の文字起こしを、人が音声を聞いて作った正解と比べています。文字の誤りの率は、3本の合計でボイスメモ${vmAll}、Texter${txAll}でした。`,
+  image: '/img/ogp.png',
+  store: 'research-voice-memos',
+  dataset: {
+    name: 'iPhoneのボイスメモとTexterの文字起こしの誤りの率（5分の音声3本）',
+    description: `iPhone 17 Pro（iOS 27.0）のボイスメモ ${CMP_SETUP.vmApp}で録音した5分の音声3本を、ボイスメモとTexter ${CMP_SETUP.app}（クラウドで文字起こし）で文字にし、人が作った正解と比べた誤りの数と率です。`,
+    csv: cmpCsvPath,
+    measured: '2026-12-21',
+  },
+  csv: cmpCsv,
+  trialCols: [0, 1, 2, 3, 4, 7],
+  sections: [
+    { id: 'summary', title: '結論', html: `
+      <p>この測定では、Texterの誤りがボイスメモより少なくなりました。3本の合計で、ボイスメモは正解${num(CMP_TOTAL.ref)}字に対して${num(CMP_TOTAL.vm.main)}字（${vmAll}）、Texterは${num(CMP_TOTAL.tx.main)}字（${txAll}）の誤りでした。3本とも、Texterの方が誤りが少なくなっています。</p>
+      <p>Texterには、ボイスメモの録音を共有から送りました。録音はボイスメモで1回だけ行い、同じファイルを両方のアプリで文字にしています。測ったのは1台の端末、1つの部屋、各音声1回です。</p>` },
+    { id: 'results', title: '測定の結果', html: `${cmpTable}
+      <p class="note">正解は、Texterの文字起こしの方式に近い結果を下書きにして、人が音声を聞いて直したものです。このため、Texterに有利な向きの偏りがありえます。</p>
+      <p>表の値は、正解の文字数に対する誤りの数の割合です。「えー」「あの」のようなつなぎの言葉は、両方の本文と正解から除いて数えました。</p>
+      <h3>全部の値</h3>
+      <p>「読みで比べた誤りの率」は、漢字とかなの書き分けの違いを数えないよう、両方を読みに直して比べた値です。</p>${cmpTrialTable}
+      <p>同じ値を<a href="${cmpCsvPath}" download>CSVファイル</a>でも公開しています。</p>
+      <h3>違いの例</h3>
+      <ul>
+        <li>説明会: 正解「検証受託者である」→ ボイスメモ「減少自宅者である」、Texter「検証受託者である」</li>
+        <li>審議会の会議: 正解「幼保連携型認定こども園」→ ボイスメモ「法連携型認定子動面園」、Texter「幼保連携型認定こども園」</li>
+      </ul>` },
+    { id: 'steps', cta: 'after-steps', title: 'ボイスメモの録音をTexterで文字にする手順', html: `
+      <ol class="steps">
+        <li><h3>Texterで文字起こしの方法を選ぶ</h3><p>「設定」→「ファイルをインポート」→「ファイルの文字起こし方法」で「クラウドで文字起こし」を選びます。この測定はこの方法で行いました。</p></li>
+        <li><h3>ボイスメモで録音を開く</h3><p>録音の「その他」（…）から「共有」を選びます。</p></li>
+        <li><h3>共有の一覧から「Texter」を選ぶ</h3><p>録音がTexterに送られ、文字になったノートが一覧に入ります。</p></li>
+      </ol>
+      <p>ボイスメモの文字起こしを表示・コピーする方法は、<a href="/guides/iphone-voice-memos-vs-texter/">ボイスメモを文字起こしする方法</a>で説明しています。</p>` },
+    { id: 'conditions', title: '測った条件', html: `
+      <dl class="facts">
+        <dt>端末</dt><dd>${CMP_SETUP.device}（iOS ${CMP_SETUP.ios}）</dd>
+        <dt>アプリ</dt><dd>ボイスメモ ${CMP_SETUP.vmApp}（設定は既定のまま）、Texter ${CMP_SETUP.app}（App Storeの配信版）</dd>
+        <dt>Texterの設定</dt><dd>「ファイルの文字起こし方法」は「クラウドで文字起こし」、言語は自動検出。Wi-Fiにつないで測った</dd>
+        <dt>録音の仕方</dt><dd>MacBook Proの内蔵スピーカーで音声を再生し、20〜30cmほど離して机に置いたiPhoneのボイスメモで録音した。静かな部屋で、録音の間に人は話していない</dd>
+        <dt>音声</dt><dd>官公庁が公開している動画の、日本語の音声3本から5分ずつ。前後に1.5秒の余白と3秒の無音を付けて再生した。出典と使った位置は下に書いた</dd>
+        <dt>回数</dt><dd>各音声1回</dd>
+        <dt>測った日</dt><dd>2026年12月21日</dd>
+        <dt>測った人</dt><dd>Texter運営</dd>
+      </dl>` },
+    { id: 'how', title: '測り方', html: `
+      <p>アプリの操作は、自動のテストで行いました。ボイスメモの本文は、録音を止めた後に「文字起こしを表示」を開き、文字が10秒変わらなくなった時点の全文です。Texterは、ノートが処理済みの表示になった後の本文の全文を使いました。</p>
+      <p>正解は、2026年12月に人が元の音声を聞いて作ったものです。測る前に内容を固定し、測った後は直していません。</p>
+      <p>採点では、記号と空白を除き、全角と半角をそろえてから、正解の文字と本文の文字を並べ、置き換え・抜け・余分を1字ずつ数えました。正解の前後に付けた1.5秒の余白に当たる文字は、数えていません。</p>
+      <p>会議の1回目は、測定の道具がTexterへの受け渡しを途中で止めてしまったため、録音からやり直しました。やり直した回の値を載せています。</p>` },
+    { id: 'limits', title: '確かめていないこと', html: `
+      <ul>
+        <li>iPhone 17 Pro以外の機種と、iOS 27.0以外の版</li>
+        <li>同じ音声を何回か録音したときのばらつき</li>
+        <li>雑音の多い場所、複数の人が同時に話す録音、方言</li>
+        <li>スピーカーを通さずに人が直接話した録音</li>
+        <li>Texterの「この端末を優先」での正確さ</li>
+        <li>5分より長い録音</li>
+      </ul>
+      <p>結果は、この1台・この部屋・この3本の5分の値です。アプリの版や、サーバーから配る設定によって、結果が変わる場合があります。「クラウドで文字起こし」は、音声を処理のために外部へ送ります。</p>` },
+    { id: 'sources', title: '録音の出典', html: `
+      <p>次の動画の音声を使いました。どれも<a href="https://www.digital.go.jp/resources/open_data/public_data_license_v1.0" target="_blank" rel="noopener noreferrer">公共データ利用規約（第1.0版）</a>に基づいて利用しています。Texter運営が、各動画の先頭30分を切り出した音声から、下の位置の5分を使いました。音声と文字起こしの全文は公開していません。</p>
+      <ul>
+        <li>こども家庭庁「<a href="https://www.youtube.com/watch?v=iOibzrpiMT8" target="_blank" rel="noopener noreferrer">こども家庭審議会（第１回）</a>」（審議会の会議、${CMP_SOURCES[0].window}）</li>
+        <li>こども家庭庁「<a href="https://www.youtube.com/watch?v=g_4iQUWcSa0" target="_blank" rel="noopener noreferrer">こども・子育て分野における生成AI利用実証団体の公募説明会</a>」（説明会、${CMP_SOURCES[1].window}）</li>
+        <li>個人情報保護委員会「<a href="https://www.youtube.com/watch?v=8i1DH_5xdWo" target="_blank" rel="noopener noreferrer">個人情報保護法の概要_行政機関等向け</a>」（講義、${CMP_SOURCES[2].window}）</li>
+      </ul>` },
+  ],
+  ctaTitle: 'Texterで試す',
+  ctaLabel: 'ボイスメモの録音をTexterで文字にする',
+  ctaBody: 'Texterは、録音や音声ファイルから文字起こし、要約、やることの抽出までを行うアプリです。この手順はiPhone版のものです。',
+};
+
+module.exports = { research: [offlineTest, voiceMemosCompare] };

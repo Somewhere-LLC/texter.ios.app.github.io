@@ -171,9 +171,11 @@ function checkResearch(rel, html, files, errors) {
   if (csv === undefined) return;
   if (!html.includes(`href="/${dir}results.csv"`)) errors.push(`${rel}: does not link its CSV`);
   if (!files['guides/index.html']?.includes(`href="/${dir}"`)) errors.push(`guides/index.html: does not link ${rel}`);
+  // Each research page names the CSV columns its all-values table shows; the default fits the offline test.
+  const cols = research.find((r) => `research/${r.slug}/` === dir)?.trialCols || [0, 2, 4, 5];
   const table = html.match(/<table[^>]*id="trials"[^>]*>[\s\S]*?<\/table>/)?.[0] || '';
-  const fromHtml = [...table.matchAll(/<tr><th scope="row">([^<]*)<\/th><td>(\d+)<\/td><td>(\d+)<\/td><td>([\d.]+)<\/td><\/tr>/g)].map((m) => [m[1], m[2], m[3], m[4]].join(','));
-  const fromCsv = csv.trim().split('\n').slice(1).map((line) => { const c = line.split(','); return [c[0], c[2], c[4], c[5]].join(','); });
+  const fromHtml = [...table.matchAll(/<tr><th scope="row">[^<]*<\/th>(?:<td>[^<]*<\/td>)+<\/tr>/g)].map((m) => [...m[0].matchAll(/<t[hd][^>]*>([^<]*)<\/t[hd]>/g)].map((c) => c[1]).join(','));
+  const fromCsv = csv.trim().split('\n').slice(1).map((line) => { const c = line.split(','); return cols.map((i) => c[i]).join(','); });
   if (!fromCsv.length || fromHtml.join('|') !== fromCsv.join('|')) errors.push(`${rel}: all-trials table and CSV differ`);
 }
 
@@ -375,6 +377,7 @@ if (process.argv.includes('--self-test')) {
     ['sitemap drops a guide', 'sitemap.xml', (s) => s.replace('https://texter.work/guides/ai-minutes/<', 'https://texter.work/guides/x/<')],
     ['robots blocks a path', 'robots.txt', (s) => s.replace('Allow: /', 'Allow: /\nDisallow: /faq/')],
     ['research CSV disagrees with the page', 'research/iphone-offline-transcription-test/results.csv', (s) => s.replace(',89,', ',99,')],
+    ['comparison CSV disagrees with the page', 'research/iphone-voice-memos-vs-texter-accuracy/results.csv', (s) => s.replace(',138,', ',139,')],
     ['research page loses its CSV link', 'research/iphone-offline-transcription-test/index.html', (s) => s.replace('href="/research/iphone-offline-transcription-test/results.csv"', 'href="/x.csv"')],
     ['guide listing drops the research page', 'guides/index.html', (s) => s.replace('href="/research/iphone-offline-transcription-test/"', 'href="/research/x/"')],
     ['sitemap drops the research page', 'sitemap.xml', (s) => s.replace('https://texter.work/research/iphone-offline-transcription-test/<', 'https://texter.work/research/x/<')],
