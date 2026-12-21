@@ -162,7 +162,9 @@ const CMP = {
 // Post-hoc breakdown (classification rules fixed before counting; see the page's "how" section).
 // S/D/I: substituted, missing, extra characters. runs: places (a run of unmatched characters).
 // long*: missing-only stretches of 10+ characters. cats: [places, characters] in CMP_CATS order.
-const CMP_CATS = ['抜け', '余分', '数字・否定', '専門用語・固有名詞', '同じ読みの別の字', 'その他の置き換え'];
+const CMP_CATS = ['抜けだけの箇所', '余分だけの箇所', '数字・否定の近く', '専門用語・固有名詞', '読みが同じ別の字', 'その他の置き換え'];
+// Of the '数字・否定の近く' places, those where a digit or a negation itself changed.
+const CMP_NUM_CORE = { vm: 13, tx: 0 };
 const CMP_BD = {
   meeting: { vm: { S: 102, D: 29, I: 7, runs: 79, longN: 0, longChars: 0, longMax: 0, cats: [[8, 9], [2, 2], [13, 16], [26, 57], [16, 29], [14, 25]] },
     tx: { S: 6, D: 1, I: 1, runs: 5, longN: 0, longChars: 0, longMax: 0, cats: [[1, 1], [1, 1], [0, 0], [0, 0], [1, 2], [2, 4]] }, common: 2 },
@@ -199,7 +201,7 @@ const cmpTable = `
 ${cmpRows.map(({ name, c }) => `        <tr><th scope="row">${name}</th><td>${pct(c.vm.main, c.ref)}（${num(c.vm.main)}字）</td><td>${pct(c.tx.main, c.ref)}（${num(c.tx.main)}字）</td></tr>`).join('\n')}
       </tbody></table></div>`;
 
-// Every CSV row, so the check can compare the page with the CSV (columns listed in `trialCols`).
+// Every CSV row, so the check can compare the page with the CSV (columns listed in `checkTables`).
 const cmpTrialTable = `
       <div class="scroll"><table class="compare" id="trials"><thead><tr><th scope="col">音声</th><th scope="col">アプリ</th><th scope="col">誤りの数</th><th scope="col">正解の文字数</th><th scope="col">誤りの率（%）</th><th scope="col">読みで比べた誤りの率（%）</th></tr></thead><tbody>
 ${cmpRows.flatMap(({ name, c }) => [['ボイスメモ', 'vm'], ['Texter', 'tx']].map(([app, k]) => `        <tr><th scope="row">${name}</th><td>${app}</td><td>${c[k].main}</td><td>${c.ref}</td><td>${(c[k].main / c.ref * 100).toFixed(2)}</td><td>${(c[k].read / c.readRef * 100).toFixed(2)}</td></tr>`)).join('\n')}
@@ -207,7 +209,7 @@ ${cmpRows.flatMap(({ name, c }) => [['ボイスメモ', 'vm'], ['Texter', 'tx']]
 
 // Breakdown rows, checked against the CSV like the all-trials table.
 const cmpBreakdownTable = `
-      <div class="scroll"><table class="compare" id="breakdown"><thead><tr><th scope="col">音声</th><th scope="col">アプリ</th><th scope="col">置き換え（字）</th><th scope="col">抜け（字）</th><th scope="col">余分（字）</th><th scope="col">誤りの箇所</th><th scope="col">まとまった抜け（箇所）</th><th scope="col">まとまった抜け（字）</th><th scope="col">最長の抜け（字）</th></tr></thead><tbody>
+      <div class="scroll"><table class="compare" id="breakdown"><thead><tr><th scope="col">音声</th><th scope="col">アプリ</th><th scope="col">置き換え（字）</th><th scope="col">抜け（字）</th><th scope="col">余分（字）</th><th scope="col">誤りの箇所</th><th scope="col">まとまった抜け（箇所）</th><th scope="col">まとまった抜け（字）</th><th scope="col">最長のまとまった抜け（字）</th></tr></thead><tbody>
 ${cmpRows.flatMap(({ name, bd }) => [['ボイスメモ', 'vm'], ['Texter', 'tx']].map(([app, k]) => `        <tr><th scope="row">${name}</th><td>${app}</td><td>${bd[k].S}</td><td>${bd[k].D}</td><td>${bd[k].I}</td><td>${bd[k].runs}</td><td>${bd[k].longN}</td><td>${bd[k].longChars}</td><td>${bd[k].longMax}</td></tr>`)).join('\n')}
       </tbody></table></div>`;
 const cmpCatTable = `
@@ -216,24 +218,24 @@ ${CMP_CATS.map((c, i) => `        <tr><th scope="row">${c}</th><td>${CMP_BD_TOTA
       </tbody></table></div>`;
 // Examples: only the ones a person confirmed by listening to the original audio (heard: true) are shown.
 const CMP_EXAMPLES = [
-  { src: '説明会', said: '検証受託者', vm: '減少自宅者', tx: '検証受託者', kind: '専門用語・固有名詞', heard: true },
-  { src: '会議', said: '幼保連携型認定こども園', vm: '養法連携型認定子動面園', tx: '幼保連携型認定こども園', kind: '専門用語・固有名詞', heard: true },
-  { src: '会議', said: '児童ポルノ法', vm: '児童これの方', tx: '児童ポルノ法', kind: '専門用語・固有名詞', heard: true },
-  { src: '講義', said: '匿名加工情報', vm: '匿名加工情報', tx: '匿名化行情報', kind: '専門用語・固有名詞（Texterの誤り）', heard: true },
-  { src: '講義', said: '精緻化', vm: '地化', tx: '正規化', kind: '専門用語・固有名詞（両方の誤り）', heard: true },
-  { src: '説明会', said: '1700万円', vm: '1700000円', tx: '1700万円', kind: '数字（金額が10分の1になる）', heard: true },
-  { src: '説明会', said: '1団体当たりの金額', vm: '時間帯あたりの金額', tx: '1団体あたりの金額', kind: '数字', heard: true },
-  { src: '説明会', said: '用いず', vm: 'チーズ', tx: '用いず', kind: '否定', heard: true },
-  { src: '講義', said: '独立規制機関である個人情報保護委員会', vm: '（文がまとまって抜けた）', tx: '独立規制機関である個人情報保護委員会', kind: 'まとまった抜け', heard: true },
-  { src: '会議', said: '子ども大綱', vm: '子ども対抗', tx: '子ども大綱', kind: '同じ読みの別の字（意味が変わる）', heard: true },
-  { src: '会議', said: '仮称でございます', vm: '箇所でございます', tx: '科章でございます', kind: 'その他の置き換え（両方の誤り）', heard: true },
-  { src: '説明会', said: '協定書等を整理', vm: '協定として', tx: '協定書等を指定整理', kind: '余分（Texterの誤り）', heard: true },
-  { src: '講義', said: '自主的な規律', vm: '主的な規律', tx: '知識的な規律', kind: 'その他の置き換え（Texterの誤り）', heard: true },
+  { src: '説明会', said: '検証受託者', vm: '減少自宅者', tx: '検証受託者', vmKind: '専門用語・固有名詞', txKind: '', heard: true },
+  { src: '会議', said: '幼保連携型認定こども園', vm: '養法連携型認定子動面園', tx: '幼保連携型認定こども園', vmKind: '専門用語・固有名詞', txKind: '', heard: true },
+  { src: '会議', said: '児童ポルノ法', vm: '児童これの方', tx: '児童ポルノ法', vmKind: '専門用語・固有名詞', txKind: '', heard: true },
+  { src: '講義', said: '匿名加工情報', vm: '匿名加工情報', tx: '匿名化行情報', vmKind: '', txKind: '専門用語・固有名詞', heard: true },
+  { src: '講義', said: '精緻化', vm: '地化', tx: '正規化', vmKind: 'その他の置き換え', txKind: 'その他の置き換え', heard: true },
+  { src: '説明会', said: '1700万円', vm: '1700000円', tx: '1700万円', vmKind: '数字・否定の近く（金額が10分の1になる）', txKind: '', heard: true },
+  { src: '説明会', said: '1団体当たりの金額', vm: '時間帯あたりの金額', tx: '1団体あたりの金額', vmKind: '数字・否定の近く（「1団体」が消える）', txKind: '読みが同じ別の字（書き方の違い）', heard: true },
+  { src: '説明会', said: '用いず', vm: 'チーズ', tx: '用いず', vmKind: '数字・否定の近く（否定が消える）', txKind: '', heard: true },
+  { src: '講義', said: '独立規制機関である個人情報保護委員会', vm: '（文がまとまって抜けた）', tx: '独立規制機関である個人情報保護委員会', vmKind: '抜けだけの箇所（まとまった抜け）', txKind: '', heard: true },
+  { src: '会議', said: '子ども大綱', vm: '子ども対抗', tx: '子ども大綱', vmKind: '専門用語・固有名詞（読みが同じで意味が変わる）', txKind: '', heard: true },
+  { src: '会議', said: '仮称でございます', vm: '箇所でございます', tx: '科章でございます', vmKind: 'その他の置き換え', txKind: 'その他の置き換え', heard: true },
+  { src: '説明会', said: '協定書等を整理', vm: '協定として', tx: '協定書等を指定整理', vmKind: 'その他の置き換え', txKind: '余分だけの箇所', heard: true },
+  { src: '講義', said: '自主的な規律', vm: '主的な規律', tx: '知識的な規律', vmKind: '抜けだけの箇所', txKind: 'その他の置き換え', heard: true },
 ];
 const cmpExamples = CMP_EXAMPLES.filter((e) => e.heard);
 const cmpExampleTable = cmpExamples.length ? `
       <div class="scroll"><table class="compare"><thead><tr><th scope="col">実際の発言</th><th scope="col">ボイスメモ</th><th scope="col">Texter</th><th scope="col">誤りの種類</th></tr></thead><tbody>
-${cmpExamples.map((e) => `        <tr><th scope="row">${e.said}（${e.src}）</th><td>${e.vm}</td><td>${e.tx}</td><td>${e.kind}</td></tr>`).join('\n')}
+${cmpExamples.map((e) => `        <tr><th scope="row">${e.said}（${e.src}）</th><td>${e.vm}</td><td>${e.tx}</td><td>${[e.vmKind && `ボイスメモ: ${e.vmKind}`, e.txKind && `Texter: ${e.txKind}`].filter(Boolean).join('。')}</td></tr>`).join('\n')}
       </tbody></table></div>` : '';
 const vmAll = pct(CMP_TOTAL.vm.main, CMP_TOTAL.ref);
 const txAll = pct(CMP_TOTAL.tx.main, CMP_TOTAL.ref);
@@ -263,7 +265,6 @@ const voiceMemosCompare = {
     measured: '2026-12-21',
   },
   csv: cmpCsv,
-  trialCols: [0, 1, 2, 3, 4, 7],
   checkTables: [{ id: 'trials', cols: [0, 1, 2, 3, 4, 7] }, { id: 'breakdown', cols: [0, 1, 11, 12, 13, 14, 15, 16, 17] }],
   sections: [
     { id: 'summary', title: '結論', html: `
@@ -277,10 +278,10 @@ const voiceMemosCompare = {
       <h3>誤りの内訳（測定の後に行った分析）</h3>
       <p>どんな誤りが起きたかを、測定と採点の後に分けて数えました。分け方の基準は、数える前に決めて記録しています。抜けは正解にあって本文に無い文字、余分は本文にだけある文字、置き換えは別の字になった文字です。1つながりの誤りを1か所と数え、抜けだけが10字以上続く箇所を「まとまった抜け」としました。</p>${cmpBreakdownTable}
       <p>講義のボイスメモでは、誤り${CMP_BD.lecture.vm.S + CMP_BD.lecture.vm.D + CMP_BD.lecture.vm.I}字のうち${CMP_BD.lecture.vm.D}字が抜けでした。まとまった抜けは${CMP_BD.lecture.vm.longN}か所・${CMP_BD.lecture.vm.longChars}字で、最も長いものは${CMP_BD.lecture.vm.longMax}字です。Texterには、まとまった抜けはありませんでした。</p>
-      <p>誤りの箇所を、次の順で1つの種類に分けました。抜けだけ、余分だけ、数字か否定を含む、専門用語・固有名詞に重なる、読みが同じ、その他です。</p>${cmpCatTable}
-      <p>Texterの誤り${CMP_BD_TOTAL.tx.runs}か所のうち${CMP_BD_TOTAL.common}か所は、ボイスメモも同じ箇所を誤っていました。Texterの「数字・否定」と「読みが同じ」の多くは、「丸1」と「マル1」、「当たり」と「あたり」のような書き方の違いです。</p>${cmpExampleTable ? `
+      <p>誤りの箇所を、次の順で1つの種類に分けました。抜けだけの箇所、余分だけの箇所、数字か否定の前後2字以内にある誤り、専門用語・固有名詞に重なる誤り、前後を含めて読みが同じになる誤り、その他の置き換えです。</p>${cmpCatTable}
+      <p>「数字・否定の近く」と「読みが同じ別の字」には、両方のアプリとも、「子ども」と「子供」、「丸1」と「マル1」、「当たり」と「あたり」のような書き方の違いが入っています。「数字・否定の近く」のうち、数字か否定そのものが変わったのは、ボイスメモが${CMP_BD_TOTAL.vm.cats[2][0]}か所のうち${CMP_NUM_CORE.vm}か所、Texterが${CMP_BD_TOTAL.tx.cats[2][0]}か所のうち${CMP_NUM_CORE.tx}か所でした。Texterの誤り${CMP_BD_TOTAL.tx.runs}か所のうち${CMP_BD_TOTAL.common}か所は、ボイスメモも同じ箇所を誤っていました。</p>${cmpExampleTable ? `
       <h3>誤りの例</h3>
-      <p>原音を聞いて、実際の発言を確かめた例だけを載せています。Texterが誤った例も含めています。</p>${cmpExampleTable}` : ''}` },
+      <p>原音を聞いて、実際の発言を確かめた例だけを載せています。Texterが誤った例も含めています。読点や空白は除いて載せています。種類は上の表と同じ分け方で、意味が変わるかどうかの説明は、この例でだけ添えています。</p>${cmpExampleTable}` : ''}` },
     { id: 'steps', cta: 'after-steps', title: 'ボイスメモの録音をTexterで文字にする手順', html: `
       <ol class="steps">
         <li><h3>Texterで文字起こしの方法を選ぶ</h3><p>「設定」→「ファイルをインポート」→「ファイルの文字起こし方法」で「クラウドで文字起こし」を選びます。この測定はこの方法で行いました。</p></li>
