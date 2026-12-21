@@ -228,12 +228,29 @@ footer p{margin:12px 0 0}
         <tr><th scope="row">3本の合計</th><td>Texter</td><td>48</td><td>4605</td><td>1.04</td><td>0.39</td></tr>
       </tbody></table></div>
       <p>同じ値を<a href="/research/iphone-voice-memos-vs-texter-accuracy/results.csv" download>CSVファイル</a>でも公開しています。</p>
-      <h3>違いの例</h3>
-      <ul>
-        <li>説明会: 正解「検証受託者である」→ ボイスメモ「減少自宅者である」、Texter「検証受託者である」</li>
-        <li>審議会の会議: 正解「幼保連携型認定こども園」→ ボイスメモ「養法連携型認定子動面園」、Texter「幼保連携型認定こども園」</li>
-        <li>審議会の会議（Texterの誤り）: 正解「仮称でございます」→ Texter「科章でございます」</li>
-      </ul></section>
+      <h3>誤りの内訳（測定の後に行った分析）</h3>
+      <p>どんな誤りが起きたかを、測定と採点の後に分けて数えました。分け方の基準は、数える前に決めて記録しています。抜けは正解にあって本文に無い文字、余分は本文にだけある文字、置き換えは別の字になった文字です。1つながりの誤りを1か所と数え、抜けだけが10字以上続く箇所を「まとまった抜け」としました。</p>
+      <div class="scroll"><table class="compare" id="breakdown"><thead><tr><th scope="col">音声</th><th scope="col">アプリ</th><th scope="col">置き換え（字）</th><th scope="col">抜け（字）</th><th scope="col">余分（字）</th><th scope="col">誤りの箇所</th><th scope="col">まとまった抜け（箇所）</th><th scope="col">まとまった抜け（字）</th><th scope="col">最長の抜け（字）</th></tr></thead><tbody>
+        <tr><th scope="row">審議会の会議</th><td>ボイスメモ</td><td>102</td><td>29</td><td>7</td><td>79</td><td>0</td><td>0</td><td>0</td></tr>
+        <tr><th scope="row">審議会の会議</th><td>Texter</td><td>6</td><td>1</td><td>1</td><td>5</td><td>0</td><td>0</td><td>0</td></tr>
+        <tr><th scope="row">説明会（専門用語が多い）</th><td>ボイスメモ</td><td>80</td><td>90</td><td>8</td><td>85</td><td>1</td><td>17</td><td>17</td></tr>
+        <tr><th scope="row">説明会（専門用語が多い）</th><td>Texter</td><td>13</td><td>5</td><td>5</td><td>15</td><td>0</td><td>0</td><td>0</td></tr>
+        <tr><th scope="row">講義</th><td>ボイスメモ</td><td>22</td><td>286</td><td>4</td><td>58</td><td>10</td><td>202</td><td>52</td></tr>
+        <tr><th scope="row">講義</th><td>Texter</td><td>12</td><td>4</td><td>1</td><td>9</td><td>0</td><td>0</td><td>0</td></tr>
+        <tr><th scope="row">3本の合計</th><td>ボイスメモ</td><td>204</td><td>405</td><td>19</td><td>222</td><td>11</td><td>219</td><td>52</td></tr>
+        <tr><th scope="row">3本の合計</th><td>Texter</td><td>31</td><td>10</td><td>7</td><td>29</td><td>0</td><td>0</td><td>0</td></tr>
+      </tbody></table></div>
+      <p>講義のボイスメモでは、誤り312字のうち286字が抜けでした。まとまった抜けは10か所・202字で、最も長いものは52字です。Texterには、まとまった抜けはありませんでした。</p>
+      <p>誤りの箇所を、次の順で1つの種類に分けました。抜けだけ、余分だけ、数字か否定を含む、専門用語・固有名詞に重なる、読みが同じ、その他です。</p>
+      <div class="scroll"><table class="compare"><thead><tr><th scope="col">誤りの種類（3本の合計）</th><th scope="col">ボイスメモ</th><th scope="col">Texter</th></tr></thead><tbody>
+        <tr><th scope="row">抜け</th><td>72か所・343字</td><td>3か所・4字</td></tr>
+        <tr><th scope="row">余分</th><td>8か所・9字</td><td>2か所・3字</td></tr>
+        <tr><th scope="row">数字・否定</th><td>34か所・65字</td><td>7か所・15字</td></tr>
+        <tr><th scope="row">専門用語・固有名詞</th><td>43か所・90字</td><td>3か所・4字</td></tr>
+        <tr><th scope="row">同じ読みの別の字</th><td>33か所・57字</td><td>7か所・10字</td></tr>
+        <tr><th scope="row">その他の置き換え</th><td>32か所・64字</td><td>7か所・12字</td></tr>
+      </tbody></table></div>
+      <p>Texterの誤り29か所のうち23か所は、ボイスメモも同じ箇所を誤っていました。Texterの「数字・否定」と「読みが同じ」の多くは、「丸1」と「マル1」、「当たり」と「あたり」のような書き方の違いです。</p></section>
 <section class="sec" id="steps" aria-labelledby="steps-h"><h2 id="steps-h">ボイスメモの録音をTexterで文字にする手順</h2>
       <ol class="steps">
         <li><h3>Texterで文字起こしの方法を選ぶ</h3><p>「設定」→「ファイルをインポート」→「ファイルの文字起こし方法」で「クラウドで文字起こし」を選びます。この測定はこの方法で行いました。</p></li>

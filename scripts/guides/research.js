@@ -159,18 +159,39 @@ const CMP = {
   briefing: { ref: 1562, readRef: 2177, vm: { main: 178, read: 175 }, tx: { main: 23, read: 12 } },
   lecture: { ref: 1453, readRef: 2086, vm: { main: 312, read: 413 }, tx: { main: 17, read: 8 } },
 };
+// Post-hoc breakdown (classification rules fixed before counting; see the page's "how" section).
+// S/D/I: substituted, missing, extra characters. runs: places (a run of unmatched characters).
+// long*: missing-only stretches of 10+ characters. cats: [places, characters] in CMP_CATS order.
+const CMP_CATS = ['抜け', '余分', '数字・否定', '専門用語・固有名詞', '同じ読みの別の字', 'その他の置き換え'];
+const CMP_BD = {
+  meeting: { vm: { S: 102, D: 29, I: 7, runs: 79, longN: 0, longChars: 0, longMax: 0, cats: [[8, 9], [2, 2], [13, 16], [26, 57], [16, 29], [14, 25]] },
+    tx: { S: 6, D: 1, I: 1, runs: 5, longN: 0, longChars: 0, longMax: 0, cats: [[1, 1], [1, 1], [0, 0], [0, 0], [1, 2], [2, 4]] }, common: 2 },
+  briefing: { vm: { S: 80, D: 90, I: 8, runs: 85, longN: 1, longChars: 17, longMax: 17, cats: [[28, 68], [2, 3], [18, 29], [13, 28], [10, 16], [14, 34]] },
+    tx: { S: 13, D: 5, I: 5, runs: 15, longN: 0, longChars: 0, longMax: 0, cats: [[2, 3], [1, 2], [3, 7], [2, 2], [4, 5], [3, 4]] }, common: 14 },
+  lecture: { vm: { S: 22, D: 286, I: 4, runs: 58, longN: 10, longChars: 202, longMax: 52, cats: [[36, 266], [4, 4], [3, 20], [4, 5], [7, 12], [4, 5]] },
+    tx: { S: 12, D: 4, I: 1, runs: 9, longN: 0, longChars: 0, longMax: 0, cats: [[0, 0], [0, 0], [4, 8], [1, 2], [2, 3], [2, 4]] }, common: 7 },
+};
+for (const id of Object.keys(CMP)) for (const k of ['vm', 'tx']) {
+  const b = CMP_BD[id][k];
+  if (b.S + b.D + b.I !== CMP[id][k].main) throw new Error(`research: breakdown of ${id}/${k} does not add up`);
+  if (b.cats.reduce((a, c) => a + c[0], 0) !== b.runs || b.cats.reduce((a, c) => a + c[1], 0) !== CMP[id][k].main) throw new Error(`research: categories of ${id}/${k} do not add up`);
+}
 const CMP_SETUP = { device: 'iPhone 17 Pro', ios: '27.0', vmApp: '4.0', app: '2.11.88' };
 for (const r of CMP_SOURCES) if (!CMP[r.id]) throw new Error(`research: no comparison for ${r.id}`);
 const cmpSum = (k) => CMP_SOURCES.reduce((a, r) => a + k(CMP[r.id]), 0);
 const CMP_TOTAL = { ref: cmpSum((c) => c.ref), readRef: cmpSum((c) => c.readRef), vm: { main: cmpSum((c) => c.vm.main), read: cmpSum((c) => c.vm.read) }, tx: { main: cmpSum((c) => c.tx.main), read: cmpSum((c) => c.tx.read) } };
+const bdSum = (k, f) => CMP_SOURCES.reduce((a, r) => a + f(CMP_BD[r.id][k]), 0);
+const bdTotal = (k) => ({ S: bdSum(k, (b) => b.S), D: bdSum(k, (b) => b.D), I: bdSum(k, (b) => b.I), runs: bdSum(k, (b) => b.runs), longN: bdSum(k, (b) => b.longN), longChars: bdSum(k, (b) => b.longChars),
+  longMax: Math.max(...CMP_SOURCES.map((r) => CMP_BD[r.id][k].longMax)), cats: CMP_CATS.map((_, i) => [bdSum(k, (b) => b.cats[i][0]), bdSum(k, (b) => b.cats[i][1])]) });
+const CMP_BD_TOTAL = { vm: bdTotal('vm'), tx: bdTotal('tx'), common: CMP_SOURCES.reduce((a, r) => a + CMP_BD[r.id].common, 0) };
 const pct = (e, n) => `${(e / n * 100).toFixed(1)}%`;
 const num = (n) => n.toLocaleString('en-US');
 const cmpCsvPath = '/research/iphone-voice-memos-vs-texter-accuracy/results.csv';
-const cmpRows = [...CMP_SOURCES.map((r) => ({ name: r.name, c: CMP[r.id] })), { name: '3本の合計', c: CMP_TOTAL }];
+const cmpRows = [...CMP_SOURCES.map((r) => ({ name: r.name, c: CMP[r.id], bd: CMP_BD[r.id] })), { name: '3本の合計', c: CMP_TOTAL, bd: CMP_BD_TOTAL }];
 
-const cmpCsv = '\uFEFF' + ['音声,アプリ,誤りの数,正解の文字数,誤りの率（%）,読みで比べた誤りの数,読みの正解の文字数,読みで比べた誤りの率（%）,端末,iOS,アプリの版']
-  .concat(cmpRows.flatMap(({ name, c }) => [['ボイスメモ', 'vm', CMP_SETUP.vmApp], ['Texter', 'tx', CMP_SETUP.app]].map(([app, k, ver]) =>
-    `${name},${app},${c[k].main},${c.ref},${(c[k].main / c.ref * 100).toFixed(2)},${c[k].read},${c.readRef},${(c[k].read / c.readRef * 100).toFixed(2)},${CMP_SETUP.device},${CMP_SETUP.ios},${ver}`)))
+const cmpCsv = '\uFEFF' + ['音声,アプリ,誤りの数,正解の文字数,誤りの率（%）,読みで比べた誤りの数,読みの正解の文字数,読みで比べた誤りの率（%）,端末,iOS,アプリの版,置き換えの字数,抜けの字数,余分の字数,誤りの箇所,まとまった抜けの箇所,まとまった抜けの字数,最長のまとまった抜けの字数']
+  .concat(cmpRows.flatMap(({ name, c, bd }) => [['ボイスメモ', 'vm', CMP_SETUP.vmApp], ['Texter', 'tx', CMP_SETUP.app]].map(([app, k, ver]) =>
+    `${name},${app},${c[k].main},${c.ref},${(c[k].main / c.ref * 100).toFixed(2)},${c[k].read},${c.readRef},${(c[k].read / c.readRef * 100).toFixed(2)},${CMP_SETUP.device},${CMP_SETUP.ios},${ver},${bd[k].S},${bd[k].D},${bd[k].I},${bd[k].runs},${bd[k].longN},${bd[k].longChars},${bd[k].longMax}`)))
   .join('\n') + '\n';
 
 const cmpTable = `
@@ -184,6 +205,36 @@ const cmpTrialTable = `
 ${cmpRows.flatMap(({ name, c }) => [['ボイスメモ', 'vm'], ['Texter', 'tx']].map(([app, k]) => `        <tr><th scope="row">${name}</th><td>${app}</td><td>${c[k].main}</td><td>${c.ref}</td><td>${(c[k].main / c.ref * 100).toFixed(2)}</td><td>${(c[k].read / c.readRef * 100).toFixed(2)}</td></tr>`)).join('\n')}
       </tbody></table></div>`;
 
+// Breakdown rows, checked against the CSV like the all-trials table.
+const cmpBreakdownTable = `
+      <div class="scroll"><table class="compare" id="breakdown"><thead><tr><th scope="col">音声</th><th scope="col">アプリ</th><th scope="col">置き換え（字）</th><th scope="col">抜け（字）</th><th scope="col">余分（字）</th><th scope="col">誤りの箇所</th><th scope="col">まとまった抜け（箇所）</th><th scope="col">まとまった抜け（字）</th><th scope="col">最長の抜け（字）</th></tr></thead><tbody>
+${cmpRows.flatMap(({ name, bd }) => [['ボイスメモ', 'vm'], ['Texter', 'tx']].map(([app, k]) => `        <tr><th scope="row">${name}</th><td>${app}</td><td>${bd[k].S}</td><td>${bd[k].D}</td><td>${bd[k].I}</td><td>${bd[k].runs}</td><td>${bd[k].longN}</td><td>${bd[k].longChars}</td><td>${bd[k].longMax}</td></tr>`)).join('\n')}
+      </tbody></table></div>`;
+const cmpCatTable = `
+      <div class="scroll"><table class="compare"><thead><tr><th scope="col">誤りの種類（3本の合計）</th><th scope="col">ボイスメモ</th><th scope="col">Texter</th></tr></thead><tbody>
+${CMP_CATS.map((c, i) => `        <tr><th scope="row">${c}</th><td>${CMP_BD_TOTAL.vm.cats[i][0]}か所・${CMP_BD_TOTAL.vm.cats[i][1]}字</td><td>${CMP_BD_TOTAL.tx.cats[i][0]}か所・${CMP_BD_TOTAL.tx.cats[i][1]}字</td></tr>`).join('\n')}
+      </tbody></table></div>`;
+// Examples: only the ones a person confirmed by listening to the original audio (heard: true) are shown.
+const CMP_EXAMPLES = [
+  { src: '説明会', said: '検証受託者', vm: '減少自宅者', tx: '検証受託者', kind: '専門用語・固有名詞', heard: false },
+  { src: '会議', said: '幼保連携型認定こども園', vm: '養法連携型認定子動面園', tx: '幼保連携型認定こども園', kind: '専門用語・固有名詞', heard: false },
+  { src: '会議', said: '児童ポルノ法', vm: '児童これの方', tx: '児童ポルノ法', kind: '専門用語・固有名詞', heard: false },
+  { src: '講義', said: '匿名加工情報', vm: '匿名加工情報', tx: '匿名化行情報', kind: '専門用語・固有名詞（Texterの誤り）', heard: false },
+  { src: '講義', said: '精緻化', vm: '地化', tx: '正規化', kind: '専門用語・固有名詞（両方の誤り）', heard: false },
+  { src: '説明会', said: '1700万円', vm: '1700000円', tx: '1700万円', kind: '数字（金額が10分の1になる）', heard: false },
+  { src: '説明会', said: '1団体当たりの金額', vm: '時間帯あたりの金額', tx: '1団体あたりの金額', kind: '数字', heard: false },
+  { src: '説明会', said: '用いず', vm: 'チーズ', tx: '用いず', kind: '否定', heard: false },
+  { src: '講義', said: '独立規制機関である個人情報保護委員会', vm: '（文がまとまって抜けた）', tx: '独立規制機関である個人情報保護委員会', kind: 'まとまった抜け', heard: false },
+  { src: '会議', said: '子ども大綱', vm: '子ども対抗', tx: '子ども大綱', kind: '同じ読みの別の字（意味が変わる）', heard: false },
+  { src: '会議', said: '仮称でございます', vm: '箇所でございます', tx: '科章でございます', kind: 'その他の置き換え（両方の誤り）', heard: false },
+  { src: '説明会', said: '協定書等を整理', vm: '協定として', tx: '協定書等を指定整理', kind: '余分（Texterの誤り）', heard: false },
+  { src: '講義', said: '自主的な規律', vm: '主的な規律', tx: '知識的な規律', kind: 'その他の置き換え（Texterの誤り）', heard: false },
+];
+const cmpExamples = CMP_EXAMPLES.filter((e) => e.heard);
+const cmpExampleTable = cmpExamples.length ? `
+      <div class="scroll"><table class="compare"><thead><tr><th scope="col">実際の発言</th><th scope="col">ボイスメモ</th><th scope="col">Texter</th><th scope="col">誤りの種類</th></tr></thead><tbody>
+${cmpExamples.map((e) => `        <tr><th scope="row">${e.said}（${e.src}）</th><td>${e.vm}</td><td>${e.tx}</td><td>${e.kind}</td></tr>`).join('\n')}
+      </tbody></table></div>` : '';
 const vmAll = pct(CMP_TOTAL.vm.main, CMP_TOTAL.ref);
 const txAll = pct(CMP_TOTAL.tx.main, CMP_TOTAL.ref);
 
@@ -213,6 +264,7 @@ const voiceMemosCompare = {
   },
   csv: cmpCsv,
   trialCols: [0, 1, 2, 3, 4, 7],
+  checkTables: [{ id: 'trials', cols: [0, 1, 2, 3, 4, 7] }, { id: 'breakdown', cols: [0, 1, 11, 12, 13, 14, 15, 16, 17] }],
   sections: [
     { id: 'summary', title: '結論', html: `
       <p>この測定では、Texterの誤りがボイスメモより少なくなりました。3本の合計で、ボイスメモは正解${num(CMP_TOTAL.ref)}字に対して${num(CMP_TOTAL.vm.main)}字（${vmAll}）、Texterは${num(CMP_TOTAL.tx.main)}字（${txAll}）の誤りでした。3本とも、Texterの方が誤りが少なくなっています。</p>
@@ -222,12 +274,13 @@ const voiceMemosCompare = {
       <h3>全部の値</h3>
       <p>「読みで比べた誤りの率」は、漢字とかなの書き分けの違いを数えないよう、両方を読みに直して比べた値です。</p>${cmpTrialTable}
       <p>同じ値を<a href="${cmpCsvPath}" download>CSVファイル</a>でも公開しています。</p>
-      <h3>違いの例</h3>
-      <ul>
-        <li>説明会: 正解「検証受託者である」→ ボイスメモ「減少自宅者である」、Texter「検証受託者である」</li>
-        <li>審議会の会議: 正解「幼保連携型認定こども園」→ ボイスメモ「養法連携型認定子動面園」、Texter「幼保連携型認定こども園」</li>
-        <li>審議会の会議（Texterの誤り）: 正解「仮称でございます」→ Texter「科章でございます」</li>
-      </ul>` },
+      <h3>誤りの内訳（測定の後に行った分析）</h3>
+      <p>どんな誤りが起きたかを、測定と採点の後に分けて数えました。分け方の基準は、数える前に決めて記録しています。抜けは正解にあって本文に無い文字、余分は本文にだけある文字、置き換えは別の字になった文字です。1つながりの誤りを1か所と数え、抜けだけが10字以上続く箇所を「まとまった抜け」としました。</p>${cmpBreakdownTable}
+      <p>講義のボイスメモでは、誤り${CMP_BD.lecture.vm.S + CMP_BD.lecture.vm.D + CMP_BD.lecture.vm.I}字のうち${CMP_BD.lecture.vm.D}字が抜けでした。まとまった抜けは${CMP_BD.lecture.vm.longN}か所・${CMP_BD.lecture.vm.longChars}字で、最も長いものは${CMP_BD.lecture.vm.longMax}字です。Texterには、まとまった抜けはありませんでした。</p>
+      <p>誤りの箇所を、次の順で1つの種類に分けました。抜けだけ、余分だけ、数字か否定を含む、専門用語・固有名詞に重なる、読みが同じ、その他です。</p>${cmpCatTable}
+      <p>Texterの誤り${CMP_BD_TOTAL.tx.runs}か所のうち${CMP_BD_TOTAL.common}か所は、ボイスメモも同じ箇所を誤っていました。Texterの「数字・否定」と「読みが同じ」の多くは、「丸1」と「マル1」、「当たり」と「あたり」のような書き方の違いです。</p>${cmpExampleTable ? `
+      <h3>誤りの例</h3>
+      <p>原音を聞いて、実際の発言を確かめた例だけを載せています。Texterが誤った例も含めています。</p>${cmpExampleTable}` : ''}` },
     { id: 'steps', cta: 'after-steps', title: 'ボイスメモの録音をTexterで文字にする手順', html: `
       <ol class="steps">
         <li><h3>Texterで文字起こしの方法を選ぶ</h3><p>「設定」→「ファイルをインポート」→「ファイルの文字起こし方法」で「クラウドで文字起こし」を選びます。この測定はこの方法で行いました。</p></li>
