@@ -657,7 +657,7 @@ const voiceMemosVsTexter = {
       <p>出典は、Appleの<a href="https://support.apple.com/ja-jp/guide/iphone/iph00953a982/26/ios/26" target="_blank" rel="noopener noreferrer">ボイスメモの文字起こしを表示する</a>と<a href="https://support.apple.com/ja-jp/guide/iphone/iph4d2a39a3b/26/ios/26" target="_blank" rel="noopener noreferrer">ボイスメモで録音する</a>です。</p>` },
     { id: 'texter', title: 'Texterを検討する場面', html: `
       <h3>同じ録音で誤りの率を比べた結果</h3>
-      <p>同じボイスメモの録音を両方のアプリで文字にし、正解と比べました。会議・説明会・講義の5分ずつ3本の合計で、誤りの率はボイスメモ13.6%、Texter1.0%でした。Texterは「クラウドで文字起こし」を使い、iPhone 17 Pro 1台で各1回測った値です。正解はTexterと同じ系統の認識の結果を下書きにしたので、Texterに有利な向きの偏りがあります。条件と全部の値は<a href="/research/iphone-voice-memos-vs-texter-accuracy/">ボイスメモとTexterの文字起こしを比べた結果</a>に載せています。</p>
+      <p>同じボイスメモの録音を両方のアプリで文字にし、正解と比べました。会議・説明会・講義の5分ずつ3本の合計で、誤りの率はボイスメモ13.6%、Texter1.0%でした。Texterは「クラウドで文字起こし」を使い、iPhone 17 Pro 1台で各1回測った値です。正解は主にTexterと同じ系統の認識の結果を下書きにしたので、Texterに有利な向きの偏りがあります。条件と全部の値は<a href="/research/iphone-voice-memos-vs-texter-accuracy/">ボイスメモとTexterの文字起こしを比べた結果</a>に載せています。</p>
       <h3>話者ごとに分けたいとき</h3>
       <p>話者識別では、発言が話者ごとに分かれて記録されます。無料で話者識別を使うときの上限は、録音の長さで60分です。60分以内の録音でも、ファイルの文字起こしと共通の無料枠に残りが必要です。<a href="/pricing/#free-diarization">話者識別の無料条件</a>をご覧ください。</p>
       <p>枠を使い切ったあとは、チケットかPremiumで続けられます。録音しながらの話者識別はPremiumで使えます。「別の利用枠」は最大10人の話者を区別でき、Premiumまたは対象の紹介特典が必要です。話者数は、自動か人数で指定できます。話者のラベルを名前に直す手順は、<a href="/guides/multi-speaker-meeting-minutes/">複数人の会議のガイド</a>をご覧ください。</p>
