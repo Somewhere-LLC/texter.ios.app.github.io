@@ -163,8 +163,9 @@ const CMP = {
 // S/D/I: substituted, missing, extra characters. runs: places (a run of unmatched characters).
 // long*: missing-only stretches of 10+ characters. cats: [places, characters] in CMP_CATS order.
 const CMP_CATS = ['抜けだけの箇所', '余分だけの箇所', '数字・否定の近く', '専門用語・固有名詞', '読みが同じ別の字', 'その他の置き換え'];
-// Of the '数字・否定の近く' places, those where a digit or a negation itself changed.
-const CMP_NUM_CORE = { vm: 13, tx: 0 };
+// Of the '数字・否定の近く' places, those whose unmatched text itself contains a digit or a negation character
+// (counted from the breakdown runs); notation: of those, digit-form differences only (1/一, 2/二, ひとり/一人).
+const CMP_NUM_CORE = { vm: 13, tx: 0, vmNotation: 6 };
 const CMP_BD = {
   meeting: { vm: { S: 102, D: 29, I: 7, runs: 79, longN: 0, longChars: 0, longMax: 0, cats: [[8, 9], [2, 2], [13, 16], [26, 57], [16, 29], [14, 25]] },
     tx: { S: 6, D: 1, I: 1, runs: 5, longN: 0, longChars: 0, longMax: 0, cats: [[1, 1], [1, 1], [0, 0], [0, 0], [1, 2], [2, 4]] }, common: 2 },
@@ -279,7 +280,7 @@ const voiceMemosCompare = {
       <p>どんな誤りが起きたかを、測定と採点の後に分けて数えました。分け方の基準は、数える前に決めて記録しています。抜けは正解にあって本文に無い文字、余分は本文にだけある文字、置き換えは別の字になった文字です。1つながりの誤りを1か所と数え、抜けだけが10字以上続く箇所を「まとまった抜け」としました。</p>${cmpBreakdownTable}
       <p>講義のボイスメモでは、誤り${CMP_BD.lecture.vm.S + CMP_BD.lecture.vm.D + CMP_BD.lecture.vm.I}字のうち${CMP_BD.lecture.vm.D}字が抜けでした。まとまった抜けは${CMP_BD.lecture.vm.longN}か所・${CMP_BD.lecture.vm.longChars}字で、最も長いものは${CMP_BD.lecture.vm.longMax}字です。Texterには、まとまった抜けはありませんでした。</p>
       <p>誤りの箇所を、次の順で1つの種類に分けました。抜けだけの箇所、余分だけの箇所、数字か否定の前後2字以内にある誤り、専門用語・固有名詞に重なる誤り、前後を含めて読みが同じになる誤り、その他の置き換えです。</p>${cmpCatTable}
-      <p>「数字・否定の近く」と「読みが同じ別の字」には、両方のアプリとも、「子ども」と「子供」、「丸1」と「マル1」、「当たり」と「あたり」のような書き方の違いが入っています。「数字・否定の近く」のうち、数字か否定そのものが変わったのは、ボイスメモが${CMP_BD_TOTAL.vm.cats[2][0]}か所のうち${CMP_NUM_CORE.vm}か所、Texterが${CMP_BD_TOTAL.tx.cats[2][0]}か所のうち${CMP_NUM_CORE.tx}か所でした。Texterの誤り${CMP_BD_TOTAL.tx.runs}か所のうち${CMP_BD_TOTAL.common}か所は、ボイスメモも同じ箇所を誤っていました。</p>${cmpExampleTable ? `
+      <p>「数字・否定の近く」「読みが同じ別の字」「専門用語・固有名詞」には、両方のアプリとも、「子ども」と「子供」、「丸1」と「マル1」、「当たり」と「あたり」のような書き方の違いが入っています。「数字・否定の近く」のうち、誤った部分そのものに数字か否定の字があったのは、ボイスメモが${CMP_BD_TOTAL.vm.cats[2][0]}か所のうち${CMP_NUM_CORE.vm}か所（うち${CMP_NUM_CORE.vmNotation}か所は「1」と「一」のような書き方の違い）、Texterが${CMP_BD_TOTAL.tx.cats[2][0]}か所のうち${CMP_NUM_CORE.tx}か所でした。Texterの誤り${CMP_BD_TOTAL.tx.runs}か所のうち${CMP_BD_TOTAL.common}か所は、ボイスメモも同じ箇所を誤っていました。</p>${cmpExampleTable ? `
       <h3>誤りの例</h3>
       <p>原音を聞いて、実際の発言を確かめた例だけを載せました。Texterが誤った例も入れています。抜き書きからは読点と空白を除きました。種類は上の表と同じ分け方で、意味が変わるかどうかの説明は、この例にだけ添えています。</p>${cmpExampleTable}` : ''}` },
     { id: 'steps', cta: 'after-steps', title: 'ボイスメモの録音をTexterで文字にする手順', html: `
