@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HDB32BHHL8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HDB32BHHL8', { 'cookie_flags': 'SameSite=None;Secure' });
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>iPhoneのボイスメモとTexterの文字起こしを比べた結果｜同じ録音を5分×3本で採点</title>
+<meta name="description" content="iPhone 17 Proのボイスメモで録音した5分×3本を、ボイスメモとTexterで文字にして正解と比べました。誤りの率はボイスメモ13.6%、Texter1.0%です。条件と全部の値（CSV）を載せています。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://texter.work/research/iphone-voice-memos-vs-texter-accuracy/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://texter.work/research/iphone-voice-memos-vs-texter-accuracy/">
+<meta property="og:title" content="iPhoneのボイスメモとTexterの文字起こしを比べた結果｜同じ録音を5分×3本で採点">
+<meta property="og:description" content="iPhone 17 Proのボイスメモで録音した5分×3本を、ボイスメモとTexterで文字にして正解と比べました。誤りの率はボイスメモ13.6%、Texter1.0%です。条件と全部の値（CSV）を載せています。">
+<meta property="og:site_name" content="Texter">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://texter.work/img/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="iPhoneのボイスメモとTexterの文字起こしを比べた結果｜同じ録音を5分×3本で採点">
+<meta name="twitter:description" content="iPhone 17 Proのボイスメモで録音した5分×3本を、ボイスメモとTexterで文字にして正解と比べました。誤りの率はボイスメモ13.6%、Texter1.0%です。条件と全部の値（CSV）を載せています。">
+<meta name="twitter:image" content="https://texter.work/img/ogp.png">
+<meta name="apple-itunes-app" content="app-id=1482592304">
+<link rel="icon" href="/assets/favicon/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png?v=2">
+<link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png?v=2">
+<meta name="theme-color" content="#EDF4FF">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://texter.work/research/iphone-voice-memos-vs-texter-accuracy/#article",
+      "headline": "iPhoneのボイスメモとTexterの文字起こしを比べた結果",
+      "description": "iPhone 17 Proのボイスメモで録音した5分×3本を、ボイスメモとTexterで文字にして正解と比べました。誤りの率はボイスメモ13.6%、Texter1.0%です。条件と全部の値（CSV）を載せています。",
+      "url": "https://texter.work/research/iphone-voice-memos-vs-texter-accuracy/",
+      "inLanguage": "ja",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "image": "https://texter.work/img/ogp.png",
+      "isPartOf": {
+        "@id": "https://texter.work/#website"
+      },
+      "about": {
+        "@id": "https://texter.work/#app"
+      },
+      "publisher": {
+        "@id": "https://texter.work/#organization"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://texter.work/research/iphone-voice-memos-vs-texter-accuracy/#dataset",
+      "name": "iPhoneのボイスメモとTexterの文字起こしの誤りの率（5分の音声3本）",
+      "description": "iPhone 17 Pro（iOS 27.0）のボイスメモ 4.0で録音した5分の音声3本を、ボイスメモとTexter 2.11.88（クラウドで文字起こし）で文字にし、正解と比べた誤りの数と率です。",
+      "url": "https://texter.work/research/iphone-voice-memos-vs-texter-accuracy/",
+      "inLanguage": "ja",
+      "temporalCoverage": "2026-12-21",
+      "creator": {
+        "@id": "https://texter.work/#organization"
+      },
+      "isPartOf": {
+        "@id": "https://texter.work/#website"
+      },
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "text/csv",
+          "contentUrl": "https://texter.work/research/iphone-voice-memos-vs-texter-accuracy/results.csv"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://texter.work/research/iphone-voice-memos-vs-texter-accuracy/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Texter",
+          "item": "https://texter.work/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "ボイスメモとTexterの文字起こしの比較",
+          "item": "https://texter.work/research/iphone-voice-memos-vs-texter-accuracy/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{--accent:#6482FA;--deep:#5460D6;--navy:#17255A;--text:#444444;--sub:#5F6170;--line:rgba(23,37,90,.12);--card:#FFFFFF;--grad-a:#EDF4FF;--grad-b:#D6E4FC;
+  --f-jp:-apple-system,BlinkMacSystemFont,"SF Pro JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;--f-mono:ui-monospace,Menlo,monospace;color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:80px}
+body{margin:0;color:var(--text);font-family:var(--f-jp);font-size:16px;line-height:1.85;-webkit-font-smoothing:antialiased;background:linear-gradient(180deg,var(--grad-a) 0%,var(--grad-b) 100%) fixed,var(--grad-b)}
+a{color:var(--deep)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.skip{position:fixed;left:12px;top:-60px;z-index:100;background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:600}
+.skip:focus{top:12px}
+.wrap{max-width:760px;margin-inline:auto;padding-inline:20px}
+.nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.85);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:18px;color:var(--navy)}
+.brand img{width:28px;height:28px;border-radius:7px}
+.nav ul{display:flex;gap:4px;margin:0;padding:0;list-style:none}
+.nav ul a{display:block;padding:8px 10px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:500;color:var(--text);white-space:nowrap}
+.crumbs{margin:28px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--sub)}
+.crumbs li+li::before{content:"/";margin-right:6px}
+.crumbs a{color:var(--sub)}
+h1{margin:12px 0 0;color:var(--navy);font-size:clamp(2rem,5vw,2.6rem);line-height:1.25;font-weight:900}
+.lead{margin:16px 0 0}
+.try{margin:16px 0 0}
+.try a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;background:var(--navy);color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.meta{margin:10px 0 0;font-size:13px;color:var(--sub)}
+.toc{margin:28px 0 0;padding:18px 20px;background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:14px}
+.toc h2{margin:0;font-size:13px;color:var(--sub);font-weight:600}
+.toc ul{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px}
+.toc a{font-size:15px;font-weight:500}
+.sec{margin-top:48px}
+.sec>h2{margin:0;padding-top:12px;border-top:1.5px solid var(--navy);color:var(--navy);font-size:clamp(1.3rem,3vw,1.6rem);line-height:1.4}
+.sec h3{margin:24px 0 0;color:var(--navy);font-size:17px;line-height:1.6}
+.sec p,.sec ul,.sec ol{margin:12px 0 0}
+.sec ul,.sec ol{padding-left:1.3em}
+.compare{width:100%;margin-top:16px;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;font-size:15px}
+.compare th,.compare td{padding:12px 14px;border:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.65}
+.compare thead th{background:#F2F5FD;color:var(--navy)}
+.compare caption{padding:8px 0;text-align:left;font-size:14px;color:var(--sub)}
+.scroll{overflow-x:auto;margin-top:12px}
+.scroll .compare{margin-top:0}
+.plans{min-width:680px}
+.plans tbody th{min-width:128px}
+.plans th:first-child{position:sticky;left:0;background:#fff;z-index:1}
+.plans thead th:first-child{background:#F2F5FD}
+.sec article{margin-top:18px;padding:18px 20px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.sec article h3{margin:0}
+.doc{margin-top:12px;padding:18px 20px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.doc p:first-child{margin-top:0}
+.steps{list-style:none;padding:0!important;counter-reset:s}
+.steps>li{counter-increment:s;margin-top:32px;padding:20px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.steps>li>h3{margin:0}
+.steps>li>h3::before{content:counter(s) ". "}
+.shot{display:inline-block;width:min(46%,260px);margin:16px 10px 0 0;vertical-align:top}
+.shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:14px}
+.shot figcaption{margin-top:6px;font-size:13px;line-height:1.5;color:var(--sub)}
+.ask{margin:12px 0 0;padding:14px 16px;background:#fff;border-left:4px solid var(--accent);border-radius:8px;color:var(--navy);font-weight:600}
+.url{margin:16px 0 0;padding:14px 16px;background:#fff;border:2px solid var(--accent);border-radius:12px;font:600 17px/1.6 var(--f-mono);overflow-wrap:anywhere;color:var(--navy)}
+.shot.land{display:block;width:100%;max-width:680px;margin-right:0}
+.demo{margin:16px 0 0;max-width:300px}
+.demo.land{max-width:none}
+.demo figcaption{margin-top:6px;font-size:13px;line-height:1.5;color:var(--sub)}
+.demo video{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:#fff}
+.sample{display:block;width:100%;height:auto;margin-top:16px;border-radius:14px;background:#000}
+.note{font-size:14px}
+.raw{margin-top:14px}
+.raw summary{cursor:pointer;font-weight:600;color:var(--navy)}
+.code{margin:12px 0 0;padding:16px;overflow-x:auto;background:var(--navy);color:#fff;border-radius:12px;font:14px/1.7 var(--f-mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.facts{display:grid;grid-template-columns:8em 1fr;gap:8px 12px;margin:16px 0 0;font-size:15px}
+.facts dt{font-weight:600;color:var(--navy)}
+.facts dd{margin:0}
+.cards{display:grid;gap:14px;margin:28px 0 0}
+.card{display:block;padding:20px 22px;background:var(--card);border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--text)}
+.card strong{display:block;color:var(--navy);font-size:18px}
+.card span{display:block;margin-top:6px;font-size:15px}
+.cta{margin:56px 0 0;padding:28px 22px;background:var(--navy);color:#fff;border-radius:18px}
+.cta h2{margin:0;font-size:22px;line-height:1.4}
+.cta p{margin:8px 0 0;color:rgba(255,255,255,.85);font-size:15px}
+.cta .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.cta.inline{margin:32px 0 0;padding:20px 22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;text-align:center;line-height:1.4;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px}
+.btn-solid{background:#fff;color:var(--navy)}
+.btn-line{color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
+footer{margin-top:64px;padding:28px 0 40px;border-top:1px solid var(--line);font-size:13px;color:var(--sub)}
+footer ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 16px}
+footer a{color:var(--sub)}
+footer p{margin:12px 0 0}
+@media (max-width:400px){.nav ul .opt{display:none}}
+@media (max-width:560px){.nav ul a{padding:8px 5px;font-size:13px}.shot{width:calc(50% - 8px);margin-right:6px}.shot.wide{width:100%;max-width:320px;margin-right:0}.steps>li{padding:16px}.facts{grid-template-columns:1fr}.facts dd{margin-bottom:8px}.compare{font-size:14px}.compare th,.compare td{padding:10px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="/"><img src="/img/appicon.png" alt="" width="28" height="28">Texter</a>
+  <nav aria-label="メイン"><ul><li class="opt"><a href="/guides/">活用ガイド</a></li><li><a href="/pricing/">料金</a></li><li><a href="/faq/">よくある質問</a></li></ul></nav>
+</div></header>
+<main id="main" class="wrap">
+<nav aria-label="パンくずリスト"><ol class="crumbs"><li><a href="/">Texter</a></li><li aria-current="page">ボイスメモとTexterの文字起こしの比較</li></ol></nav>
+<h1>iPhoneのボイスメモとTexterの文字起こしを比べた結果</h1>
+<p class="lead">2026年12月、iPhone 17 Pro（iOS 27.0）のボイスメモで、会議・説明会・講義の音声を5分ずつ録音しました。同じ録音を共有からTexterへ送り、両方の文字起こしを正解と比べています。文字の誤りの率は、3本の合計でボイスメモ13.6%、Texter1.0%でした。</p>
+<p class="try"><a href="https://apps.apple.com/jp/app/id1482592304?pt=489812&amp;ct=research-voice-memos-top&amp;mt=8" target="_blank" rel="noopener noreferrer" data-cta="research-voice-memos-top" data-store="app_store">無料で試す（App Store）</a></p>
+<p class="meta">公開日 <time datetime="2026-12-21">2026-12-21</time></p>
+<nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">目次</h2><ul><li><a href="#summary">結論</a></li><li><a href="#results">測定の結果</a></li><li><a href="#steps">ボイスメモの録音をTexterで文字にする手順</a></li><li><a href="#conditions">測った条件</a></li><li><a href="#how">測り方</a></li><li><a href="#limits">確かめていないこと</a></li><li><a href="#sources">録音の出典</a></li></ul></nav>
+<section class="sec" id="summary" aria-labelledby="summary-h"><h2 id="summary-h">結論</h2>
+      <p>この測定では、Texterの誤りがボイスメモより少なくなりました。3本の合計で、ボイスメモは正解4,605字に対して628字（13.6%）、Texterは48字（1.0%）の誤りでした。3本とも、Texterの方が誤りが少なくなっています。</p>
+      <p>Texterには、ボイスメモの録音を共有から送り、「クラウドで文字起こし」で文字にしました。この方法は、音声を処理のために外部へ送ります。音声ごとに1つの録音を作り、同じ録音を両方のアプリで文字にしています。測ったのは1台の端末、1つの部屋、各音声1回です。どの録音でも同じ差になるとは限りません。</p></section>
+<section class="sec" id="results" aria-labelledby="results-h"><h2 id="results-h">測定の結果</h2>
+      <div class="scroll"><table class="compare"><thead><tr><th scope="col">音声（5分）</th><th scope="col">ボイスメモの誤りの率（字数）</th><th scope="col">Texterの誤りの率（字数）</th></tr></thead><tbody>
+        <tr><th scope="row">審議会の会議</th><td>8.7%（138字）</td><td>0.5%（8字）</td></tr>
+        <tr><th scope="row">説明会（専門用語が多い）</th><td>11.4%（178字）</td><td>1.5%（23字）</td></tr>
+        <tr><th scope="row">講義</th><td>21.5%（312字）</td><td>1.2%（17字）</td></tr>
+        <tr><th scope="row">3本の合計</th><td>13.6%（628字）</td><td>1.0%（48字）</td></tr>
+      </tbody></table></div>
+      <p class="note">この値は、独立に作った正解による精度の評価ではありません。主にTexterの「クラウドで文字起こし」と同じ系統の認識の結果を下書きにした参照文と比べた値です。参照文の作り方は「測り方」に書いています。</p>
+      <p>表の値は、正解の文字数に対する誤りの数の割合です。「えー」「えーと」「あー」「うーん」のようなつなぎの言葉は、両方の本文と正解から除いて数えました。講義のボイスメモの誤りの大半は、文がまとまって本文に入らなかった箇所によるものです。</p>
+      <h3>全部の値</h3>
+      <p>「読みで比べた誤りの率」は、漢字とかなの書き分けの違いを数えないよう、両方を読みに直して比べた値です。</p>
+      <div class="scroll"><table class="compare" id="trials"><thead><tr><th scope="col">音声</th><th scope="col">アプリ</th><th scope="col">誤りの数</th><th scope="col">正解の文字数</th><th scope="col">誤りの率（%）</th><th scope="col">読みで比べた誤りの率（%）</th></tr></thead><tbody>
+        <tr><th scope="row">審議会の会議</th><td>ボイスメモ</td><td>138</td><td>1590</td><td>8.68</td><td>4.33</td></tr>
+        <tr><th scope="row">審議会の会議</th><td>Texter</td><td>8</td><td>1590</td><td>0.50</td><td>0.24</td></tr>
+        <tr><th scope="row">説明会（専門用語が多い）</th><td>ボイスメモ</td><td>178</td><td>1562</td><td>11.40</td><td>8.04</td></tr>
+        <tr><th scope="row">説明会（専門用語が多い）</th><td>Texter</td><td>23</td><td>1562</td><td>1.47</td><td>0.55</td></tr>
+        <tr><th scope="row">講義</th><td>ボイスメモ</td><td>312</td><td>1453</td><td>21.47</td><td>19.80</td></tr>
+        <tr><th scope="row">講義</th><td>Texter</td><td>17</td><td>1453</td><td>1.17</td><td>0.38</td></tr>
+        <tr><th scope="row">3本の合計</th><td>ボイスメモ</td><td>628</td><td>4605</td><td>13.64</td><td>10.66</td></tr>
+        <tr><th scope="row">3本の合計</th><td>Texter</td><td>48</td><td>4605</td><td>1.04</td><td>0.39</td></tr>
+      </tbody></table></div>
+      <p>同じ値を<a href="/research/iphone-voice-memos-vs-texter-accuracy/results.csv" download>CSVファイル</a>でも公開しています。</p>
+      <h3>誤りの内訳（測定の後に行った分析）</h3>
+      <p>どんな誤りが起きたかを、測定と採点の後に分けて数えました。分け方の基準は、数える前に決めて記録しています。抜けは正解にあって本文に無い文字、余分は本文にだけある文字、置き換えは別の字になった文字です。1つながりの誤りを1か所と数え、抜けだけが10字以上続く箇所を「まとまった抜け」としました。</p>
+      <div class="scroll"><table class="compare" id="breakdown"><thead><tr><th scope="col">音声</th><th scope="col">アプリ</th><th scope="col">置き換え（字）</th><th scope="col">抜け（字）</th><th scope="col">余分（字）</th><th scope="col">誤りの箇所</th><th scope="col">まとまった抜け（箇所）</th><th scope="col">まとまった抜け（字）</th><th scope="col">最長のまとまった抜け（字）</th></tr></thead><tbody>
+        <tr><th scope="row">審議会の会議</th><td>ボイスメモ</td><td>102</td><td>29</td><td>7</td><td>79</td><td>0</td><td>0</td><td>0</td></tr>
+        <tr><th scope="row">審議会の会議</th><td>Texter</td><td>6</td><td>1</td><td>1</td><td>5</td><td>0</td><td>0</td><td>0</td></tr>
+        <tr><th scope="row">説明会（専門用語が多い）</th><td>ボイスメモ</td><td>80</td><td>90</td><td>8</td><td>85</td><td>1</td><td>17</td><td>17</td></tr>
+        <tr><th scope="row">説明会（専門用語が多い）</th><td>Texter</td><td>13</td><td>5</td><td>5</td><td>15</td><td>0</td><td>0</td><td>0</td></tr>
+        <tr><th scope="row">講義</th><td>ボイスメモ</td><td>22</td><td>286</td><td>4</td><td>58</td><td>10</td><td>202</td><td>52</td></tr>
+        <tr><th scope="row">講義</th><td>Texter</td><td>12</td><td>4</td><td>1</td><td>9</td><td>0</td><td>0</td><td>0</td></tr>
+        <tr><th scope="row">3本の合計</th><td>ボイスメモ</td><td>204</td><td>405</td><td>19</td><td>222</td><td>11</td><td>219</td><td>52</td></tr>
+        <tr><th scope="row">3本の合計</th><td>Texter</td><td>31</td><td>10</td><td>7</td><td>29</td><td>0</td><td>0</td><td>0</td></tr>
+      </tbody></table></div>
+      <p>講義のボイスメモでは、誤り312字のうち286字が抜けでした。まとまった抜けは10か所・202字で、最も長いものは52字です。Texterには、まとまった抜けはありませんでした。</p>
+      <p>誤りの箇所を、次の順で1つの種類に分けました。抜けだけの箇所、余分だけの箇所、数字か否定の前後2字以内にある誤り、専門用語・固有名詞に重なる誤り、前後を含めて読みが同じになる誤り、その他の置き換えです。「専門用語・固有名詞」は、正解の文から形態素解析で機械的に取った語（固有名詞と、名詞が2つ以上続く4字以上の語）に重なる誤りです。一般的な複合語も入るので、実際の専門用語だけを数えた値ではありません。</p>
+      <div class="scroll"><table class="compare"><thead><tr><th scope="col">誤りの種類（3本の合計）</th><th scope="col">ボイスメモ</th><th scope="col">Texter</th></tr></thead><tbody>
+        <tr><th scope="row">抜けだけの箇所</th><td>72か所・343字</td><td>3か所・4字</td></tr>
+        <tr><th scope="row">余分だけの箇所</th><td>8か所・9字</td><td>2か所・3字</td></tr>
+        <tr><th scope="row">数字・否定の近く</th><td>34か所・65字</td><td>7か所・15字</td></tr>
+        <tr><th scope="row">専門用語・固有名詞</th><td>43か所・90字</td><td>3か所・4字</td></tr>
+        <tr><th scope="row">読みが同じ別の字</th><td>33か所・57字</td><td>7か所・10字</td></tr>
+        <tr><th scope="row">その他の置き換え</th><td>32か所・64字</td><td>7か所・12字</td></tr>
+      </tbody></table></div>
+      <p>「数字・否定の近く」「読みが同じ別の字」「専門用語・固有名詞」には、両方のアプリとも、「子ども」と「子供」、「丸1」と「マル1」、「当たり」と「あたり」のような書き方の違いが入っています。「数字・否定の近く」のうち、誤った部分そのものに数字か否定の字があったのは、ボイスメモが34か所のうち13か所（うち6か所は「1」と「一」のような書き方の違い）、Texterが7か所のうち0か所でした。Texterの誤り29か所のうち23か所は、ボイスメモも同じ箇所を誤っていました。</p>
+      <h3>誤りの例</h3>
+      <p>原音を聞いて、実際の発言を確かめた例だけを載せました。Texterが誤った例も入れています。抜き書きからは読点と空白を除きました。種類は上の表と同じ分け方で、意味が変わるかどうかの説明は、この例にだけ添えています。</p>
+      <div class="scroll"><table class="compare"><thead><tr><th scope="col">実際の発言</th><th scope="col">ボイスメモ</th><th scope="col">Texter</th><th scope="col">誤りの種類</th></tr></thead><tbody>
+        <tr><th scope="row">検証受託者（説明会）</th><td>減少自宅者</td><td>検証受託者</td><td>ボイスメモ: 専門用語・固有名詞</td></tr>
+        <tr><th scope="row">幼保連携型認定こども園（会議）</th><td>養法連携型認定子動面園</td><td>幼保連携型認定こども園</td><td>ボイスメモ: 専門用語・固有名詞</td></tr>
+        <tr><th scope="row">児童ポルノ法（会議）</th><td>児童これの方</td><td>児童ポルノ法</td><td>ボイスメモ: 専門用語・固有名詞</td></tr>
+        <tr><th scope="row">匿名加工情報（講義）</th><td>匿名加工情報</td><td>匿名化行情報</td><td>Texter: 専門用語・固有名詞</td></tr>
+        <tr><th scope="row">精緻化（講義）</th><td>地化</td><td>正規化</td><td>ボイスメモ: その他の置き換え。Texter: その他の置き換え</td></tr>
+        <tr><th scope="row">1700万円（説明会）</th><td>1700000円</td><td>1700万円</td><td>ボイスメモ: 数字・否定の近く（金額が10分の1になる）</td></tr>
+        <tr><th scope="row">1団体当たりの金額（説明会）</th><td>時間帯あたりの金額</td><td>1団体あたりの金額</td><td>ボイスメモ: 数字・否定の近く（「1団体」が消える）。Texter: 読みが同じ別の字（書き方の違い）</td></tr>
+        <tr><th scope="row">用いず（説明会）</th><td>チーズ</td><td>用いず</td><td>ボイスメモ: 数字・否定の近く（否定が消える）</td></tr>
+        <tr><th scope="row">独立規制機関である個人情報保護委員会（講義）</th><td>（文がまとまって抜けた）</td><td>独立規制機関である個人情報保護委員会</td><td>ボイスメモ: 抜けだけの箇所（まとまった抜け）</td></tr>
+        <tr><th scope="row">子ども大綱（会議）</th><td>子ども対抗</td><td>子ども大綱</td><td>ボイスメモ: 専門用語・固有名詞（読みが同じで意味が変わる）</td></tr>
+        <tr><th scope="row">仮称でございます（会議）</th><td>箇所でございます</td><td>科章でございます</td><td>ボイスメモ: その他の置き換え。Texter: その他の置き換え</td></tr>
+        <tr><th scope="row">協定書等を整理（説明会）</th><td>協定として</td><td>協定書等を指定整理</td><td>ボイスメモ: その他の置き換え。Texter: 余分だけの箇所</td></tr>
+        <tr><th scope="row">自主的な規律（講義）</th><td>主的な規律</td><td>知識的な規律</td><td>ボイスメモ: 抜けだけの箇所。Texter: その他の置き換え</td></tr>
+      </tbody></table></div></section>
+<section class="sec" id="steps" aria-labelledby="steps-h"><h2 id="steps-h">ボイスメモの録音をTexterで文字にする手順</h2>
+      <ol class="steps">
+        <li><h3>Texterで文字起こしの方法を選ぶ</h3><p>「設定」→「ファイルをインポート」→「ファイルの文字起こし方法」で「クラウドで文字起こし」を選びます。この測定はこの方法で行いました。</p></li>
+        <li><h3>ボイスメモで録音を開く</h3><p>録音の「その他」（…）から「共有」を選びます。</p></li>
+        <li><h3>共有の一覧から「Texter」を選ぶ</h3><p>録音がTexterに送られ、文字になったノートが一覧に入ります。</p></li>
+      </ol>
+      <p>ボイスメモの文字起こしを表示・コピーする方法は、<a href="/guides/iphone-voice-memos-vs-texter/">ボイスメモを文字起こしする方法</a>で説明しています。</p></section><aside class="cta inline" aria-label="アプリで試す"><div class="row"><a class="btn btn-solid" href="https://apps.apple.com/jp/app/id1482592304?pt=489812&amp;ct=research-voice-memos-after-steps&amp;mt=8" target="_blank" rel="noopener noreferrer" data-cta="research-voice-memos-after-steps" data-store="app_store">ボイスメモの録音をTexterで文字にする（App Store）</a></div></aside>
+<section class="sec" id="conditions" aria-labelledby="conditions-h"><h2 id="conditions-h">測った条件</h2>
+      <dl class="facts">
+        <dt>端末</dt><dd>iPhone 17 Pro（iOS 27.0）</dd>
+        <dt>アプリ</dt><dd>ボイスメモ 4.0（設定は変えていない。設定の値は確かめていない）、Texter 2.11.88（App Storeの配信版）</dd>
+        <dt>Texterの設定</dt><dd>「ファイルの文字起こし方法」は「クラウドで文字起こし」、言語は自動検出、「無音を自動削除」はオフ。通信できる状態で測った</dd>
+        <dt>録音の仕方</dt><dd>MacBook Proの内蔵スピーカーで音声を再生し、近くの机に置いたiPhoneのボイスメモで録音した。スピーカーとの距離と向きは、3本で変えていない</dd>
+        <dt>音声</dt><dd>官公庁が公開している動画の、日本語の音声3本から5分ずつ。前後に1.5秒の余白と3秒の無音を付けて再生した。出典と使った位置は下に書いた</dd>
+        <dt>回数</dt><dd>各音声1回</dd>
+        <dt>測った日</dt><dd>2026年12月21日</dd>
+        <dt>測った人</dt><dd>Texter運営</dd>
+      </dl></section>
+<section class="sec" id="how" aria-labelledby="how-h"><h2 id="how-h">測り方</h2>
+      <p>アプリは、自動操作の道具で動かしました。ボイスメモの本文は、録音を止めた後に「文字起こしを表示」を開き、文字が10秒変わらなくなった時点の全文です。Texterは、ノートが処理済みの表示になった後の本文の全文を使いました。</p>
+      <p>正解は、2026年12月に、主にTexterの「クラウドで文字起こし」と同じ系統の認識の結果を下書きにして、機械では決められなかった箇所を中心に、人が元の音声を聞いて確かめたものです。測る前に内容を固定し、測った後は直していません。</p>
+      <p>採点では、記号と空白を除き、全角と半角をそろえてから、正解の文字と本文の文字を並べ、置き換え・抜け・余分を1字ずつ数えました。音声の前後に付けた1.5秒の余白に当たる文字は、数えていません。</p>
+      <p>会議の1回目は、測定の道具がTexterへの受け渡しを途中で止めてしまったため、録音からやり直しました。やり直した回の値を載せています。</p></section>
+<section class="sec" id="limits" aria-labelledby="limits-h"><h2 id="limits-h">確かめていないこと</h2>
+      <ul>
+        <li>iPhone 17 Pro以外の機種と、iOS 27.0以外の版</li>
+        <li>同じ音声を何回か録音したときのばらつき</li>
+        <li>雑音の多い場所、話者の多い会話、方言</li>
+        <li>スピーカーを通さずに人が直接話した録音</li>
+        <li>Texterの「この端末を優先」での正確さ</li>
+        <li>5分より長い録音</li>
+        <li>Texterの「AI文字起こし整形」がオンかオフか（記録できていない）</li>
+        <li>無料プランでの動き</li>
+      </ul>
+      <p>結果は、この1台・この部屋・この3本の5分の値です。アプリの版や、サーバーから配る設定によって、結果が変わる場合があります。「クラウドで文字起こし」は、音声を処理のために外部へ送ります。</p></section>
+<section class="sec" id="sources" aria-labelledby="sources-h"><h2 id="sources-h">録音の出典</h2>
+      <p>次の動画の音声を使いました。どれも<a href="https://www.digital.go.jp/resources/open_data/public_data_license_v1.0" target="_blank" rel="noopener noreferrer">公共データ利用規約（第1.0版）</a>に基づいて利用しています。Texter運営が、各動画の先頭30分を切り出した音声から、下の位置の5分を使いました。音声と文字起こしの全文は公開していません。</p>
+      <ul>
+        <li>こども家庭庁「<a href="https://www.youtube.com/watch?v=iOibzrpiMT8" target="_blank" rel="noopener noreferrer">こども家庭審議会（第１回）</a>」（審議会の会議、5分48秒〜10分48秒）</li>
+        <li>こども家庭庁「<a href="https://www.youtube.com/watch?v=g_4iQUWcSa0" target="_blank" rel="noopener noreferrer">こども・子育て分野における生成AI利用実証団体の公募説明会</a>」（説明会、16分16秒〜21分16秒）</li>
+        <li>個人情報保護委員会「<a href="https://www.youtube.com/watch?v=8i1DH_5xdWo" target="_blank" rel="noopener noreferrer">個人情報保護法の概要_行政機関等向け</a>」（講義、1分48秒〜6分48秒）</li>
+      </ul></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Texterで試す</h2><p>Texterは、録音や音声ファイルから文字起こし、要約、やることの抽出までを行うアプリです。この手順はiPhone版のものです。無料で始められます。iPhone版の無料版では、手元の録音を取り込むと、目安として音声60分以上を文字にできます（この枠は、毎月は戻りません）。その場で録音しながらの文字起こしは1回3分、1日15分まで、要約は1日3回までです。処理の前に広告が表示される場合があります。条件は<a href="/pricing/">料金と利用条件</a>で確認できます。</p><div class="row"><a class="btn btn-solid" href="https://apps.apple.com/jp/app/id1482592304?pt=489812&amp;ct=research-voice-memos-end&amp;mt=8" target="_blank" rel="noopener noreferrer" data-cta="research-voice-memos-end" data-store="app_store">ボイスメモの録音をTexterで文字にする（App Store）</a></div></section>
+</main>
+<footer><div class="wrap">
+  <ul><li><a href="/">ホーム</a></li><li><a href="/guides/">活用ガイド</a></li><li><a href="/pricing/">料金と利用条件</a></li><li><a href="/faq/">よくある質問</a></li><li><a href="/terms-of-service/">利用規約</a></li><li><a href="/privacy-policy/">プライバシーポリシー</a></li><li><a href="/legal-notice/">特定商取引法に基づく表記</a></li></ul>
+  <p>© 2026 Texter app - Kyoto, Japan.</p>
+</div></footer>
+<script>
+(function(){
+  var send=function(name,el){if(window.gtag)gtag('event',name,{location:el.dataset.cta,store:el.dataset.store});};
+  var links=document.querySelectorAll('a[data-cta]');
+  links.forEach(function(a){
+    a.addEventListener('click',function(){send(a.dataset.store==='google_play'?'google_play_click':'app_store_click',a);});
+    if(!('IntersectionObserver' in window))return;
+    var seen=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){send('guide_cta_view',a);seen.disconnect();}});},{threshold:.5});
+    seen.observe(a);
+  });
+})();
+</script>
+</body>
+</html>

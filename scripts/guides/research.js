@@ -147,4 +147,189 @@ const offlineTest = {
   ctaBody: 'Texterは、録音や音声ファイルから文字起こし、要約、やることの抽出までを行うアプリです。この手順はiPhone版のものです。',
 };
 
-module.exports = { research: [offlineTest] };
+// Voice Memos vs Texter, measured on 2026-12-21. Counts are edits against the answer described on the page; `ref` is the answer's length after normalization.
+const CMP_SOURCES = [
+  { id: 'meeting', name: '審議会の会議', window: '5分48秒〜10分48秒' },
+  { id: 'briefing', name: '説明会（専門用語が多い）', window: '16分16秒〜21分16秒' },
+  { id: 'lecture', name: '講義', window: '1分48秒〜6分48秒' },
+];
+// main: fillers removed from both sides. reading: compared by reading (kana).
+const CMP = {
+  meeting: { ref: 1590, readRef: 2104, vm: { main: 138, read: 91 }, tx: { main: 8, read: 5 } },
+  briefing: { ref: 1562, readRef: 2177, vm: { main: 178, read: 175 }, tx: { main: 23, read: 12 } },
+  lecture: { ref: 1453, readRef: 2086, vm: { main: 312, read: 413 }, tx: { main: 17, read: 8 } },
+};
+// Post-hoc breakdown (classification rules fixed before counting; see the page's "how" section).
+// S/D/I: substituted, missing, extra characters. runs: places (a run of unmatched characters).
+// long*: missing-only stretches of 10+ characters. cats: [places, characters] in CMP_CATS order.
+const CMP_CATS = ['抜けだけの箇所', '余分だけの箇所', '数字・否定の近く', '専門用語・固有名詞', '読みが同じ別の字', 'その他の置き換え'];
+// Of the '数字・否定の近く' places, those whose unmatched text itself contains a digit or a negation character
+// (counted from the breakdown runs); notation: of those, digit-form differences only (1/一, 2/二, ひとり/一人).
+const CMP_NUM_CORE = { vm: 13, tx: 0, vmNotation: 6 };
+const CMP_BD = {
+  meeting: { vm: { S: 102, D: 29, I: 7, runs: 79, longN: 0, longChars: 0, longMax: 0, cats: [[8, 9], [2, 2], [13, 16], [26, 57], [16, 29], [14, 25]] },
+    tx: { S: 6, D: 1, I: 1, runs: 5, longN: 0, longChars: 0, longMax: 0, cats: [[1, 1], [1, 1], [0, 0], [0, 0], [1, 2], [2, 4]] }, common: 2 },
+  briefing: { vm: { S: 80, D: 90, I: 8, runs: 85, longN: 1, longChars: 17, longMax: 17, cats: [[28, 68], [2, 3], [18, 29], [13, 28], [10, 16], [14, 34]] },
+    tx: { S: 13, D: 5, I: 5, runs: 15, longN: 0, longChars: 0, longMax: 0, cats: [[2, 3], [1, 2], [3, 7], [2, 2], [4, 5], [3, 4]] }, common: 14 },
+  lecture: { vm: { S: 22, D: 286, I: 4, runs: 58, longN: 10, longChars: 202, longMax: 52, cats: [[36, 266], [4, 4], [3, 20], [4, 5], [7, 12], [4, 5]] },
+    tx: { S: 12, D: 4, I: 1, runs: 9, longN: 0, longChars: 0, longMax: 0, cats: [[0, 0], [0, 0], [4, 8], [1, 2], [2, 3], [2, 4]] }, common: 7 },
+};
+for (const id of Object.keys(CMP)) for (const k of ['vm', 'tx']) {
+  const b = CMP_BD[id][k];
+  if (b.S + b.D + b.I !== CMP[id][k].main) throw new Error(`research: breakdown of ${id}/${k} does not add up`);
+  if (b.cats.reduce((a, c) => a + c[0], 0) !== b.runs || b.cats.reduce((a, c) => a + c[1], 0) !== CMP[id][k].main) throw new Error(`research: categories of ${id}/${k} do not add up`);
+}
+const CMP_SETUP = { device: 'iPhone 17 Pro', ios: '27.0', vmApp: '4.0', app: '2.11.88' };
+for (const r of CMP_SOURCES) if (!CMP[r.id]) throw new Error(`research: no comparison for ${r.id}`);
+const cmpSum = (k) => CMP_SOURCES.reduce((a, r) => a + k(CMP[r.id]), 0);
+const CMP_TOTAL = { ref: cmpSum((c) => c.ref), readRef: cmpSum((c) => c.readRef), vm: { main: cmpSum((c) => c.vm.main), read: cmpSum((c) => c.vm.read) }, tx: { main: cmpSum((c) => c.tx.main), read: cmpSum((c) => c.tx.read) } };
+const bdSum = (k, f) => CMP_SOURCES.reduce((a, r) => a + f(CMP_BD[r.id][k]), 0);
+const bdTotal = (k) => ({ S: bdSum(k, (b) => b.S), D: bdSum(k, (b) => b.D), I: bdSum(k, (b) => b.I), runs: bdSum(k, (b) => b.runs), longN: bdSum(k, (b) => b.longN), longChars: bdSum(k, (b) => b.longChars),
+  longMax: Math.max(...CMP_SOURCES.map((r) => CMP_BD[r.id][k].longMax)), cats: CMP_CATS.map((_, i) => [bdSum(k, (b) => b.cats[i][0]), bdSum(k, (b) => b.cats[i][1])]) });
+const CMP_BD_TOTAL = { vm: bdTotal('vm'), tx: bdTotal('tx'), common: CMP_SOURCES.reduce((a, r) => a + CMP_BD[r.id].common, 0) };
+const pct = (e, n) => `${(e / n * 100).toFixed(1)}%`;
+const num = (n) => n.toLocaleString('en-US');
+const cmpCsvPath = '/research/iphone-voice-memos-vs-texter-accuracy/results.csv';
+const cmpRows = [...CMP_SOURCES.map((r) => ({ name: r.name, c: CMP[r.id], bd: CMP_BD[r.id] })), { name: '3本の合計', c: CMP_TOTAL, bd: CMP_BD_TOTAL }];
+
+const cmpCsv = '\uFEFF' + ['音声,アプリ,誤りの数,正解の文字数,誤りの率（%）,読みで比べた誤りの数,読みの正解の文字数,読みで比べた誤りの率（%）,端末,iOS,アプリの版,置き換えの字数,抜けの字数,余分の字数,誤りの箇所,まとまった抜けの箇所,まとまった抜けの字数,最長のまとまった抜けの字数']
+  .concat(cmpRows.flatMap(({ name, c, bd }) => [['ボイスメモ', 'vm', CMP_SETUP.vmApp], ['Texter', 'tx', CMP_SETUP.app]].map(([app, k, ver]) =>
+    `${name},${app},${c[k].main},${c.ref},${(c[k].main / c.ref * 100).toFixed(2)},${c[k].read},${c.readRef},${(c[k].read / c.readRef * 100).toFixed(2)},${CMP_SETUP.device},${CMP_SETUP.ios},${ver},${bd[k].S},${bd[k].D},${bd[k].I},${bd[k].runs},${bd[k].longN},${bd[k].longChars},${bd[k].longMax}`)))
+  .join('\n') + '\n';
+
+const cmpTable = `
+      <div class="scroll"><table class="compare"><thead><tr><th scope="col">音声（5分）</th><th scope="col">ボイスメモの誤りの率（字数）</th><th scope="col">Texterの誤りの率（字数）</th></tr></thead><tbody>
+${cmpRows.map(({ name, c }) => `        <tr><th scope="row">${name}</th><td>${pct(c.vm.main, c.ref)}（${num(c.vm.main)}字）</td><td>${pct(c.tx.main, c.ref)}（${num(c.tx.main)}字）</td></tr>`).join('\n')}
+      </tbody></table></div>`;
+
+// Every CSV row, so the check can compare the page with the CSV (columns listed in `checkTables`).
+const cmpTrialTable = `
+      <div class="scroll"><table class="compare" id="trials"><thead><tr><th scope="col">音声</th><th scope="col">アプリ</th><th scope="col">誤りの数</th><th scope="col">正解の文字数</th><th scope="col">誤りの率（%）</th><th scope="col">読みで比べた誤りの率（%）</th></tr></thead><tbody>
+${cmpRows.flatMap(({ name, c }) => [['ボイスメモ', 'vm'], ['Texter', 'tx']].map(([app, k]) => `        <tr><th scope="row">${name}</th><td>${app}</td><td>${c[k].main}</td><td>${c.ref}</td><td>${(c[k].main / c.ref * 100).toFixed(2)}</td><td>${(c[k].read / c.readRef * 100).toFixed(2)}</td></tr>`)).join('\n')}
+      </tbody></table></div>`;
+
+// Breakdown rows, checked against the CSV like the all-trials table.
+const cmpBreakdownTable = `
+      <div class="scroll"><table class="compare" id="breakdown"><thead><tr><th scope="col">音声</th><th scope="col">アプリ</th><th scope="col">置き換え（字）</th><th scope="col">抜け（字）</th><th scope="col">余分（字）</th><th scope="col">誤りの箇所</th><th scope="col">まとまった抜け（箇所）</th><th scope="col">まとまった抜け（字）</th><th scope="col">最長のまとまった抜け（字）</th></tr></thead><tbody>
+${cmpRows.flatMap(({ name, bd }) => [['ボイスメモ', 'vm'], ['Texter', 'tx']].map(([app, k]) => `        <tr><th scope="row">${name}</th><td>${app}</td><td>${bd[k].S}</td><td>${bd[k].D}</td><td>${bd[k].I}</td><td>${bd[k].runs}</td><td>${bd[k].longN}</td><td>${bd[k].longChars}</td><td>${bd[k].longMax}</td></tr>`)).join('\n')}
+      </tbody></table></div>`;
+const cmpCatTable = `
+      <div class="scroll"><table class="compare"><thead><tr><th scope="col">誤りの種類（3本の合計）</th><th scope="col">ボイスメモ</th><th scope="col">Texter</th></tr></thead><tbody>
+${CMP_CATS.map((c, i) => `        <tr><th scope="row">${c}</th><td>${CMP_BD_TOTAL.vm.cats[i][0]}か所・${CMP_BD_TOTAL.vm.cats[i][1]}字</td><td>${CMP_BD_TOTAL.tx.cats[i][0]}か所・${CMP_BD_TOTAL.tx.cats[i][1]}字</td></tr>`).join('\n')}
+      </tbody></table></div>`;
+// Examples: only the ones a person confirmed by listening to the original audio (heard: true) are shown.
+const CMP_EXAMPLES = [
+  { src: '説明会', said: '検証受託者', vm: '減少自宅者', tx: '検証受託者', vmKind: '専門用語・固有名詞', txKind: '', heard: true },
+  { src: '会議', said: '幼保連携型認定こども園', vm: '養法連携型認定子動面園', tx: '幼保連携型認定こども園', vmKind: '専門用語・固有名詞', txKind: '', heard: true },
+  { src: '会議', said: '児童ポルノ法', vm: '児童これの方', tx: '児童ポルノ法', vmKind: '専門用語・固有名詞', txKind: '', heard: true },
+  { src: '講義', said: '匿名加工情報', vm: '匿名加工情報', tx: '匿名化行情報', vmKind: '', txKind: '専門用語・固有名詞', heard: true },
+  { src: '講義', said: '精緻化', vm: '地化', tx: '正規化', vmKind: 'その他の置き換え', txKind: 'その他の置き換え', heard: true },
+  { src: '説明会', said: '1700万円', vm: '1700000円', tx: '1700万円', vmKind: '数字・否定の近く（金額が10分の1になる）', txKind: '', heard: true },
+  { src: '説明会', said: '1団体当たりの金額', vm: '時間帯あたりの金額', tx: '1団体あたりの金額', vmKind: '数字・否定の近く（「1団体」が消える）', txKind: '読みが同じ別の字（書き方の違い）', heard: true },
+  { src: '説明会', said: '用いず', vm: 'チーズ', tx: '用いず', vmKind: '数字・否定の近く（否定が消える）', txKind: '', heard: true },
+  { src: '講義', said: '独立規制機関である個人情報保護委員会', vm: '（文がまとまって抜けた）', tx: '独立規制機関である個人情報保護委員会', vmKind: '抜けだけの箇所（まとまった抜け）', txKind: '', heard: true },
+  { src: '会議', said: '子ども大綱', vm: '子ども対抗', tx: '子ども大綱', vmKind: '専門用語・固有名詞（読みが同じで意味が変わる）', txKind: '', heard: true },
+  { src: '会議', said: '仮称でございます', vm: '箇所でございます', tx: '科章でございます', vmKind: 'その他の置き換え', txKind: 'その他の置き換え', heard: true },
+  { src: '説明会', said: '協定書等を整理', vm: '協定として', tx: '協定書等を指定整理', vmKind: 'その他の置き換え', txKind: '余分だけの箇所', heard: true },
+  { src: '講義', said: '自主的な規律', vm: '主的な規律', tx: '知識的な規律', vmKind: '抜けだけの箇所', txKind: 'その他の置き換え', heard: true },
+];
+const cmpExamples = CMP_EXAMPLES.filter((e) => e.heard);
+const cmpExampleTable = cmpExamples.length ? `
+      <div class="scroll"><table class="compare"><thead><tr><th scope="col">実際の発言</th><th scope="col">ボイスメモ</th><th scope="col">Texter</th><th scope="col">誤りの種類</th></tr></thead><tbody>
+${cmpExamples.map((e) => `        <tr><th scope="row">${e.said}（${e.src}）</th><td>${e.vm}</td><td>${e.tx}</td><td>${[e.vmKind && `ボイスメモ: ${e.vmKind}`, e.txKind && `Texter: ${e.txKind}`].filter(Boolean).join('。')}</td></tr>`).join('\n')}
+      </tbody></table></div>` : '';
+const vmAll = pct(CMP_TOTAL.vm.main, CMP_TOTAL.ref);
+const txAll = pct(CMP_TOTAL.tx.main, CMP_TOTAL.ref);
+
+const voiceMemosCompare = {
+  slug: 'iphone-voice-memos-vs-texter-accuracy',
+  base: 'research',
+  published: '2026-12-21',
+  modified: '2026-12-21',
+  verified: '2026-12-21',
+  metaLabel: '公開日',
+  metaDate: '2026-12-21',
+  iosOnly: true,
+  title: 'iPhoneのボイスメモとTexterの文字起こしを比べた結果｜同じ録音を5分×3本で採点',
+  description: `iPhone 17 Proのボイスメモで録音した5分×3本を、ボイスメモとTexterで文字にして正解と比べました。誤りの率はボイスメモ${vmAll}、Texter${txAll}です。条件と全部の値（CSV）を載せています。`,
+  crumb: 'ボイスメモとTexterの文字起こしの比較',
+  group: 'record',
+  card: `同じ録音をボイスメモとTexterで文字にし、正解と比べた5分×3本の実測です。誤りの率はボイスメモ${vmAll}、Texter${txAll}でした。`,
+  h1: 'iPhoneのボイスメモとTexterの文字起こしを比べた結果',
+  lead: `2026年12月、iPhone 17 Pro（iOS 27.0）のボイスメモで、会議・説明会・講義の音声を5分ずつ録音しました。同じ録音を共有からTexterへ送り、両方の文字起こしを正解と比べています。文字の誤りの率は、3本の合計でボイスメモ${vmAll}、Texter${txAll}でした。`,
+  image: '/img/ogp.png',
+  store: 'research-voice-memos',
+  dataset: {
+    name: 'iPhoneのボイスメモとTexterの文字起こしの誤りの率（5分の音声3本）',
+    description: `iPhone 17 Pro（iOS 27.0）のボイスメモ ${CMP_SETUP.vmApp}で録音した5分の音声3本を、ボイスメモとTexter ${CMP_SETUP.app}（クラウドで文字起こし）で文字にし、正解と比べた誤りの数と率です。`,
+    csv: cmpCsvPath,
+    measured: '2026-12-21',
+  },
+  csv: cmpCsv,
+  checkTables: [{ id: 'trials', cols: [0, 1, 2, 3, 4, 7] }, { id: 'breakdown', cols: [0, 1, 11, 12, 13, 14, 15, 16, 17] }],
+  sections: [
+    { id: 'summary', title: '結論', html: `
+      <p>この測定では、Texterの誤りがボイスメモより少なくなりました。3本の合計で、ボイスメモは正解${num(CMP_TOTAL.ref)}字に対して${num(CMP_TOTAL.vm.main)}字（${vmAll}）、Texterは${num(CMP_TOTAL.tx.main)}字（${txAll}）の誤りでした。3本とも、Texterの方が誤りが少なくなっています。</p>
+      <p>Texterには、ボイスメモの録音を共有から送り、「クラウドで文字起こし」で文字にしました。この方法は、音声を処理のために外部へ送ります。音声ごとに1つの録音を作り、同じ録音を両方のアプリで文字にしています。測ったのは1台の端末、1つの部屋、各音声1回です。どの録音でも同じ差になるとは限りません。</p>` },
+    { id: 'results', title: '測定の結果', html: `${cmpTable}
+      <p class="note">この値は、独立に作った正解による精度の評価ではありません。主にTexterの「クラウドで文字起こし」と同じ系統の認識の結果を下書きにした参照文と比べた値です。参照文の作り方は「測り方」に書いています。</p>
+      <p>表の値は、正解の文字数に対する誤りの数の割合です。「えー」「えーと」「あー」「うーん」のようなつなぎの言葉は、両方の本文と正解から除いて数えました。講義のボイスメモの誤りの大半は、文がまとまって本文に入らなかった箇所によるものです。</p>
+      <h3>全部の値</h3>
+      <p>「読みで比べた誤りの率」は、漢字とかなの書き分けの違いを数えないよう、両方を読みに直して比べた値です。</p>${cmpTrialTable}
+      <p>同じ値を<a href="${cmpCsvPath}" download>CSVファイル</a>でも公開しています。</p>
+      <h3>誤りの内訳（測定の後に行った分析）</h3>
+      <p>どんな誤りが起きたかを、測定と採点の後に分けて数えました。分け方の基準は、数える前に決めて記録しています。抜けは正解にあって本文に無い文字、余分は本文にだけある文字、置き換えは別の字になった文字です。1つながりの誤りを1か所と数え、抜けだけが10字以上続く箇所を「まとまった抜け」としました。</p>${cmpBreakdownTable}
+      <p>講義のボイスメモでは、誤り${CMP_BD.lecture.vm.S + CMP_BD.lecture.vm.D + CMP_BD.lecture.vm.I}字のうち${CMP_BD.lecture.vm.D}字が抜けでした。まとまった抜けは${CMP_BD.lecture.vm.longN}か所・${CMP_BD.lecture.vm.longChars}字で、最も長いものは${CMP_BD.lecture.vm.longMax}字です。Texterには、まとまった抜けはありませんでした。</p>
+      <p>誤りの箇所を、次の順で1つの種類に分けました。抜けだけの箇所、余分だけの箇所、数字か否定の前後2字以内にある誤り、専門用語・固有名詞に重なる誤り、前後を含めて読みが同じになる誤り、その他の置き換えです。「専門用語・固有名詞」は、正解の文から形態素解析で機械的に取った語（固有名詞と、名詞が2つ以上続く4字以上の語）に重なる誤りです。一般的な複合語も入るので、実際の専門用語だけを数えた値ではありません。</p>${cmpCatTable}
+      <p>「数字・否定の近く」「読みが同じ別の字」「専門用語・固有名詞」には、両方のアプリとも、「子ども」と「子供」、「丸1」と「マル1」、「当たり」と「あたり」のような書き方の違いが入っています。「数字・否定の近く」のうち、誤った部分そのものに数字か否定の字があったのは、ボイスメモが${CMP_BD_TOTAL.vm.cats[2][0]}か所のうち${CMP_NUM_CORE.vm}か所（うち${CMP_NUM_CORE.vmNotation}か所は「1」と「一」のような書き方の違い）、Texterが${CMP_BD_TOTAL.tx.cats[2][0]}か所のうち${CMP_NUM_CORE.tx}か所でした。Texterの誤り${CMP_BD_TOTAL.tx.runs}か所のうち${CMP_BD_TOTAL.common}か所は、ボイスメモも同じ箇所を誤っていました。</p>${cmpExampleTable ? `
+      <h3>誤りの例</h3>
+      <p>原音を聞いて、実際の発言を確かめた例だけを載せました。Texterが誤った例も入れています。抜き書きからは読点と空白を除きました。種類は上の表と同じ分け方で、意味が変わるかどうかの説明は、この例にだけ添えています。</p>${cmpExampleTable}` : ''}` },
+    { id: 'steps', cta: 'after-steps', title: 'ボイスメモの録音をTexterで文字にする手順', html: `
+      <ol class="steps">
+        <li><h3>Texterで文字起こしの方法を選ぶ</h3><p>「設定」→「ファイルをインポート」→「ファイルの文字起こし方法」で「クラウドで文字起こし」を選びます。この測定はこの方法で行いました。</p></li>
+        <li><h3>ボイスメモで録音を開く</h3><p>録音の「その他」（…）から「共有」を選びます。</p></li>
+        <li><h3>共有の一覧から「Texter」を選ぶ</h3><p>録音がTexterに送られ、文字になったノートが一覧に入ります。</p></li>
+      </ol>
+      <p>ボイスメモの文字起こしを表示・コピーする方法は、<a href="/guides/iphone-voice-memos-vs-texter/">ボイスメモを文字起こしする方法</a>で説明しています。</p>` },
+    { id: 'conditions', title: '測った条件', html: `
+      <dl class="facts">
+        <dt>端末</dt><dd>${CMP_SETUP.device}（iOS ${CMP_SETUP.ios}）</dd>
+        <dt>アプリ</dt><dd>ボイスメモ ${CMP_SETUP.vmApp}（設定は変えていない。設定の値は確かめていない）、Texter ${CMP_SETUP.app}（App Storeの配信版）</dd>
+        <dt>Texterの設定</dt><dd>「ファイルの文字起こし方法」は「クラウドで文字起こし」、言語は自動検出、「無音を自動削除」はオフ。通信できる状態で測った</dd>
+        <dt>録音の仕方</dt><dd>MacBook Proの内蔵スピーカーで音声を再生し、近くの机に置いたiPhoneのボイスメモで録音した。スピーカーとの距離と向きは、3本で変えていない</dd>
+        <dt>音声</dt><dd>官公庁が公開している動画の、日本語の音声3本から5分ずつ。前後に1.5秒の余白と3秒の無音を付けて再生した。出典と使った位置は下に書いた</dd>
+        <dt>回数</dt><dd>各音声1回</dd>
+        <dt>測った日</dt><dd>2026年12月21日</dd>
+        <dt>測った人</dt><dd>Texter運営</dd>
+      </dl>` },
+    { id: 'how', title: '測り方', html: `
+      <p>アプリは、自動操作の道具で動かしました。ボイスメモの本文は、録音を止めた後に「文字起こしを表示」を開き、文字が10秒変わらなくなった時点の全文です。Texterは、ノートが処理済みの表示になった後の本文の全文を使いました。</p>
+      <p>正解は、2026年12月に、主にTexterの「クラウドで文字起こし」と同じ系統の認識の結果を下書きにして、機械では決められなかった箇所を中心に、人が元の音声を聞いて確かめたものです。測る前に内容を固定し、測った後は直していません。</p>
+      <p>採点では、記号と空白を除き、全角と半角をそろえてから、正解の文字と本文の文字を並べ、置き換え・抜け・余分を1字ずつ数えました。音声の前後に付けた1.5秒の余白に当たる文字は、数えていません。</p>
+      <p>会議の1回目は、測定の道具がTexterへの受け渡しを途中で止めてしまったため、録音からやり直しました。やり直した回の値を載せています。</p>` },
+    { id: 'limits', title: '確かめていないこと', html: `
+      <ul>
+        <li>iPhone 17 Pro以外の機種と、iOS 27.0以外の版</li>
+        <li>同じ音声を何回か録音したときのばらつき</li>
+        <li>雑音の多い場所、話者の多い会話、方言</li>
+        <li>スピーカーを通さずに人が直接話した録音</li>
+        <li>Texterの「この端末を優先」での正確さ</li>
+        <li>5分より長い録音</li>
+        <li>Texterの「AI文字起こし整形」がオンかオフか（記録できていない）</li>
+        <li>無料プランでの動き</li>
+      </ul>
+      <p>結果は、この1台・この部屋・この3本の5分の値です。アプリの版や、サーバーから配る設定によって、結果が変わる場合があります。「クラウドで文字起こし」は、音声を処理のために外部へ送ります。</p>` },
+    { id: 'sources', title: '録音の出典', html: `
+      <p>次の動画の音声を使いました。どれも<a href="https://www.digital.go.jp/resources/open_data/public_data_license_v1.0" target="_blank" rel="noopener noreferrer">公共データ利用規約（第1.0版）</a>に基づいて利用しています。Texter運営が、各動画の先頭30分を切り出した音声から、下の位置の5分を使いました。音声と文字起こしの全文は公開していません。</p>
+      <ul>
+        <li>こども家庭庁「<a href="https://www.youtube.com/watch?v=iOibzrpiMT8" target="_blank" rel="noopener noreferrer">こども家庭審議会（第１回）</a>」（審議会の会議、${CMP_SOURCES[0].window}）</li>
+        <li>こども家庭庁「<a href="https://www.youtube.com/watch?v=g_4iQUWcSa0" target="_blank" rel="noopener noreferrer">こども・子育て分野における生成AI利用実証団体の公募説明会</a>」（説明会、${CMP_SOURCES[1].window}）</li>
+        <li>個人情報保護委員会「<a href="https://www.youtube.com/watch?v=8i1DH_5xdWo" target="_blank" rel="noopener noreferrer">個人情報保護法の概要_行政機関等向け</a>」（講義、${CMP_SOURCES[2].window}）</li>
+      </ul>` },
+  ],
+  ctaTitle: 'Texterで試す',
+  ctaLabel: 'ボイスメモの録音をTexterで文字にする',
+  ctaBody: 'Texterは、録音や音声ファイルから文字起こし、要約、やることの抽出までを行うアプリです。この手順はiPhone版のものです。',
+};
+
+module.exports = { research: [offlineTest, voiceMemosCompare] };
