@@ -3,6 +3,7 @@ const facts = require('../seo/app-facts');
 const { VERIFIED, guides, index, groups } = require('./data');
 for (const g of guides) if (!g.card || !groups.some((gr) => gr.id === g.group)) throw new Error(`guide needs card and group: ${g.slug}`);
 const pricing = require('./pricing');
+const { research } = require('./research');
 
 const SITE = facts.site;
 const ORG_ID = `${SITE}/#organization`;
@@ -212,9 +213,11 @@ function renderGuide(g0, lang = 'ja') {
   const L = LANG[lang];
   const g = lang === 'en' ? { ...g0, ...g0.en } : g0;
   const verified = g.verified || VERIFIED;
-  const url = lang === 'en' ? `${SITE}/en/guides/${g.slug}/` : `${SITE}/guides/${g.slug}/`;
+  // Research pages live under /research/ (Japanese only) and have no index yet, so their breadcrumb goes from the home page straight to the page.
+  const base = g0.base || 'guides';
+  const url = lang === 'en' ? `${SITE}/en/guides/${g.slug}/` : `${SITE}/${base}/${g.slug}/`;
   // An English guide has no guide index, so its breadcrumb goes from the English home straight to the page.
-  const items = lang === 'en' ? [{ name: 'Texter', href: '/en/' }, { name: g.crumb }] : [{ name: 'Texter', href: '/' }, { name: '活用ガイド', href: '/guides/' }, { name: g.crumb }];
+  const items = lang === 'en' ? [{ name: 'Texter', href: '/en/' }, { name: g.crumb }] : base === 'research' ? [{ name: 'Texter', href: '/' }, { name: g.crumb }] : [{ name: 'Texter', href: '/' }, { name: '活用ガイド', href: '/guides/' }, { name: g.crumb }];
   const pair = g0.en ? [['ja', `${SITE}/guides/${g.slug}/`], ['en', `${SITE}/en/guides/${g.slug}/`], ['x-default', `${SITE}/guides/${g.slug}/`]] : [];
   const alternates = pair.map(([l, h]) => `\n<link rel="alternate" hreflang="${l}" href="${h}">`).join('');
   const v = g.video;
@@ -239,6 +242,18 @@ function renderGuide(g0, lang = 'ja') {
         publisher: { '@id': ORG_ID },
         ...(v ? { video: { '@id': `${url}#video` } } : {}),
       },
+      ...(g.dataset ? [{
+        '@type': 'Dataset',
+        '@id': `${url}#dataset`,
+        name: g.dataset.name,
+        description: g.dataset.description,
+        url,
+        inLanguage: L.lang,
+        temporalCoverage: g.dataset.measured,
+        creator: { '@id': ORG_ID },
+        isPartOf: { '@id': SITE_ID },
+        distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: `${SITE}${g.dataset.csv}` }],
+      }] : []),
       ...(v ? [{
         '@type': 'VideoObject',
         '@id': `${url}#video`,
@@ -356,7 +371,11 @@ function generate() {
     out[`guides/${g.slug}/index.html`] = renderGuide(g);
     if (g.en) out[`en/guides/${g.slug}/index.html`] = renderGuide(g, 'en');
   }
+  for (const r of research) {
+    out[`research/${r.slug}/index.html`] = renderGuide(r);
+    if (r.csv) out[`research/${r.slug}/results.csv`] = r.csv;
+  }
   return out;
 }
 
-module.exports = { generate, guides };
+module.exports = { generate, guides, research };

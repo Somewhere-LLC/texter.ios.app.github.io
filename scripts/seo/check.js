@@ -6,6 +6,7 @@ const path = require('path');
 const facts = require('./app-facts');
 const data = require('./faq-data');
 const { guides } = require('../guides/data');
+const { research } = require('../guides/research');
 const { generate } = require('./build');
 
 const root = path.resolve(__dirname, '..', '..');
@@ -163,6 +164,18 @@ function checkGuide(rel, html, errors) {
   }
 }
 
+// The all-trials table and the CSV must carry the same rows, and the CSV must be linked from the page.
+function checkResearch(rel, html, files, errors) {
+  const dir = rel.replace(/index\.html$/, '');
+  const csv = files[`${dir}results.csv`];
+  if (csv === undefined) return;
+  if (!html.includes(`href="/${dir}results.csv"`)) errors.push(`${rel}: does not link its CSV`);
+  const table = html.match(/<table[^>]*id="trials"[^>]*>[\s\S]*?<\/table>/)?.[0] || '';
+  const fromHtml = [...table.matchAll(/<tr><th scope="row">([^<]*)<\/th><td>(\d+)<\/td><td>(\d+)<\/td><td>([\d.]+)<\/td><\/tr>/g)].map((m) => [m[1], m[2], m[3], m[4]].join(','));
+  const fromCsv = csv.trim().split('\n').slice(1).map((line) => { const c = line.split(','); return [c[0], c[2], c[4], c[5]].join(','); });
+  if (!fromCsv.length || fromHtml.join('|') !== fromCsv.join('|')) errors.push(`${rel}: all-trials table and CSV differ`);
+}
+
 function checkPricing(html, errors) {
   const shown = { ...facts.jaPlans, monthly: facts.prices.monthly, yearly: facts.prices.yearly };
   for (const [plan, price] of Object.entries(shown)) {
@@ -183,7 +196,7 @@ function checkSite(files, errors) {
     const rel = m[1] === '' ? 'index.html' : `${m[1]}index.html`;
     if (!fs.existsSync(path.join(root, rel))) errors.push(`sitemap: ${m[1] || '/'} has no ${rel}`);
   }
-  for (const p of ['faq/', 'en/faq/', 'guides/', ...guides.map((g) => `guides/${g.slug}/`), ...guides.filter((g) => g.en).map((g) => `en/guides/${g.slug}/`), 'pricing/', 'interview/', 'subtitle/', 'hearing-support/']) if (!sitemap.includes(`https://texter.work/${p}<`)) errors.push(`sitemap: missing ${p}`);
+  for (const p of ['faq/', 'en/faq/', 'guides/', ...guides.map((g) => `guides/${g.slug}/`), ...guides.filter((g) => g.en).map((g) => `en/guides/${g.slug}/`), ...research.map((r) => `research/${r.slug}/`), 'pricing/', 'interview/', 'subtitle/', 'hearing-support/']) if (!sitemap.includes(`https://texter.work/${p}<`)) errors.push(`sitemap: missing ${p}`);
   // Any Disallow, for any user agent (including AI crawlers such as OAI-SearchBot), hides pages from search.
   if (/^[ \t]*Disallow:[ \t]*\S/im.test(files['robots.txt'])) errors.push('robots.txt: has a Disallow rule');
   const alternates = {};
@@ -204,6 +217,11 @@ function checkSite(files, errors) {
         }
       }
       continue;
+    }
+    if (rel.startsWith('research/')) {
+      checkGuide(rel, html, errors);
+      checkResearch(rel, html, files, errors);
+      continue; // Research pages exist in Japanese only.
     }
     if (rel.startsWith('guides/') || rel.startsWith('pricing/') || rel.startsWith('subtitle/') || rel.startsWith('hearing-support/')) {
       checkGuide(rel, html, errors);
@@ -310,7 +328,7 @@ function run(files, { stale = true } = {}) {
   return errors;
 }
 
-const files = Object.fromEntries(['index.html', 'en/index.html', 'faq/index.html', 'en/faq/index.html', 'guides/index.html', ...guides.map((g) => `guides/${g.slug}/index.html`), ...guides.filter((g) => g.en).map((g) => `en/guides/${g.slug}/index.html`), 'pricing/index.html', 'interview/index.html', 'en/interview/index.html', 'subtitle/index.html', 'hearing-support/index.html', 'sitemap.xml', 'robots.txt'].map((f) => [f, read(f)]));
+const files = Object.fromEntries(['index.html', 'en/index.html', 'faq/index.html', 'en/faq/index.html', 'guides/index.html', ...guides.map((g) => `guides/${g.slug}/index.html`), ...guides.filter((g) => g.en).map((g) => `en/guides/${g.slug}/index.html`), ...research.flatMap((r) => [`research/${r.slug}/index.html`, ...(r.csv ? [`research/${r.slug}/results.csv`] : [])]), 'pricing/index.html', 'interview/index.html', 'en/interview/index.html', 'subtitle/index.html', 'hearing-support/index.html', 'sitemap.xml', 'robots.txt'].map((f) => [f, read(f)]));
 const errors = run(files);
 errors.forEach((e) => console.error('NG', e));
 if (errors.length) process.exit(1);
@@ -355,6 +373,9 @@ if (process.argv.includes('--self-test')) {
     ['sitemap drops writer guide', 'sitemap.xml', (s) => s.replace('https://texter.work/guides/interview-transcription-writing/<', 'https://texter.work/guides/x/<')],
     ['sitemap drops a guide', 'sitemap.xml', (s) => s.replace('https://texter.work/guides/ai-minutes/<', 'https://texter.work/guides/x/<')],
     ['robots blocks a path', 'robots.txt', (s) => s.replace('Allow: /', 'Allow: /\nDisallow: /faq/')],
+    ['research CSV disagrees with the page', 'research/iphone-offline-transcription-test/results.csv', (s) => s.replace(',89,', ',99,')],
+    ['research page loses its CSV link', 'research/iphone-offline-transcription-test/index.html', (s) => s.replace('href="/research/iphone-offline-transcription-test/results.csv"', 'href="/x.csv"')],
+    ['sitemap drops the research page', 'sitemap.xml', (s) => s.replace('https://texter.work/research/iphone-offline-transcription-test/<', 'https://texter.work/research/x/<')],
     ['sitemap drops FAQ', 'sitemap.xml', (s) => s.replace('https://texter.work/faq/<', 'https://texter.work/faq-old/<')],
     ['robots blocks the whole site', 'robots.txt', (s) => s.replace('Allow: /', 'Disallow: /')],
     ['valid empty Disallow is accepted', 'robots.txt', (s) => s.replace('Allow: /', 'Disallow:'), true],

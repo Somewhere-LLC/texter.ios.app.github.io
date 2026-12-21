@@ -12,6 +12,7 @@ const entries = [
   'tokushoho',
   'faq',
   'guides',
+  'research',
   'pricing',
   'interview',
   'subtitle',
