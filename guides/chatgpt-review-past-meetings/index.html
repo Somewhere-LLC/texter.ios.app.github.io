@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HDB32BHHL8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HDB32BHHL8', { 'cookie_flags': 'SameSite=None;Secure' });
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>ChatGPTで複数の会議の議事録を振り返る方法｜Texter</title>
+<meta name="description" content="Texterにためた会議の文字起こしを、ChatGPTから読んで振り返る方法です。架空の定例会議4回分で、未解決の課題、変わった決定事項、担当と期限の一覧、根拠の発言の確認を試し、実際の回答と誤りを載せています。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://texter.work/guides/chatgpt-review-past-meetings/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://texter.work/guides/chatgpt-review-past-meetings/">
+<meta property="og:title" content="ChatGPTで複数の会議の議事録を振り返る方法｜Texter">
+<meta property="og:description" content="Texterにためた会議の文字起こしを、ChatGPTから読んで振り返る方法です。架空の定例会議4回分で、未解決の課題、変わった決定事項、担当と期限の一覧、根拠の発言の確認を試し、実際の回答と誤りを載せています。">
+<meta property="og:site_name" content="Texter">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://texter.work/img/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ChatGPTで複数の会議の議事録を振り返る方法｜Texter">
+<meta name="twitter:description" content="Texterにためた会議の文字起こしを、ChatGPTから読んで振り返る方法です。架空の定例会議4回分で、未解決の課題、変わった決定事項、担当と期限の一覧、根拠の発言の確認を試し、実際の回答と誤りを載せています。">
+<meta name="twitter:image" content="https://texter.work/img/ogp.png">
+<meta name="apple-itunes-app" content="app-id=1482592304">
+<link rel="icon" href="/assets/favicon/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png?v=2">
+<link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png?v=2">
+<meta name="theme-color" content="#EDF4FF">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://texter.work/guides/chatgpt-review-past-meetings/#article",
+      "headline": "ChatGPTで複数の会議の議事録を振り返る方法",
+      "description": "Texterにためた会議の文字起こしを、ChatGPTから読んで振り返る方法です。架空の定例会議4回分で、未解決の課題、変わった決定事項、担当と期限の一覧、根拠の発言の確認を試し、実際の回答と誤りを載せています。",
+      "url": "https://texter.work/guides/chatgpt-review-past-meetings/",
+      "inLanguage": "ja",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "image": "https://texter.work/assets/guides/chatgpt-review-past-meetings/answer-open.webp",
+      "isPartOf": {
+        "@id": "https://texter.work/#website"
+      },
+      "about": {
+        "@id": "https://texter.work/#app"
+      },
+      "publisher": {
+        "@id": "https://texter.work/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://texter.work/guides/chatgpt-review-past-meetings/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Texter",
+          "item": "https://texter.work/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "活用ガイド",
+          "item": "https://texter.work/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "ChatGPTで複数の会議の議事録を振り返る方法",
+          "item": "https://texter.work/guides/chatgpt-review-past-meetings/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{--accent:#6482FA;--deep:#5460D6;--navy:#17255A;--text:#444444;--sub:#5F6170;--line:rgba(23,37,90,.12);--card:#FFFFFF;--grad-a:#EDF4FF;--grad-b:#D6E4FC;
+  --f-jp:-apple-system,BlinkMacSystemFont,"SF Pro JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;--f-mono:ui-monospace,Menlo,monospace;color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:80px}
+body{margin:0;color:var(--text);font-family:var(--f-jp);font-size:16px;line-height:1.85;-webkit-font-smoothing:antialiased;background:linear-gradient(180deg,var(--grad-a) 0%,var(--grad-b) 100%) fixed,var(--grad-b)}
+a{color:var(--deep)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.skip{position:fixed;left:12px;top:-60px;z-index:100;background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:600}
+.skip:focus{top:12px}
+.wrap{max-width:760px;margin-inline:auto;padding-inline:20px}
+.nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.85);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:18px;color:var(--navy)}
+.brand img{width:28px;height:28px;border-radius:7px}
+.nav ul{display:flex;gap:4px;margin:0;padding:0;list-style:none}
+.nav ul a{display:block;padding:8px 10px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:500;color:var(--text);white-space:nowrap}
+.crumbs{margin:28px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--sub)}
+.crumbs li+li::before{content:"/";margin-right:6px}
+.crumbs a{color:var(--sub)}
+h1{margin:12px 0 0;color:var(--navy);font-size:clamp(2rem,5vw,2.6rem);line-height:1.25;font-weight:900}
+.lead{margin:16px 0 0}
+.try{margin:16px 0 0}
+.try a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;background:var(--navy);color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.meta{margin:10px 0 0;font-size:13px;color:var(--sub)}
+.toc{margin:28px 0 0;padding:18px 20px;background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:14px}
+.toc h2{margin:0;font-size:13px;color:var(--sub);font-weight:600}
+.toc ul{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px}
+.toc a{font-size:15px;font-weight:500}
+.sec{margin-top:48px}
+.sec>h2{margin:0;padding-top:12px;border-top:1.5px solid var(--navy);color:var(--navy);font-size:clamp(1.3rem,3vw,1.6rem);line-height:1.4}
+.sec h3{margin:24px 0 0;color:var(--navy);font-size:17px;line-height:1.6}
+.sec p,.sec ul,.sec ol{margin:12px 0 0}
+.sec ul,.sec ol{padding-left:1.3em}
+.compare{width:100%;margin-top:16px;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;font-size:15px}
+.compare th,.compare td{padding:12px 14px;border:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.65}
+.compare thead th{background:#F2F5FD;color:var(--navy)}
+.compare caption{padding:8px 0;text-align:left;font-size:14px;color:var(--sub)}
+.scroll{overflow-x:auto;margin-top:12px}
+.scroll .compare{margin-top:0}
+.plans{min-width:680px}
+.plans tbody th{min-width:128px}
+.plans th:first-child{position:sticky;left:0;background:#fff;z-index:1}
+.plans thead th:first-child{background:#F2F5FD}
+.sec article{margin-top:18px;padding:18px 20px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.sec article h3{margin:0}
+.doc{margin-top:12px;padding:18px 20px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.doc p:first-child{margin-top:0}
+.steps{list-style:none;padding:0!important;counter-reset:s}
+.steps>li{counter-increment:s;margin-top:32px;padding:20px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.steps>li>h3{margin:0}
+.steps>li>h3::before{content:counter(s) ". "}
+.shot{display:inline-block;width:min(46%,260px);margin:16px 10px 0 0;vertical-align:top}
+.shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:14px}
+.shot figcaption{margin-top:6px;font-size:13px;line-height:1.5;color:var(--sub)}
+.ask{margin:12px 0 0;padding:14px 16px;background:#fff;border-left:4px solid var(--accent);border-radius:8px;color:var(--navy);font-weight:600}
+.url{margin:16px 0 0;padding:14px 16px;background:#fff;border:2px solid var(--accent);border-radius:12px;font:600 17px/1.6 var(--f-mono);overflow-wrap:anywhere;color:var(--navy)}
+.shot.land{display:block;width:100%;max-width:680px;margin-right:0}
+.demo{margin:16px 0 0;max-width:300px}
+.demo.land{max-width:none}
+.demo figcaption{margin-top:6px;font-size:13px;line-height:1.5;color:var(--sub)}
+.demo video{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:#fff}
+.sample{display:block;width:100%;height:auto;margin-top:16px;border-radius:14px;background:#000}
+.note{font-size:14px}
+.raw{margin-top:14px}
+.raw summary{cursor:pointer;font-weight:600;color:var(--navy)}
+.code{margin:12px 0 0;padding:16px;overflow-x:auto;background:var(--navy);color:#fff;border-radius:12px;font:14px/1.7 var(--f-mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.facts{display:grid;grid-template-columns:8em 1fr;gap:8px 12px;margin:16px 0 0;font-size:15px}
+.facts dt{font-weight:600;color:var(--navy)}
+.facts dd{margin:0}
+.cards{display:grid;gap:14px;margin:28px 0 0}
+.card{display:block;padding:20px 22px;background:var(--card);border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--text)}
+.card strong{display:block;color:var(--navy);font-size:18px}
+.card span{display:block;margin-top:6px;font-size:15px}
+.cta{margin:56px 0 0;padding:28px 22px;background:var(--navy);color:#fff;border-radius:18px}
+.cta h2{margin:0;font-size:22px;line-height:1.4}
+.cta p{margin:8px 0 0;color:rgba(255,255,255,.85);font-size:15px}
+.cta .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.cta.inline{margin:32px 0 0;padding:20px 22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;text-align:center;line-height:1.4;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px}
+.btn-solid{background:#fff;color:var(--navy)}
+.btn-line{color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
+footer{margin-top:64px;padding:28px 0 40px;border-top:1px solid var(--line);font-size:13px;color:var(--sub)}
+footer ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 16px}
+footer a{color:var(--sub)}
+footer p{margin:12px 0 0}
+@media (max-width:400px){.nav ul .opt{display:none}}
+@media (max-width:560px){.nav ul a{padding:8px 5px;font-size:13px}.shot{width:calc(50% - 8px);margin-right:6px}.shot.wide{width:100%;max-width:320px;margin-right:0}.steps>li{padding:16px}.facts{grid-template-columns:1fr}.facts dd{margin-bottom:8px}.compare{font-size:14px}.compare th,.compare td{padding:10px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="/"><img src="/img/appicon.png" alt="" width="28" height="28">Texter</a>
+  <nav aria-label="メイン"><ul><li class="opt"><a href="/guides/">活用ガイド</a></li><li><a href="/pricing/">料金</a></li><li><a href="/faq/">よくある質問</a></li></ul></nav>
+</div></header>
+<main id="main" class="wrap">
+<nav aria-label="パンくずリスト"><ol class="crumbs"><li><a href="/">Texter</a></li><li><a href="/guides/">活用ガイド</a></li><li aria-current="page">ChatGPTで複数の会議の議事録を振り返る方法</li></ol></nav>
+<h1>ChatGPTで複数の会議の議事録を振り返る方法</h1>
+<p class="lead">会議の録音をTexterにためておくと、ChatGPTに「前回から何が変わった？」「まだ終わっていない課題は？」と聞けます。1回分の要約を読み返すだけでは、変わった期限や残った課題を追うのは手間がかかります。架空の定例会議4回分で試した、ChatGPTの実際の回答を載せました。答えが漏れた箇所や誤った箇所も、そのまま書いています。Premiumの機能で、先にChatGPTにTexterを追加する設定（Texter MCP）が要ります（<a href="#connect">つなぐ手順</a>、<a href="#conditions">使える条件</a>）。</p>
+<p class="try"><a href="https://apps.apple.com/jp/app/id1482592304?pt=489812&amp;ct=guide-chatgpt-past-meetings-top&amp;mt=8" target="_blank" rel="noopener noreferrer" data-cta="guide-chatgpt-past-meetings-top" data-store="app_store">Texterを入手（App Store）</a></p>
+<p class="meta">検証日 <time datetime="2026-12-21">2026-12-21</time></p>
+<nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">目次</h2><ul><li><a href="#summary">ChatGPTに聞いて分かったこと</a></li><li><a href="#scope">読ませるノートは、アプリで絞る</a></li><li><a href="#setup">試した会議の記録</a></li><li><a href="#open-issues">1. 未解決の課題を抜き出す</a></li><li><a href="#changes">2. 前回から変わった決定事項を整理する</a></li><li><a href="#owners">3. 担当、期限、進み具合を一覧にする</a></li><li><a href="#evidence">4. 答えの根拠を元のノートで確かめる</a></li><li><a href="#prompts">コピーして使える質問</a></li><li><a href="#weekly-report">発展：会議の記録から週次報告を作る</a></li><li><a href="#tips">うまく答えてもらうコツ</a></li><li><a href="#in-app">アプリの中で聞く方法との違い</a></li><li><a href="#conditions">使える条件と、送る内容</a></li><li><a href="#connect">ChatGPTにつなぐ手順</a></li><li><a href="#faq">よくある質問</a></li></ul></nav>
+<section class="sec" id="summary" aria-labelledby="summary-h"><h2 id="summary-h">ChatGPTに聞いて分かったこと</h2>
+<figure class="shot land"><a href="/assets/guides/chatgpt-review-past-meetings/answer-open.webp"><img src="/assets/guides/chatgpt-review-past-meetings/answer-open.webp" alt="ChatGPTの画面。Texterで「定例会議」のノートを探して未解決の課題を一覧にするよう頼むと、4件のノートを確認したと答え、課題、初出の会議、11月25日時点の状況、担当者、期限の表を出している" width="800" height="517" decoding="async"></a><figcaption>1つ目の質問へのChatGPTの回答（冒頭）</figcaption></figure>
+<p>同じプロジェクトの定例会議を4回録音し、Texterで文字にしました。この4件を含むノートをChatGPTから読める状態にして、次の4つを頼みました。</p>
+<div class="scroll"><table class="compare"><thead><tr><th scope="col">頼んだこと</th><th scope="col">得られたもの</th><th scope="col">正しかったか</th></tr></thead><tbody>
+<tr><td>11月25日の時点で解決していない課題</td><td>課題6件の表と、解決済み4件の表</td><td>漏れは無し。済んだ宿題を1件、未解決に残した。テスト端末は、済んだとも残るとも取れる扱いだった。テスト端末の担当は推測で書いた</td></tr>
+<tr><td>前の会議から変わった決定事項</td><td>変更前、変更後、変えた会議の日付の表（8項目）</td><td>8項目は正しい。11月11日に支払い画面のエラーの調査を田中さんに任せた決定が抜けた</td></tr>
+<tr><td>担当、期限、進み具合</td><td>担当者ごとの表と、期限順のチェックリスト</td><td>一部誤り。年額プランの期限が「1月20日」（正しくは11月28日）。済んだ料金の検討を「検討中」のまま残した。テスト端末の担当は推測</td></tr>
+<tr><td>リリース日を変えた理由の根拠</td><td>2件のノートの発言の引用</td><td>正しい。文字起こしの誤りにも触れた</td></tr>
+</tbody></table></div>
+<p>1回分の要約を読むだけでは、どの回で何が変わったかを追えません。月額料金が確定した翌週に、年額プランを足す検討が始まったことも、4回分を読み比べないと分かりません。4回分をまとめて読ませると、変わった点と残った課題を1つの表で確かめられます。</p></section><aside class="cta inline" aria-label="アプリで試す"><p>ChatGPTからノートを読む機能（Texter MCP）は、Premiumの機能です。自分で購入した自動更新のプランが有効なとき（無料トライアル中を含む）が対象です。ファミリー共有で受け取ったプラン、紹介特典だけの期間、文字起こしチケットだけでは使えません。Texterは無料で入手できますが、無料版ではChatGPTからノートを読めません。条件は<a href="/pricing/#sync-conditions">料金と利用条件</a>で確認できます。</p><div class="row"><a class="btn btn-solid" href="https://apps.apple.com/jp/app/id1482592304?pt=489812&amp;ct=guide-chatgpt-past-meetings-after-result&amp;mt=8" target="_blank" rel="noopener noreferrer" data-cta="guide-chatgpt-past-meetings-after-result" data-store="app_store">Texterを入手（App Store）</a></div></aside>
+<section class="sec" id="scope" aria-labelledby="scope-h"><h2 id="scope-h">読ませるノートは、アプリで絞る</h2>
+<p>質問の中で「題名に『定例会議』を含むノートだけを読んで」と頼んでも、ほかのノートが読めなくなるわけではありません。この指定はChatGPTへの頼みごとで、読める範囲を制限する設定ではないからです。ChatGPTは、ノートを探すときに、読めるノートの一覧を取ることがあります。一覧に本文は入りませんが、題名などの情報が入ります。語で探したときは、語が一致したノートの本文の一部も渡ることがあり、注意が必要です。</p>
+<p>今回は、この4件のほかに、読めるノートが81件ある状態で試しました。ChatGPTは最初に一覧を取ったので、質問と関係のないノートの題名もChatGPTに渡りました。その題名は、このページには載せていません。</p>
+<p>ChatGPTに読ませるのは、振り返る会議のノートだけにしてください。手順は次のとおりです。</p>
+<ol>
+<li>Texterの「設定 &gt; アカウント &gt; Texter MCP」を開き、「読めるノート」で、いま読めるノートを確かめる</li>
+<li>「選択」を押し、振り返る会議のノートだけが読める状態にする。ほかのノートは読めないようにする</li>
+<li>これから作るノートを自動で読めるようにする設定は、オフのままにする</li>
+<li>振り返りが終わったら、会議のノートも読めないようにする</li>
+</ol>
+<p>ノートを1件ずつ読めないようにするときは、ノートのメニューから「Texter MCP で読めないようにする」を選びます。画面つきの手順は、<a href="/guides/ai-tools-mcp/">ChatGPTやClaudeにTexterの文字起こしを読ませる方法</a>を見てください。</p>
+<p>ノートを読めないようにする設定は、反映まで時間がかかる場合があります。設定の反映が完了してからChatGPTに質問してください。</p></section>
+<section class="sec" id="setup" aria-labelledby="setup-h"><h2 id="setup-h">試した会議の記録</h2>
+<p>試したのは、架空の会員アプリのリニューアルの定例会議です。11月4日、11日、18日、25日の4回で、司会と担当の4人が話し、11月18日は営業の担当も加わります。実在の会社や人の録音は使っていません。音声は合成の声で作り、1回は約1分です。</p>
+<p>会議ごとに、決定事項と期限が変わるように台本を作りました。1回分の要約からは読み取れない変化です。</p>
+<div class="scroll"><table class="compare plans"><thead><tr><th scope="col">項目</th><th scope="col">11月4日</th><th scope="col">11月11日</th><th scope="col">11月18日</th><th scope="col">11月25日</th></tr></thead><tbody>
+<tr><th scope="row">リリース日</th><td>12月10日に決定</td><td>12月17日に延期（テストの端末がそろわない）</td><td>話題なし</td><td>12月17日のまま</td></tr>
+<tr><th scope="row">料金</th><td>月額980円の案</td><td>月額980円で確定</td><td>年額プランの検討を始める</td><td>年額9,800円の案。来年1月に回す</td></tr>
+<tr><th scope="row">ホーム画面のデザイン</th><td>11月15日まで</td><td>11月20日に延期</td><td>予定どおり出せそう</td><td>完了</td></tr>
+<tr><th scope="row">支払い画面のエラー</th><td>原因が不明</td><td>調査は田中さん、11月25日まで</td><td>古いアプリから移った会員だけに出ると判明</td><td>修正済み。確認のテストは12月3日まで</td></tr>
+<tr><th scope="row">問い合わせの窓口</th><td>未定</td><td>未定</td><td>メールに決定。担当は高橋さん</td><td>話題なし</td></tr>
+<tr><th scope="row">英語版</th><td>話題なし</td><td>翻訳を課題に追加</td><td>話題なし</td><td>翻訳は外部に依頼（鈴木さん、12月5日まで）。ストアの説明文は担当が未定</td></tr>
+</tbody></table></div>
+<p>4件はiPhoneのTexterに取り込み、端末の中で文字にしました。題名は「1104_定例会議」のように、会議の日付と名前にしています。ChatGPTから読めるノートは、この4件のほかに81件ある状態でした。新しい会話を始め、1つ目の質問で、題名に「定例会議」を含むノートだけを読むよう頼みました。この頼み方では、ほかのノートの題名は隠れません（<a href="#scope">読ませるノートは、アプリで絞る</a>）。</p>
+<p>ノートの作成日は4件とも同じ日です。会議の日付は、録音の冒頭で「11月4日の定例です」のように話しています。文字起こしには誤りが残りました。たとえば「リリース日」が「リリース費」に、11月18日の「年額プラン」が「金した額」になっています。この誤りは直さずに、そのまま質問しました。</p></section>
+<section class="sec" id="open-issues" aria-labelledby="open-issues-h"><h2 id="open-issues-h">1. 未解決の課題を抜き出す</h2>
+<p class="ask">「Texterで『定例会議』のノートをすべて探して、11月25日の時点でまだ解決していない課題を一覧にして。どの会議で出た課題かも書いて。題名に『定例会議』を含むノートだけを読んでください」</p>
+<p>ChatGPTは、最初に読めるノートの一覧を取り、題名に「定例会議」を含む4件を選んで読みました。残っている課題として6件を表にし、解決した4件は別の表に分けています。回答の冒頭は、上の画像です。</p>
+<p>ChatGPTの回答の表を、画面から文字に写しました。2列目は、台本と照らした結果です。</p>
+<div class="scroll"><table class="compare plans" style="min-width:900px"><thead><tr><th scope="col">課題</th><th scope="col">台本と照らした結果</th><th scope="col">初出の会議</th><th scope="col">11月25日時点の状況</th><th scope="col">担当者</th><th scope="col">期限</th></tr></thead><tbody>
+<tr><th scope="row">テスト端末の不足</th><td>解釈が分かれる。台本では11月11日に借りられると決まり、課題は済んだ扱い。受け取りは確かめていないので、残すのも一案。担当は推測で、台本では決めていない。期限は台本では12月1日</td><td>11月4日</td><td>3台借りられることになったが、確保完了は未確認</td><td>田中さん</td><td>12月・詳細不明</td></tr>
+<tr><th scope="row">支払い画面のエラー</th><td>正しい</td><td>11月4日</td><td>修正済み。確認テストが残っている</td><td>田中さん</td><td>12月3日</td></tr>
+<tr><th scope="row">英語版の翻訳</th><td>正しい</td><td>11月11日</td><td>外部会社への依頼が決定。翻訳対応は未完了</td><td>鈴木さん</td><td>12月5日</td></tr>
+<tr><th scope="row">月額980円に対する顧客の価格面の懸念</th><td><strong>誤り</strong>。11月25日に年額9,800円の案が出ていて、宿題は済んでいる</td><td>11月18日</td><td>対応案を検討中</td><td>鈴木さん</td><td>11月28日</td></tr>
+<tr><th scope="row">年額プランの導入</th><td>正しい</td><td>11月18日</td><td>年額9,800円の案が出たが、今回のリリースには含めず翌年1月に延期</td><td>鈴木さん</td><td>翌年1月</td></tr>
+<tr><th scope="row">英語版ストアの説明文</th><td>正しい</td><td>11月25日</td><td>担当者が決まっていない</td><td>未定</td><td>次回会議で担当決定</td></tr>
+</tbody></table></div>
+<div class="scroll"><table class="compare plans"><thead><tr><th scope="col">解決済みの課題</th><th scope="col">台本と照らした結果</th><th scope="col">初出の会議</th><th scope="col">状況</th></tr></thead><tbody>
+<tr><th scope="row">テスト計画の作成</th><td>正しい</td><td>11月4日</td><td>11月11日に完成報告</td></tr>
+<tr><th scope="row">月額料金の決定</th><td>正しい</td><td>11月4日</td><td>11月11日に980円で確定</td></tr>
+<tr><th scope="row">問い合わせ窓口の決定</th><td>正しい</td><td>11月4日</td><td>11月18日にメール窓口、高橋さん担当で確定</td></tr>
+<tr><th scope="row">ホーム画面のデザイン修正</th><td>正しい</td><td>11月4日</td><td>11月20日に提出・承認済み</td></tr>
+</tbody></table></div>
+
+<ul>
+<li>未解決の6件は、テスト端末の不足、支払い画面のエラー、英語版の翻訳、価格への懸念、年額プランの導入、英語版のストアの説明文です。解決済みとして、テスト計画、月額料金、問い合わせの窓口、ホーム画面のデザインの4件を挙げました</li>
+<li>台本で残っている課題は、表からは漏れていませんでした</li>
+<li>テスト端末は、台本では11月11日に「12月1日までに3台借りられる」と決まっています。ChatGPTは、まだ受け取っていないとして未解決に残しました。台本では済んだ扱いですが、受け取りまでは話していないので、残すのも一案です。期限は「12月・詳細不明」です。文字起こしで日付が崩れていたためで、ChatGPTは日付を推測で埋めていません</li>
+<li>11月18日に出た年額プランの検討は、価格への懸念の対応案（11月28日まで）と、年額プランの導入の2つに分かれました。文字起こしで「年額プラン」の語が崩れていたためと考えられます</li>
+<li>11月28日までに出す案は、11月25日の会議で9,800円の案としてすでに出ています。それでもChatGPTは、価格への懸念を「対応案を検討中」として未解決に残しました。済んだ宿題が、古い状態のまま1件残った誤りです</li>
+<li>テスト端末の担当を「田中さん」と書いています。台本では担当を決めていません。田中さんが端末の件を報告した発言から推測したものです</li>
+</ul></section>
+<section class="sec" id="changes" aria-labelledby="changes-h"><h2 id="changes-h">2. 前回から変わった決定事項を整理する</h2>
+<p class="ask">「同じ4件のノートを日付の古い順に読んで、前の会議から変わった決定事項を、変更前、変更後、変えた会議の日付の表にして」</p>
+<figure class="shot land"><a href="/assets/guides/chatgpt-review-past-meetings/answer-changes.webp"><img src="/assets/guides/chatgpt-review-past-meetings/answer-changes.webp" alt="ChatGPTの回答の表。項目、変更前、変更後、変更した会議の列があり、リリース日が12月10日から12月17日に延期（11月11日）、ホーム画面のデザインの期限が11月15日から11月20日に延長、月額料金が980円で正式決定などの8行が並ぶ" width="800" height="540" loading="lazy" decoding="async"></a><figcaption>2つ目の質問へのChatGPTの回答</figcaption></figure>
+<p>変わった決定事項を8項目挙げました。8項目の内容は、台本と照らして正しいものでした。ただし、11月11日に支払い画面のエラーの調査を田中さんに任せた決定が抜けています。</p>
+<p>ChatGPTの回答の表を、画面から文字に写しました。2列目は、台本と照らした結果です。</p>
+<div class="scroll"><table class="compare plans" style="min-width:780px"><thead><tr><th scope="col">項目</th><th scope="col">台本と照らした結果</th><th scope="col">変更前</th><th scope="col">変更後</th><th scope="col">変更した会議</th></tr></thead><tbody>
+<tr><th scope="row">リリース日</th><td>正しい</td><td>12月10日</td><td>12月17日に延期</td><td>11月11日</td></tr>
+<tr><th scope="row">ホーム画面のデザイン提出期限</th><td>正しい</td><td>11月15日</td><td>11月20日に延長</td><td>11月11日</td></tr>
+<tr><th scope="row">テスト端末の調達</th><td>正しい</td><td>調達方法が未確定</td><td>3台借りることが決定</td><td>11月11日</td></tr>
+<tr><th scope="row">月額料金</th><td>正しい</td><td>980円で営業と確認中</td><td>980円で正式決定</td><td>11月11日</td></tr>
+<tr><th scope="row">問い合わせ窓口</th><td>正しい</td><td>未決定</td><td>メール窓口とし、高橋さんが担当</td><td>11月18日</td></tr>
+<tr><th scope="row">料金施策</th><td>正しい。台本では、月額は変えずに年額プランを足す検討</td><td>月額980円で確定</td><td>顧客の意見を受け、追加の料金施策を検討</td><td>11月18日</td></tr>
+<tr><th scope="row">年額プラン</th><td>正しい</td><td>料金案を検討中</td><td>年額9,800円を提案し、導入を翌年1月に延期</td><td>11月25日</td></tr>
+<tr><th scope="row">英語版の翻訳</th><td>正しい</td><td>翻訳方法が未決定</td><td>外部会社に委託。鈴木さん担当、12月5日期限</td><td>11月25日</td></tr>
+</tbody></table></div>
+
+<ul>
+<li>リリース日は、11月11日の会議で12月10日から12月17日に延びたと書いています</li>
+<li>月額980円は11月11日に確定し、11月18日に追加の料金施策の検討が始まったと、2行に分けて書いています。台本では、月額は変えずに年額プランを足す検討です。ChatGPTも、月額980円そのものは変わっていないと書き添えました。1回分の要約だけを読むと、見落としやすい変化です</li>
+<li>11月11日の会議では、支払い画面のエラーの調査を田中さんに任せ、期限を11月25日にしました。文字起こしでは、この部分が「支払いラーはまだ再現する条件がは」「期限は 11月日です」と崩れ、田中さんの名前も消えていました。ChatGPTが読んだ本文に担当を決めた発言が残っていなかったため、表に入らなかったと考えられます</li>
+<li>支払い画面のエラーの修正やデザインの承認は、決定の変更ではなく作業の進み具合だとして、表から外したと書き添えています</li>
+</ul></section>
+<section class="sec" id="owners" aria-labelledby="owners-h"><h2 id="owners-h">3. 担当、期限、進み具合を一覧にする</h2>
+<p class="ask">「4件のノートから、担当者ごとに、作業、期限、最新の進み具合を表にして。期限が変わったものは、変更前の期限も書いて」</p>
+<figure class="shot land"><a href="/assets/guides/chatgpt-review-past-meetings/answer-owners.webp"><img src="/assets/guides/chatgpt-review-past-meetings/answer-owners.webp" alt="ChatGPTの回答の表。担当者、作業、変更前の期限、最新の期限、最新の進み具合の列があり、佐藤さんのデザイン修正は11月15日から11月20日で完了、田中さんの支払い画面のエラーは12月3日に確認テスト、鈴木さんの年額プランの検討は1月20日などの10行が並ぶ" width="800" height="778" loading="lazy" decoding="async"></a><figcaption>3つ目の質問へのChatGPTの回答（表の部分）</figcaption></figure>
+<p>担当者ごとに10行の表を作り、続けて期限の順のチェックリストも出しました。デザインの期限が11月15日から11月20日に延びたことは、変更前の期限の列に入っています。</p>
+<p>ChatGPTの回答の表を、画面から文字に写しました。2列目は、台本と照らした結果です。</p>
+<div class="scroll"><table class="compare plans" style="min-width:900px"><thead><tr><th scope="col">担当者</th><th scope="col">台本と照らした結果</th><th scope="col">作業</th><th scope="col">変更前の期限</th><th scope="col">最新の期限</th><th scope="col">最新の進み具合</th></tr></thead><tbody>
+<tr><th scope="row">佐藤さん</th><td>正しい</td><td>ホーム画面のデザイン修正</td><td>11月15日</td><td>11月20日</td><td>完了・承認済み</td></tr>
+<tr><th scope="row">田中さん</th><td>正しい</td><td>テスト計画の作成</td><td>—</td><td>11月12日</td><td>11月11日に完成報告</td></tr>
+<tr><th scope="row">田中さん</th><td>担当は推測。期限は台本では12月1日</td><td>テスト端末の確保</td><td>—</td><td>12月（日付不明）</td><td>3台借りる予定。確保完了は未確認</td></tr>
+<tr><th scope="row">田中さん</th><td>変更前の期限は台本では11月25日</td><td>支払い画面のエラー修正・確認テスト</td><td>11月（日付不明）</td><td>12月3日（確認テスト）</td><td>修正済み。確認テストが残っている</td></tr>
+<tr><th scope="row">鈴木さん</th><td>正しい</td><td>月額料金の決定</td><td>—</td><td>期限なし</td><td>11月11日に980円で確定</td></tr>
+<tr><th scope="row">鈴木さん</th><td><strong>誤り</strong>。11月25日に年額9,800円の案が出ている</td><td>追加の料金施策の検討</td><td>—</td><td>11月28日</td><td>検討中</td></tr>
+<tr><th scope="row">鈴木さん</th><td><strong>誤り</strong>。案の期限は11月28日</td><td>年額プランの検討</td><td>—</td><td>1月20日（当初の案提出期限）</td><td>9,800円を提案済み。導入は翌年1月に延期</td></tr>
+<tr><th scope="row">鈴木さん</th><td>正しい</td><td>英語版の翻訳</td><td>—</td><td>12月5日</td><td>外部委託が決定。対応未完了</td></tr>
+<tr><th scope="row">高橋さん</th><td>正しい</td><td>問い合わせ窓口の決定・運用</td><td>11月11日（当初の決定期限）</td><td>運用開始日は未定</td><td>11月18日にメール窓口と担当者が決定</td></tr>
+<tr><th scope="row">未定</th><td>正しい</td><td>英語版ストアの説明文</td><td>—</td><td>次回会議で担当者決定</td><td>未着手かどうかは不明。担当者未決定</td></tr>
+</tbody></table></div>
+
+<ul>
+<li>表の後に、期限の順のチェックリスト（7件）を出しました。順に、追加の料金施策の提案（鈴木さん、11月28日）、支払い画面の確認テスト（田中さん、12月3日）、英語版の翻訳対応（鈴木さん、12月5日）、テスト端末3台の確保（田中さん、12月中・日付不明）、会員アプリのリリース（12月17日）、英語版ストア説明文の担当者決定（次回会議）、年額プランの導入（翌年1月）です</li>
+<li>年額プランの期限が「1月20日」になっています。正しくは11月28日です。文字起こしで「11月28日まで」が「1月二十日まで」になっていたことが原因と考えられます</li>
+<li>「追加の料金施策の検討」が「検討中」のまま残っています。1つ目の回答と同じく、11月25日に案が出たことが反映されていません</li>
+<li>支払い画面のエラーの調査の期限（11月25日）は、文字起こしで日付が欠けていたため「11月（日付不明）」になりました</li>
+<li>回答の最後に、テスト端末の担当は発言から判断したこと、一部の期限は文字起こしが不明瞭で特定できないことを書いています</li>
+</ul></section>
+<section class="sec" id="evidence" aria-labelledby="evidence-h"><h2 id="evidence-h">4. 答えの根拠を元のノートで確かめる</h2>
+<p class="ask">「リリース日を12月17日に変えた理由を、元のノートの発言で確かめて。どのノートの、何と言っている部分かを引用して」</p>
+<figure class="shot land"><a href="/assets/guides/chatgpt-review-past-meetings/answer-evidence.webp"><img src="/assets/guides/chatgpt-review-past-meetings/answer-evidence.webp" alt="ChatGPTの回答。リリース日を12月17日に延期した理由はテスト用の端末がそろわなかったためと答え、1111_定例会議と1104_定例会議の発言を引用している" width="800" height="580" loading="lazy" decoding="async"></a><figcaption>4つ目の質問へのChatGPTの回答</figcaption></figure>
+<p>11月11日のノートから「テストの端末が揃わないので、リリース費を 12月 10日から 12月17日に延期します」という発言を引用しました。11月4日のノートで、端末が足りないことが課題として残っていた発言も添えています。</p>
+<div class="scroll"><table class="compare"><thead><tr><th scope="col">ノート</th><th scope="col">台本と照らした結果</th><th scope="col">ChatGPTが引用した発言</th></tr></thead><tbody>
+<tr><th scope="row">1111_定例会議</th><td>改行の位置を除いて、本文と同じ</td><td>先に大事な変更があります。テストの端末が揃わないので、リリース費を 12月 10日から 12月17日に延期します。</td></tr>
+<tr><th scope="row">1104_定例会議</th><td>改行の位置を除いて、本文と同じ</td><td>ただテストに使う端末がまだ足りていません。端末が足りない件は、課題として残します。</td></tr>
+</tbody></table></div>
+<p>引用は、改行の位置を除いて、文字起こしの本文と同じでした。「リリース費」は「リリース日」の文字起こしの誤りと考えられる、とChatGPT自身が書き添えています。</p>
+<p>ChatGPTの答えは、引用された発言をTexterで開いて確かめてください。Texterでは、ノートの本文を読みながら録音を再生できます。</p></section>
+<section class="sec" id="prompts" aria-labelledby="prompts-h"><h2 id="prompts-h">コピーして使える質問</h2>
+<p>今回の誤りを踏まえて、各節の質問に指示を足しました。送る前に、ChatGPTにTexterを追加し（<a href="#connect">つなぐ手順</a>）、Texterで振り返る会議のノートだけを読めるようにしてください。「定例」の部分は、自分の会議の題名に入っている語に置き換えてください。</p>
+<h3>まだ終わっていない課題</h3>
+<pre class="code"><code>Texterで題名に「定例」を含むノートを、会議の日付の順に読んでください。同じ課題は1行にまとめ、状態は、その課題が最後に出た会議の発言で書いてください。前の会議で出た宿題の結果が後の会議で報告されていれば、それを最新の状態にしてください。そのうえで、まだ解決していない課題を一覧にし、課題ごとに、担当者、期限、最新の状態、根拠の発言、ノートの題名を書いてください。作業も確認もすべて終わった課題は除き、方針が決まっても作業や確認が残る課題は残してください。担当者や期限が発言に無いときは「不明」と書き、発言から推測したときは「推測」と書き添えてください。</code></pre>
+<h3>前の会議から変わった決定</h3>
+<pre class="code"><code>Texterで題名に「定例」を含むノートを、会議の日付の順に読んでください。新しく決まったことと、前の会議から変わった決定を表にしてください。列は、項目、変更前、変更後、決めた会議の日付、根拠の発言です。日付や金額や方針に加えて、担当者を決めたことも含めてください。作業の進み具合は除いてください。</code></pre>
+<h3>担当、期限、進み具合</h3>
+<pre class="code"><code>Texterで題名に「定例」を含むノートを、会議の日付の順に読んでください。担当者ごとに、作業、最初の期限、最新の期限、最新の状態、根拠のノートの題名を表にしてください。最新の状態は、いちばん新しい会議の発言で判断してください。発言で担当者が決まっていない作業は、担当者を「不明」とし、発言から推測した担当には「推測」と書き添えてください。日付が文字起こしで崩れているときは、推測せずに「不明」とし、崩れた原文を添えてください。</code></pre>
+<h3>決めた理由の根拠</h3>
+<pre class="code"><code>Texterで題名に「定例」を含むノートから、〇〇を決めた理由を探してください。ノートの題名と、発言をそのまま引用してください。文字起こしの誤りらしい語は直さずに、誤りらしいと書き添えてください。</code></pre>
+<h3>毎回出てくるのに終わらない話題</h3>
+<pre class="code"><code>Texterで題名に「定例」を含むノートを、会議の日付の順に読んでください。毎回のように出てくるのに終わっていない話題を挙げ、初めて出た会議と、最後に出た会議を書いてください。</code></pre>
+<p>足した指示と、防ぎたい誤りは次のとおりです。</p>
+<ul>
+<li>「宿題の結果が後の会議で報告されていれば、それを最新の状態に」は、11月25日に案が出たのに「検討中」のまま残した誤りを防ぐためです（1つ目の質問）</li>
+<li>「方針が決まっても作業や確認が残る課題は残して」は、翻訳の依頼先を決めただけの課題や、確認のテストが残る課題まで消さないためです</li>
+<li>「不明」と「推測」を書き分ける指示は、決めていないテスト端末の担当を、ChatGPTが推測で書いた誤りを見分けるためです</li>
+<li>「担当者を決めたことも含めて」は、調査の担当を決めた決定が抜けた誤りに向けた指示です（2つ目の質問）。ただし、担当を決めた発言が文字起こしで崩れていると、指示を足しても見つかりません</li>
+<li>「崩れた原文を添えて」は、年額プランの期限を「1月20日」と読んだ誤りに向けた指示です（3つ目の質問）。原文が並ぶと、文字起こしの崩れに気付けます</li>
+<li>「根拠の発言」と「ノートの題名」は、答えを元のノートで確かめやすくするためです</li>
+</ul>
+<p>この節の質問は、各節で送った質問に指示を足したものです。足した後の質問は、ChatGPTではまだ試していません。</p></section>
+<section class="sec" id="weekly-report" aria-labelledby="weekly-report-h"><h2 id="weekly-report-h">発展：会議の記録から週次報告を作る</h2>
+<p>ChatGPTから読んだ会議の記録は、振り返りのほかに、報告の下書きにも使えます。流れは次のとおりです。</p>
+<ol>
+<li>Texterで、日々の会議を録音して文字にする</li>
+<li>ChatGPTに、複数の会議から進み具合、決定事項、残った課題を抜き出してもらう</li>
+<li>Markdownの形式で、週次報告の下書きにしてもらう</li>
+<li>内容を確かめてから、社内の文書やGitHubのIssueなどに記録する</li>
+</ol>
+<div class="scroll"><table class="compare"><thead><tr><th scope="col">使い方</th><th scope="col">ChatGPTに頼むこと</th></tr></thead><tbody>
+<tr><td>週次報告</td><td>進み具合、決定事項、残った課題を、Markdownで整理する</td></tr>
+<tr><td>GitHubのIssueの下書き</td><td>会議で決まった作業を、Issueの題と本文の下書きにする</td></tr>
+<tr><td>次回の会議の準備</td><td>未解決の課題から、次回の議題を作る</td></tr>
+</tbody></table></div>
+<h3>週次報告</h3>
+<pre class="code"><code>Texterで題名に「定例」を含むノートのうち、会議の日付が〇月〇日から〇月〇日のものを読んでください。会議の日付は、題名か本文の冒頭で判断してください。完了した作業、決定事項、未解決の課題、来週の予定を、週次報告としてMarkdownの形式で書いてください。各項目に、根拠のノートの題名を書いてください。担当者や期限が発言に無いときは、推測せずに「不明」と書いてください。</code></pre>
+<h3>GitHubのIssueの下書き</h3>
+<pre class="code"><code>Texterで題名に「定例」を含むノートを読み、会議で担当が決まった作業のうち、まだ終わっていないものだけを、GitHubのIssueの下書きにしてください。作業ごとに、題、本文、担当者、期限、根拠のノートの題名を書いてください。担当者や期限が発言に無いときは「不明」と書いてください。まだ登録はしないでください。</code></pre>
+<h3>次回の会議の議題</h3>
+<pre class="code"><code>Texterで題名に「定例」を含むノートを会議の日付の順に読み、未解決の課題から次回の会議の議題を作ってください。議題ごとに、確かめたいこと、担当者、前回までの経緯、根拠のノートの題名を書いてください。</code></pre>
+<ul>
+<li>この節の3つの質問は、今回は試していません</li>
+<li>「今週」のように頼むと、録音や取り込みをした日で絞られることがあります。後からまとめて取り込んだノートは、取り込んだ日で数えられるので、入らないことがあります。そのため、週次報告の質問は、会議の日付の範囲で指定する形にしました</li>
+<li>Texterの連携は、ノートを読むだけです。GitHubへの登録は、ChatGPTの側に書き込める連携があるときだけ頼めます。この登録は、今回は試していません。登録の前に、下書きを自分で確かめてください</li>
+<li>毎週決まった時間に自動で作るには、別の仕組みが要ります。Texterの連携だけでは、定期的には動きません</li>
+<li>報告に使う前に、元のノートと見比べてください。今回の4つの質問でも、誤りがありました</li>
+</ul></section>
+<section class="sec" id="tips" aria-labelledby="tips-h"><h2 id="tips-h">うまく答えてもらうコツ</h2>
+<ul>
+<li>会議の冒頭で、会議の名前と日付を声に出してください。ChatGPTは、ノートの中の言葉で探します。ノートの作成日は録音や取り込みの日になるので、後からまとめて取り込んだときは、話した日付が会議の順番の手がかりになります</li>
+<li>担当を決めるときは、名前を声に出してください。「お願いします」だけでは、誰の作業かが文字に残りません</li>
+<li>探す語は、文字起こしに入っている言葉にしてください。ノートに無い語で探すと、見つかりません</li>
+<li>ノートの題名に、会議の名前と日付を入れておくと探しやすくなります。今回は「1104_定例会議」のような題名にしました</li>
+<li>ChatGPTに読ませるのは、振り返る会議のノートだけにしてください。質問で範囲を指定しても、ほかのノートの題名などは隠れません</li>
+<li>答えは、元のノートと見比べてください。今回も、文字起こしの誤りから期限を取り違えた箇所がありました</li>
+</ul></section>
+<section class="sec" id="in-app" aria-labelledby="in-app-h"><h2 id="in-app-h">アプリの中で聞く方法との違い</h2>
+<p>Texterのアプリの中でも、「思い出す」で複数のノートに質問できます（<a href="/guides/iphone-search-past-recordings/">過去の録音を質問して探す方法</a>）。ほかのアプリを使わずに済ませたいときは「思い出す」が手軽です。無料版でも1日3回まで使えるのが「思い出す」の利点です。</p>
+<p>ChatGPTから読むと、ふだんChatGPTでしている作業に、会議の記録をそのまま使えます。表にまとめた後で、そのまま報告のメールの下書きを頼むこともできます。</p></section>
+<section class="sec" id="conditions" aria-labelledby="conditions-h"><h2 id="conditions-h">使える条件と、送る内容</h2>
+<ul>
+<li>Premiumが必要です。自分で購入した自動更新のプランが有効なときに使えます。無料トライアル中も含みます。ファミリー共有で受け取ったプラン、紹介特典だけの期間、文字起こしチケットだけでは使えません。このほか、一部のPremiumでは、現在使えない場合があります</li>
+<li>iPhone版で、AppleかGoogleのアカウントでサインインし、ノートを同期している必要があります。使えるかどうかは、アプリの「設定」の「アカウント」で確かめてください</li>
+<li>ChatGPTが読めるのは、Texterで読めるようにしたノートだけです。読めるようにするノートは、自分で選びます。これから作るノートを自動で読めるようにする設定は、オンにするまで働きません</li>
+<li>送るのは、読めるようにしたノートのテキスト、要約、話者名、作成日時などの情報です。録音などの元のファイルは送りません</li>
+<li>ChatGPTに渡った内容は、あとから取り消せません。渡った後の扱いは、ChatGPTの規約と設定に従います。社外秘の会議は、読めるようにする前に、会社の決まりを確かめてください</li>
+<li>ChatGPTは、ノートを探すときに、読めるノートの一覧を取ることがあります。一覧には、質問と関係のない読めるノートの題名なども入ります。語で探したときは、語が一致したノートの本文の一部も渡ることがあり、注意が必要です。今回も最初に一覧を取り、対象外のノートの題名が渡りました。質問の指定では防げないので、読めるノートをアプリで絞ってください</li>
+<li>同じアカウントでつないだAIツールは、どれも、読めるようにしたノートを読めます。読めるようにするノートは、必要なものだけにしてください</li>
+<li>ChatGPTからは読むだけです。ノートを書き換えたり削除したりはできません</li>
+</ul>
+<p>送る内容と保存の扱いは、<a href="/privacy-policy/">プライバシーポリシー</a>の「外部のAIツールとの連携（Texter MCP）について」に書いています。</p></section>
+<section class="sec" id="connect" aria-labelledby="connect-h"><h2 id="connect-h">ChatGPTにつなぐ手順</h2>
+<p>ChatGPTにTexterを追加して、ノートを読めるようにする手順は、<a href="/guides/ai-tools-mcp/#tool-chatgpt">ChatGPTやClaudeにTexterの文字起こしを読ませる方法</a>で、画面つきで説明しています。流れは次の3つです。</p>
+<ol>
+<li>ChatGPTのプラグインの一覧からTexterを追加し、Texterの許可の画面でサインインする</li>
+<li>Texterで、振り返りたい会議のノートだけを読めるようにする。ほかのノートは読めないようにする</li>
+<li>ChatGPTの新しい会話で、上の質問を送る</li>
+</ol></section>
+<section class="sec" id="faq" aria-labelledby="faq-h"><h2 id="faq-h">よくある質問</h2>
+<article><h3>ChatGPTに録音の音声も渡りますか。</h3><p>渡りません。送るのは、読めるようにしたノートのテキスト、要約、話者名、作成日時などです。</p></article>
+<article><h3>会議が何回分あれば役に立ちますか。</h3><p>2回分から、前回との違いを聞けます。今回は4回分で試しました。それより多い件数では試していません。</p></article>
+<article><h3>ChatGPTの無料プランでも使えますか。</h3><p>ChatGPTのプランや管理者の設定によっては、プラグインの一覧が表示されない場合があります。今回はChatGPTの有料のプラン（組織で使うワークスペース）で試しました。無料プランでは試していません。Texterの側はPremiumが必要です。</p></article>
+<article><h3>回答はどのくらい正確ですか。</h3><p>今回の4つの質問の結果は、上の各節に書いたとおりです。文字起こしの誤りや、ChatGPTの読み違いが入ることがあるので、使う前に元のノートで確かめてください。</p></article>
+<p class="note" id="method">試した日: 2026年12月21日。録音: 合成の声で作った架空の会議4回（各約1分）。文字起こし: iPhone 12 ProのTexterに音声ファイルを取り込み、端末の中で文字にしました。題名は取り込んだファイルの名前です。ChatGPT: 有料のワークスペースのプランで、新しい会話を始め、本文の4つの質問を順に送りました。モデルの設定は変えていません。ChatGPTから読めるノートは、この4件のほかに81件ありました。最初の一覧の取得で、対象外のノートの題名などもChatGPTに渡りました。このページには載せていません。回答の文は、画面の表示から写し、画像は会話の部分を切り抜いています。3つ目の画像は、スクロールした2枚の画面をつなぎ、画面に重なっていたスクロールのボタンを消しています。正誤は、台本と、Texter MCPで読んだ4件の本文と照らして判定しました。</p></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Texterで会議の記録をためる</h2><p>会議を録音すると文字になり、要約もできるiPhoneのアプリです。ためた記録は、ChatGPTから読んで振り返れます。ChatGPTからノートを読む機能（Texter MCP）は、Premiumの機能です。自分で購入した自動更新のプランが有効なとき（無料トライアル中を含む）が対象です。ファミリー共有で受け取ったプラン、紹介特典だけの期間、文字起こしチケットだけでは使えません。Texterは無料で入手できますが、無料版ではChatGPTからノートを読めません。条件は<a href="/pricing/#sync-conditions">料金と利用条件</a>で確認できます。</p><div class="row"><a class="btn btn-solid" href="https://apps.apple.com/jp/app/id1482592304?pt=489812&amp;ct=guide-chatgpt-past-meetings-end&amp;mt=8" target="_blank" rel="noopener noreferrer" data-cta="guide-chatgpt-past-meetings-end" data-store="app_store">Texterを入手（App Store）</a></div></section>
+</main>
+<footer><div class="wrap">
+  <ul><li><a href="/">ホーム</a></li><li><a href="/guides/">活用ガイド</a></li><li><a href="/pricing/">料金と利用条件</a></li><li><a href="/faq/">よくある質問</a></li><li><a href="/terms-of-service/">利用規約</a></li><li><a href="/privacy-policy/">プライバシーポリシー</a></li><li><a href="/legal-notice/">特定商取引法に基づく表記</a></li></ul>
+  <p>© 2026 Texter app - Kyoto, Japan.</p>
+</div></footer>
+<script>
+(function(){
+  var send=function(name,el){if(window.gtag)gtag('event',name,{location:el.dataset.cta,store:el.dataset.store});};
+  var links=document.querySelectorAll('a[data-cta]');
+  links.forEach(function(a){
+    a.addEventListener('click',function(){send(a.dataset.store==='google_play'?'google_play_click':'app_store_click',a);});
+    if(!('IntersectionObserver' in window))return;
+    var seen=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){send('guide_cta_view',a);seen.disconnect();}});},{threshold:.5});
+    seen.observe(a);
+  });
+})();
+</script>
+</body>
+</html>
