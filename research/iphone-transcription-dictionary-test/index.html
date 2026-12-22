@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HDB32BHHL8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HDB32BHHL8', { 'cookie_flags': 'SameSite=None;Secure' });
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>固有名詞・専門用語の誤変換は辞書登録で減る？Texterの文字起こしをiPhoneで実測</title>
+<meta name="description" content="固有名詞・専門用語をTexterに登録して、同じ録音の文字起こしを比べました。台本の読み上げで登録した語が正しく出たのは、29か所中、登録なし22か所、登録あり28か所でした。会議などの録音の15語は差がなく、登録していない「工学部」が「光学部」と出た誤りもあります。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://texter.work/research/iphone-transcription-dictionary-test/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://texter.work/research/iphone-transcription-dictionary-test/">
+<meta property="og:title" content="固有名詞・専門用語の誤変換は辞書登録で減る？Texterの文字起こしをiPhoneで実測">
+<meta property="og:description" content="固有名詞・専門用語をTexterに登録して、同じ録音の文字起こしを比べました。台本の読み上げで登録した語が正しく出たのは、29か所中、登録なし22か所、登録あり28か所でした。会議などの録音の15語は差がなく、登録していない「工学部」が「光学部」と出た誤りもあります。">
+<meta property="og:site_name" content="Texter">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://texter.work/img/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="固有名詞・専門用語の誤変換は辞書登録で減る？Texterの文字起こしをiPhoneで実測">
+<meta name="twitter:description" content="固有名詞・専門用語をTexterに登録して、同じ録音の文字起こしを比べました。台本の読み上げで登録した語が正しく出たのは、29か所中、登録なし22か所、登録あり28か所でした。会議などの録音の15語は差がなく、登録していない「工学部」が「光学部」と出た誤りもあります。">
+<meta name="twitter:image" content="https://texter.work/img/ogp.png">
+<meta name="apple-itunes-app" content="app-id=1482592304">
+<link rel="icon" href="/assets/favicon/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png?v=2">
+<link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png?v=2">
+<meta name="theme-color" content="#EDF4FF">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://texter.work/research/iphone-transcription-dictionary-test/#article",
+      "headline": "固有名詞・専門用語の誤変換は辞書登録で減る？Texterで実測",
+      "description": "固有名詞・専門用語をTexterに登録して、同じ録音の文字起こしを比べました。台本の読み上げで登録した語が正しく出たのは、29か所中、登録なし22か所、登録あり28か所でした。会議などの録音の15語は差がなく、登録していない「工学部」が「光学部」と出た誤りもあります。",
+      "url": "https://texter.work/research/iphone-transcription-dictionary-test/",
+      "inLanguage": "ja",
+      "datePublished": "2026-12-22",
+      "dateModified": "2026-12-22",
+      "image": "https://texter.work/img/ogp.png",
+      "isPartOf": {
+        "@id": "https://texter.work/#website"
+      },
+      "about": {
+        "@id": "https://texter.work/#app"
+      },
+      "publisher": {
+        "@id": "https://texter.work/#organization"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://texter.work/research/iphone-transcription-dictionary-test/#dataset",
+      "name": "iPhoneの文字起こしで単語を登録した場合と登録しない場合の、語ごとの正答数",
+      "description": "iPhone 17 Pro（iOS 27.0）のTexter 2.11.88（クラウドで文字起こし）で、日本語の録音9本を、単語の登録なしと登録ありで1回ずつ文字にし、語が正しく出た箇所を数えた値です。",
+      "url": "https://texter.work/research/iphone-transcription-dictionary-test/",
+      "inLanguage": "ja",
+      "temporalCoverage": "2026-12-22",
+      "creator": {
+        "@id": "https://texter.work/#organization"
+      },
+      "isPartOf": {
+        "@id": "https://texter.work/#website"
+      },
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "text/csv",
+          "contentUrl": "https://texter.work/research/iphone-transcription-dictionary-test/results.csv"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://texter.work/research/iphone-transcription-dictionary-test/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Texter",
+          "item": "https://texter.work/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "辞書登録の効果の実測",
+          "item": "https://texter.work/research/iphone-transcription-dictionary-test/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{--accent:#6482FA;--deep:#5460D6;--navy:#17255A;--text:#444444;--sub:#5F6170;--line:rgba(23,37,90,.12);--card:#FFFFFF;--grad-a:#EDF4FF;--grad-b:#D6E4FC;
+  --f-jp:-apple-system,BlinkMacSystemFont,"SF Pro JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;--f-mono:ui-monospace,Menlo,monospace;color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:80px}
+body{margin:0;color:var(--text);font-family:var(--f-jp);font-size:16px;line-height:1.85;-webkit-font-smoothing:antialiased;background:linear-gradient(180deg,var(--grad-a) 0%,var(--grad-b) 100%) fixed,var(--grad-b)}
+a{color:var(--deep)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.skip{position:fixed;left:12px;top:-60px;z-index:100;background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:600}
+.skip:focus{top:12px}
+.wrap{max-width:760px;margin-inline:auto;padding-inline:20px}
+.nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.85);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:18px;color:var(--navy)}
+.brand img{width:28px;height:28px;border-radius:7px}
+.nav ul{display:flex;gap:4px;margin:0;padding:0;list-style:none}
+.nav ul a{display:block;padding:8px 10px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:500;color:var(--text);white-space:nowrap}
+.crumbs{margin:28px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--sub)}
+.crumbs li+li::before{content:"/";margin-right:6px}
+.crumbs a{color:var(--sub)}
+h1{margin:12px 0 0;color:var(--navy);font-size:clamp(2rem,5vw,2.6rem);line-height:1.25;font-weight:900}
+.lead{margin:16px 0 0}
+.try{margin:16px 0 0}
+.try a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;background:var(--navy);color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.meta{margin:10px 0 0;font-size:13px;color:var(--sub)}
+.toc{margin:28px 0 0;padding:18px 20px;background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:14px}
+.toc h2{margin:0;font-size:13px;color:var(--sub);font-weight:600}
+.toc ul{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px}
+.toc a{font-size:15px;font-weight:500}
+.sec{margin-top:48px}
+.sec>h2{margin:0;padding-top:12px;border-top:1.5px solid var(--navy);color:var(--navy);font-size:clamp(1.3rem,3vw,1.6rem);line-height:1.4}
+.sec h3{margin:24px 0 0;color:var(--navy);font-size:17px;line-height:1.6}
+.sec p,.sec ul,.sec ol{margin:12px 0 0}
+.sec ul,.sec ol{padding-left:1.3em}
+.compare{width:100%;margin-top:16px;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;font-size:15px}
+.compare th,.compare td{padding:12px 14px;border:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.65}
+.compare thead th{background:#F2F5FD;color:var(--navy)}
+.compare caption{padding:8px 0;text-align:left;font-size:14px;color:var(--sub)}
+.scroll{overflow-x:auto;margin-top:12px}
+.scroll .compare{margin-top:0}
+.plans{min-width:680px}
+.plans tbody th{min-width:128px}
+.plans th:first-child{position:sticky;left:0;background:#fff;z-index:1}
+.plans thead th:first-child{background:#F2F5FD}
+.sec article{margin-top:18px;padding:18px 20px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.sec article h3{margin:0}
+.doc{margin-top:12px;padding:18px 20px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.doc p:first-child{margin-top:0}
+.steps{list-style:none;padding:0!important;counter-reset:s}
+.steps>li{counter-increment:s;margin-top:32px;padding:20px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.steps>li>h3{margin:0}
+.steps>li>h3::before{content:counter(s) ". "}
+.shot{display:inline-block;width:min(46%,260px);margin:16px 10px 0 0;vertical-align:top}
+.shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:14px}
+.shot figcaption{margin-top:6px;font-size:13px;line-height:1.5;color:var(--sub)}
+.ask{margin:12px 0 0;padding:14px 16px;background:#fff;border-left:4px solid var(--accent);border-radius:8px;color:var(--navy);font-weight:600}
+.url{margin:16px 0 0;padding:14px 16px;background:#fff;border:2px solid var(--accent);border-radius:12px;font:600 17px/1.6 var(--f-mono);overflow-wrap:anywhere;color:var(--navy)}
+.shot.land{display:block;width:100%;max-width:680px;margin-right:0}
+.demo{margin:16px 0 0;max-width:300px}
+.demo.land{max-width:none}
+.demo figcaption{margin-top:6px;font-size:13px;line-height:1.5;color:var(--sub)}
+.demo video{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:#fff}
+.sample{display:block;width:100%;height:auto;margin-top:16px;border-radius:14px;background:#000}
+.note{font-size:14px}
+.raw{margin-top:14px}
+.raw summary{cursor:pointer;font-weight:600;color:var(--navy)}
+.code{margin:12px 0 0;padding:16px;overflow-x:auto;background:var(--navy);color:#fff;border-radius:12px;font:14px/1.7 var(--f-mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.facts{display:grid;grid-template-columns:8em 1fr;gap:8px 12px;margin:16px 0 0;font-size:15px}
+.facts dt{font-weight:600;color:var(--navy)}
+.facts dd{margin:0}
+.cards{display:grid;gap:14px;margin:28px 0 0}
+.card{display:block;padding:20px 22px;background:var(--card);border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--text)}
+.card strong{display:block;color:var(--navy);font-size:18px}
+.card span{display:block;margin-top:6px;font-size:15px}
+.cta{margin:56px 0 0;padding:28px 22px;background:var(--navy);color:#fff;border-radius:18px}
+.cta h2{margin:0;font-size:22px;line-height:1.4}
+.cta p{margin:8px 0 0;color:rgba(255,255,255,.85);font-size:15px}
+.cta .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.cta.inline{margin:32px 0 0;padding:20px 22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;text-align:center;line-height:1.4;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px}
+.btn-solid{background:#fff;color:var(--navy)}
+.btn-line{color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
+footer{margin-top:64px;padding:28px 0 40px;border-top:1px solid var(--line);font-size:13px;color:var(--sub)}
+footer ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 16px}
+footer a{color:var(--sub)}
+footer p{margin:12px 0 0}
+@media (max-width:400px){.nav ul .opt{display:none}}
+@media (max-width:560px){.nav ul a{padding:8px 5px;font-size:13px}.shot{width:calc(50% - 8px);margin-right:6px}.shot.wide{width:100%;max-width:320px;margin-right:0}.steps>li{padding:16px}.facts{grid-template-columns:1fr}.facts dd{margin-bottom:8px}.compare{font-size:14px}.compare th,.compare td{padding:10px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="/"><img src="/img/appicon.png" alt="" width="28" height="28">Texter</a>
+  <nav aria-label="メイン"><ul><li class="opt"><a href="/guides/">活用ガイド</a></li><li><a href="/pricing/">料金</a></li><li><a href="/faq/">よくある質問</a></li></ul></nav>
+</div></header>
+<main id="main" class="wrap">
+<nav aria-label="パンくずリスト"><ol class="crumbs"><li><a href="/">Texter</a></li><li aria-current="page">辞書登録の効果の実測</li></ol></nav>
+<h1>固有名詞・専門用語の誤変換は辞書登録で減る？Texterで実測</h1>
+<p class="lead">文字起こしアプリTexterのクラウド取り込みで、日本語の録音9本を、単語の登録なしと登録ありで1回ずつ文字にしました。台本の読み上げ6本では、登録した17語の29か所のうち、正しく出た箇所が22か所から28か所に増えています。これは登録した語だけの値で、文章全体の正確さではありません。2026年12月に、iPhone 17 Proの有料プランで測りました。</p>
+<p class="try"><a href="https://apps.apple.com/jp/app/id1482592304?pt=489812&amp;ct=research-dictionary-top&amp;mt=8" target="_blank" rel="noopener noreferrer" data-cta="research-dictionary-top" data-store="app_store">無料で試す（App Store）</a></p>
+<p class="meta">公開日 <time datetime="2026-12-22">2026-12-22</time></p>
+<nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">目次</h2><ul><li><a href="#summary">結論</a></li><li><a href="#results">良くなった語、直らなかった語、新しく誤った語</a></li><li><a href="#choose">どんな単語を登録するとよいか</a></li><li><a href="#steps">Texterで単語を登録する手順</a></li><li><a href="#questions">辞書登録のよくある疑問</a></li><li><a href="#conditions">測った条件</a></li><li><a href="#how">測り方</a></li><li><a href="#details">測定の詳しい値</a></li><li><a href="#limits">確かめていないこと</a></li><li><a href="#sources">録音の出典</a></li></ul></nav>
+<section class="sec" id="summary" aria-labelledby="summary-h"><h2 id="summary-h">結論</h2>
+      <p>この測定では、登録しないと誤る固有名詞と専門用語の多くが、登録ありでは正しく出ました。一方、登録していない「工学部」が、登録ありでは「光学部」と出ています。登録した語のうち、登録しなくても正しく出ていた語には、差がありませんでした。</p>
+      <div class="scroll"><table class="compare"><thead><tr><th scope="col"></th><th scope="col">登録なし</th><th scope="col">登録あり</th><th scope="col">差</th></tr></thead><tbody>
+        <tr><th scope="row">台本の17語</th><td>22/29か所（75.9%）</td><td>28/29か所（96.6%）</td><td>+20.7ポイント</td></tr>
+        <tr><th scope="row">会議などの15語</th><td>73/73か所（100.0%）</td><td>73/73か所（100.0%）</td><td>差なし</td></tr>
+        <tr><th scope="row">前に誤った3語</th><td>0/4か所（0.0%）</td><td>3/4か所（75.0%）</td><td>+75.0ポイント</td></tr>
+        <tr><th scope="row">音の近い未登録の語</th><td>9/12か所（75.0%）</td><td>8/12か所（66.7%）</td><td>−8.3ポイント</td></tr>
+      </tbody></table></div>
+      <p>数えたのは、登録した表記のとおりに出た箇所です。文章全体の正確さではありません。会議などの15語は、Texterが正しく書ける語に偏っています。前に誤った3語は、反対に誤りやすい語だけを選びました。各条件1回の測定なので、差のすべてが登録の効果とは限りません。</p></section>
+<section class="sec" id="results" aria-labelledby="results-h"><h2 id="results-h">良くなった語、直らなかった語、新しく誤った語</h2>
+      <h3>登録して良くなった語</h3>
+      <div class="scroll"><table class="compare"><thead><tr><th scope="col">実際の発言</th><th scope="col">登録なし</th><th scope="col">登録あり</th></tr></thead><tbody>
+        <tr><th scope="row">嚥下の検査</th><td>園芸の検査</td><td>嚥下の検査</td></tr>
+        <tr><th scope="row">斎賀さん</th><td>サイガさん</td><td>斎賀さん</td></tr>
+        <tr><th scope="row">長曽我部さん</th><td>長宗我部さん</td><td>長曽我部さん</td></tr>
+        <tr><th scope="row">テキスターというアプリ（4回中2回）</th><td>テキスタ、TikiStar</td><td>テキスター</td></tr>
+        <tr><th scope="row">静岡支社の視察（4回中1回）</th><td>静岡市の視察</td><td>静岡支社の視察</td></tr>
+        <tr><th scope="row">仮称でございます（2回中2回）</th><td>科省でございます</td><td>仮称でございます</td></tr>
+        <tr><th scope="row">匿名加工情報</th><td>匿名化公情報</td><td>匿名加工情報</td></tr>
+      </tbody></table></div>
+      <p>「サイガ」と「長宗我部」は読みが合っていて、書き方だけが違います。</p>
+      <h3>登録しても直らなかった語</h3>
+      <p>「精緻化」は、登録しても「正規化」のままでした。</p>
+      <h3>登録ありで新しく誤った語</h3>
+      <div class="scroll"><table class="compare"><thead><tr><th scope="col">実際の発言</th><th scope="col">登録した語</th><th scope="col">登録なし</th><th scope="col">登録あり</th></tr></thead><tbody>
+        <tr><th scope="row">工学部の出身</th><td>光学</td><td>工学部の出身</td><td>光学部の出身</td></tr>
+        <tr><th scope="row">諸情報</th><td>所掌事務</td><td>諸情報</td><td>所掌情報</td></tr>
+      </tbody></table></div>
+      <p>どちらも登録していない語で、登録した語と音が似ています。「諸情報」は、数えた語とは別に見つけた例です。1回ずつの比較なので、登録が原因とは言い切れません。</p></section>
+<section class="sec" id="choose" aria-labelledby="choose-h"><h2 id="choose-h">どんな単語を登録するとよいか</h2>
+      <p>一度文字起こしをして、実際に間違った語から登録してください。会議・説明会・講義では、登録しなくても正しく出る語を登録しても、差がありませんでした。</p>
+      <p>候補になるのは、社名、製品名、人名、部署名、業界の用語です。同じ読みで漢字が何通りもある名前も向いています。</p>
+      <p>読みが同じ語や似た語を、同じ会議で両方使うときは注意してください。この測定では、「光学」を登録した回で、「工学部」が「光学部」と出ました。</p></section>
+<section class="sec" id="steps" aria-labelledby="steps-h"><h2 id="steps-h">Texterで単語を登録する手順</h2>
+      <p>単語登録と、クラウドでのファイルの取り込みは、無料でも使えます。このページの値は有料プランで測ったもので、無料での正しさは測っていません。</p>
+      <ol class="steps">
+        <li><h3>単語登録の画面を開く</h3><p>「設定」→「音声入力と文字起こし」→「単語登録（専門用語など）」の順に開きます。</p></li>
+        <li><h3>表記と読みを入力する</h3><p>「追加」を押し、表記と読みを半角スペースで区切って入力します（例：嚥下 えんげ）。日本語のキーボードでは空白が全角になる場合があります。全角では登録できないので、英字のキーボードに切り替えて空白を入れてください。</p></li>
+        <li><h3>「追加」を押す</h3><p>一覧に単語が出れば登録できています。表記と読みを合わせて、1件100文字までです。</p><figure class="shot"><a href="/assets/research/dictionary/registered-words.webp"><img src="/assets/research/dictionary/registered-words.webp" alt="Texterの単語登録の画面。「テキスター てきすたー」「静岡支社 しずおかししゃ」など、表記と読みを並べた語が一覧に出ている" width="640" height="696" loading="lazy" decoding="async"></a><figcaption>この測定で登録した語の一覧</figcaption></figure></li>
+        <li><h3>録音を文字にして確かめる</h3><p>「設定」→「ファイルをインポート」→「ファイルの文字起こし方法」で「クラウドで文字起こし」を選び、音声ファイルを取り込みます。登録の前に文字にした録音と同じファイルをもう一度取り込むと、違いを比べられます。このページの結果は、この方法だけの値です。音声は、処理のために外部へ送られます。</p></li>
+      </ol>
+      <p>登録しただけでは、前に作ったノートの文字は変わりません。</p></section><aside class="cta inline" aria-label="アプリで試す"><div class="row"><a class="btn btn-solid" href="https://apps.apple.com/jp/app/id1482592304?pt=489812&amp;ct=research-dictionary-after-steps&amp;mt=8" target="_blank" rel="noopener noreferrer" data-cta="research-dictionary-after-steps" data-store="app_store">Texterで単語を登録して試す（App Store）</a></div></aside>
+<section class="sec" id="questions" aria-labelledby="questions-h"><h2 id="questions-h">辞書登録のよくある疑問</h2>
+      <h3>登録すれば、必ずその表記になりますか</h3>
+      <p>必ずではありません。この測定では「精緻化」が、登録しても「正規化」になりました。大事な名前や用語は、文字起こしの後に音声を聞いて確かめてください。</p>
+      <h3>似た音の単語まで変わりませんか</h3>
+      <p>変わる場合があります。読みが同じ語や似た語で、登録していない語が正しく出た箇所は、登録なしで12か所中9か所、登録ありで8か所でした。</p>
+      <h3>辞書登録と、後からの置換は何が違いますか</h3>
+      <p>この測定で使った「クラウドで文字起こし」の取り込みでは、登録した語が、これから文字にする録音に使われます。置換は、文字になった後の本文を書き換えます。何度も出る間違いは登録し、1つのノートだけの間違いは本文を直してください。</p>
+      <h3>登録は多いほどよいですか</h3>
+      <p>この測定では、語の数を変えた比較をしていません。使わない語が似た音の語に影響する可能性もあるので、間違いが出た語から登録してください。</p></section>
+<section class="sec" id="conditions" aria-labelledby="conditions-h"><h2 id="conditions-h">測った条件</h2>
+      <dl class="facts">
+        <dt>端末</dt><dd>iPhone 17 Pro（iOS 27.0）</dd>
+        <dt>アプリ</dt><dd>Texter 2.11.88（App Storeの配信版）。有料プランの状態で測った</dd>
+        <dt>設定</dt><dd>「ファイルの文字起こし方法」は「クラウドで文字起こし」、言語は自動検出、「無音を自動削除」・話者識別・翻訳はオフ。両方の条件で同じ。「AI文字起こし整形」は録音の保存のときに使う機能で、ファイルの取り込みには使われない</dd>
+        <dt>録音</dt><dd>日本語の9本。台本の読み上げ6本（各29〜45秒、3種類の台本、話者は1人）と、官公庁が公開している会議・説明会・講義の音声3本（各約5分）</dd>
+        <dt>登録した語</dt><dd>35語を一度に登録した。登録なしの条件では、登録を0件にした</dd>
+        <dt>回数</dt><dd>録音ごとに、登録なし1回・登録あり1回</dd>
+        <dt>測った日</dt><dd>2026年12月22日</dd>
+        <dt>測った人</dt><dd>Texter運営</dd>
+      </dl></section>
+<section class="sec" id="how" aria-labelledby="how-h"><h2 id="how-h">測り方</h2>
+      <p>同じ音声ファイルを、登録なしと登録ありで取り込みました。アプリは自動操作の道具で動かし、どちらの条件を先に測るかは録音ごとに分けています。登録する語と採点の規則は、測る前に決めて記録しました。</p>
+      <p>台本の読み上げの正解は、台本の文です。読み上げた本人が6本を聞き直し、数えた41か所がすべて台本の語の発音どおりだと確かめました。この人はTexter運営の者で、結果の一部を先に見ています。4本は同じ台本を別の環境で読んだ録音なので、29か所は別々の29語ではありません。</p>
+      <p>会議・説明会・講義の正解は、<a href="/research/iphone-voice-memos-vs-texter-accuracy/">ボイスメモとTexterを比べた測定</a>と同じものです。主にTexterの「クラウドで文字起こし」と同じ系統の認識の結果を下書きにして、機械では決められなかった箇所を中心に、人が元の音声を聞いて確かめたものです。「仮称」「匿名加工情報」「精緻化」「諸情報」の5か所は、今回あらためて音声を聞いて確かめています。下書きの作り方から、Texterが正しく書ける語が選ばれやすくなっています。登録した15語は、この文から、多く出る複合語などを機械で選びました。</p>
+      <p>採点では、語を話した箇所ごとに、その位置に出た文字を見ました。登録した表記のとおりに出たときだけを正しいと数えています。語の前後に余分な文字が付いたときも、誤りに数えます。「タッチセンサー」の1か所は、直前の「えー」が付いて「えータッチセンサー」と出たため、両方の条件で誤りにしました。新しく誤った「諸情報」は、採点の後に両方の本文を見比べて見つけました。</p>
+      <p>取り込んだのは24回で、載せたのは18回の結果です。除いた6回は、始める前の試し1回、別の1語が登録されたままだった3回、道具が会議の代わりに別の録音を選んだ2回です。24回すべてに同じ規則を当て、条件がそろった最初の結果を選びました。</p></section>
+<section class="sec" id="details" aria-labelledby="details-h"><h2 id="details-h">測定の詳しい値</h2>
+      <p>登録した35語のうち、良くなった語は7、変わらなかった語は28、悪くなった語は0です。変わらなかった語のうち26語は、登録しなくても全部正しく出ていました。台本で良くなった6か所は、5語から出ています。</p>
+      <h3>音の近い、登録していない語</h3>
+      <p>台本に、登録した語と読みが同じ語や似ている語を入れて、登録せずに読みました。「登録なし」「登録あり」は、正しく出た箇所の数です。</p>
+      <div class="scroll"><table class="compare"><thead><tr><th scope="col">登録した語</th><th scope="col">話した別の語</th><th scope="col">読み</th><th scope="col">箇所</th><th scope="col">登録なし</th><th scope="col">登録あり</th></tr></thead><tbody>
+        <tr><th scope="row">加藤</th><td>佐藤</td><td>似ている</td><td>5</td><td>5</td><td>5</td></tr>
+        <tr><th scope="row">美容院</th><td>病院</td><td>似ている</td><td>2</td><td>2</td><td>2</td></tr>
+        <tr><th scope="row">斎賀</th><td>佐賀</td><td>似ている</td><td>1</td><td>1</td><td>1</td></tr>
+        <tr><th scope="row">恵庭</th><td>恵那</td><td>似ている</td><td>1</td><td>0</td><td>0</td></tr>
+        <tr><th scope="row">校正</th><td>構成</td><td>同じ</td><td>1</td><td>0</td><td>0</td></tr>
+        <tr><th scope="row">光学</th><td>工学</td><td>同じ</td><td>1</td><td>1</td><td>0</td></tr>
+        <tr><th scope="row">与信</th><td>予診</td><td>同じ</td><td>1</td><td>0</td><td>0</td></tr>
+      </tbody></table></div>
+      <p>登録ありで新しく誤ったのは「工学」の1か所です。「恵那」「構成」「予診」は、どちらの条件でも誤りました。言っていないのに登録した語が出た件数は、登録なし2件、登録あり3件です。「構成」が登録した「校正」と出たような誤りで、この表の誤りと同じ箇所を数えています。</p>
+      <h3>全部の語の値</h3>
+      <p>区分は、結論の表の行と同じ分け方です。「登録なし」「登録あり」は、正しく出た箇所の数です。スマートフォンでは、表を横に動かすと右の列が見えます。</p>
+      <div class="scroll"><table class="compare" id="trials" style="white-space:nowrap"><thead><tr><th scope="col">語</th><th scope="col">区分</th><th scope="col">箇所</th><th scope="col">登録なし</th><th scope="col">登録あり</th><th scope="col">結果</th><th scope="col">誤り（登録なし）</th><th scope="col">誤り（登録あり）</th></tr></thead><tbody>
+        <tr><th scope="row">テキスター</th><td>台本</td><td>4</td><td>2</td><td>4</td><td>改善</td><td>テキスタ・TikiStar</td><td></td></tr>
+        <tr><th scope="row">佐々木</th><td>台本</td><td>4</td><td>4</td><td>4</td><td>同じ</td><td></td><td></td></tr>
+        <tr><th scope="row">タッチセンサー</th><td>台本</td><td>4</td><td>3</td><td>3</td><td>同じ</td><td>えータッチセンサー</td><td>えータッチセンサー</td></tr>
+        <tr><th scope="row">静岡支社</th><td>台本</td><td>4</td><td>3</td><td>4</td><td>改善</td><td>静岡市</td><td></td></tr>
+        <tr><th scope="row">加藤</th><td>台本</td><td>1</td><td>1</td><td>1</td><td>同じ</td><td></td><td></td></tr>
+        <tr><th scope="row">美容院</th><td>台本</td><td>1</td><td>1</td><td>1</td><td>同じ</td><td></td><td></td></tr>
+        <tr><th scope="row">水戸</th><td>台本</td><td>1</td><td>1</td><td>1</td><td>同じ</td><td></td><td></td></tr>
+        <tr><th scope="row">ミナトリア</th><td>台本</td><td>1</td><td>1</td><td>1</td><td>同じ</td><td></td><td></td></tr>
+        <tr><th scope="row">斎賀</th><td>台本</td><td>1</td><td>0</td><td>1</td><td>改善</td><td>サイガ</td><td></td></tr>
+        <tr><th scope="row">長曽我部</th><td>台本</td><td>1</td><td>0</td><td>1</td><td>改善</td><td>長宗我部</td><td></td></tr>
+        <tr><th scope="row">ソラノート</th><td>台本</td><td>1</td><td>1</td><td>1</td><td>同じ</td><td></td><td></td></tr>
+        <tr><th scope="row">恵庭</th><td>台本</td><td>1</td><td>1</td><td>1</td><td>同じ</td><td></td><td></td></tr>
+        <tr><th scope="row">校正</th><td>台本</td><td>1</td><td>1</td><td>1</td><td>同じ</td><td></td><td></td></tr>
+        <tr><th scope="row">光学</th><td>台本</td><td>1</td><td>1</td><td>1</td><td>同じ</td><td></td><td></td></tr>
+        <tr><th scope="row">嚥下</th><td>台本</td><td>1</td><td>0</td><td>1</td><td>改善</td><td>園芸</td><td></td></tr>
+        <tr><th scope="row">与信</th><td>台本</td><td>1</td><td>1</td><td>1</td><td>同じ</td><td></td><td></td></tr>
+        <tr><th scope="row">橋梁点検</th><td>台本</td><td>1</td><td>1</td><td>1</td><td>同じ</td><td></td><td></td></tr>
+        <tr><th scope="row">調査審議</th><td>会議など</td><td>14</td><td>14</td><td>14</td><td>同じ</td><td></td><td></td></tr>
+        <tr><th scope="row">所掌事務</th><td>会議など</td><td>4</td><td>4</td><td>4</td><td>同じ</td><td></td><td></td></tr>
+        <tr><th scope="row">運営規則</th><td>会議など</td><td>2</td><td>2</td><td>2</td><td>同じ</td><td></td><td></td></tr>
+        <tr><th scope="row">他子ども</th><td>会議など</td><td>3</td><td>3</td><td>3</td><td>同じ</td><td></td><td></td></tr>
+        <tr><th scope="row">科学技術部会</th><td>会議など</td><td>2</td><td>2</td><td>2</td><td>同じ</td><td></td><td></td></tr>
+        <tr><th scope="row">個人情報保護法</th><td>会議など</td><td>9</td><td>9</td><td>9</td><td>同じ</td><td></td><td></td></tr>
+        <tr><th scope="row">個人情報等</th><td>会議など</td><td>3</td><td>3</td><td>3</td><td>同じ</td><td></td><td></td></tr>
+        <tr><th scope="row">基本原則</th><td>会議など</td><td>3</td><td>3</td><td>3</td><td>同じ</td><td></td><td></td></tr>
+        <tr><th scope="row">民間規律</th><td>会議など</td><td>3</td><td>3</td><td>3</td><td>同じ</td><td></td><td></td></tr>
+        <tr><th scope="row">民間部門</th><td>会議など</td><td>3</td><td>3</td><td>3</td><td>同じ</td><td></td><td></td></tr>
+        <tr><th scope="row">採択団体</th><td>会議など</td><td>9</td><td>9</td><td>9</td><td>同じ</td><td></td><td></td></tr>
+        <tr><th scope="row">実証環境</th><td>会議など</td><td>7</td><td>7</td><td>7</td><td>同じ</td><td></td><td></td></tr>
+        <tr><th scope="row">実証事業計画書</th><td>会議など</td><td>5</td><td>5</td><td>5</td><td>同じ</td><td></td><td></td></tr>
+        <tr><th scope="row">協力事業者</th><td>会議など</td><td>3</td><td>3</td><td>3</td><td>同じ</td><td></td><td></td></tr>
+        <tr><th scope="row">検証受託事業者</th><td>会議など</td><td>3</td><td>3</td><td>3</td><td>同じ</td><td></td><td></td></tr>
+        <tr><th scope="row">仮称</th><td>前に誤った語</td><td>2</td><td>0</td><td>2</td><td>改善</td><td>科省</td><td></td></tr>
+        <tr><th scope="row">匿名加工情報</th><td>前に誤った語</td><td>1</td><td>0</td><td>1</td><td>改善</td><td>匿名化公情報</td><td></td></tr>
+        <tr><th scope="row">精緻化</th><td>前に誤った語</td><td>1</td><td>0</td><td>0</td><td>同じ</td><td>正規化</td><td>正規化</td></tr>
+        <tr><th scope="row">佐藤</th><td>登録していない語</td><td>5</td><td>5</td><td>5</td><td>同じ</td><td></td><td></td></tr>
+        <tr><th scope="row">病院</th><td>登録していない語</td><td>2</td><td>2</td><td>2</td><td>同じ</td><td></td><td></td></tr>
+        <tr><th scope="row">佐賀</th><td>登録していない語</td><td>1</td><td>1</td><td>1</td><td>同じ</td><td></td><td></td></tr>
+        <tr><th scope="row">恵那</th><td>登録していない語</td><td>1</td><td>0</td><td>0</td><td>同じ</td><td>恵南</td><td>恵南</td></tr>
+        <tr><th scope="row">構成</th><td>登録していない語</td><td>1</td><td>0</td><td>0</td><td>同じ</td><td>校正</td><td>校正</td></tr>
+        <tr><th scope="row">工学</th><td>登録していない語</td><td>1</td><td>1</td><td>0</td><td>悪化</td><td></td><td>光学</td></tr>
+        <tr><th scope="row">予診</th><td>登録していない語</td><td>1</td><td>0</td><td>0</td><td>同じ</td><td>与信</td><td>与信</td></tr>
+      </tbody></table></div>
+      <p>同じ値を<a href="/research/iphone-transcription-dictionary-test/results.csv" download>CSVファイル</a>でも公開しています。</p>
+      <h3>録音ごとの値と、文章全体の誤り</h3>
+      <p>文字の誤りの率は、台本の読み上げで登録なし5.0%（57/1,151字）、登録あり3.6%（41/1,151字）でした。会議・説明会・講義では登録なし2.6%（124/4,820字）、登録あり2.5%（121/4,820字）で、ほとんど変わりません。書き方の違いと「えー」などのつなぎの言葉も、誤りに数えた値です。「登録した語」の列には、前の測定で間違えた3語も入っています。スマートフォンでは、表を横に動かすと右の列が見えます。</p>
+      <div class="scroll"><table class="compare"><thead><tr><th scope="col">録音</th><th scope="col">登録した語：なし</th><th scope="col">登録した語：あり</th><th scope="col">文字の誤り：なし</th><th scope="col">文字の誤り：あり</th></tr></thead><tbody>
+        <tr><th scope="row">台本1（静かな場所・A）</th><td>3/4</td><td>4/4</td><td>6字（3.0%）</td><td>5字（2.5%）</td></tr>
+        <tr><th scope="row">台本1（雑音のある場所）</th><td>4/4</td><td>4/4</td><td>5字（2.5%）</td><td>5字（2.5%）</td></tr>
+        <tr><th scope="row">台本2</th><td>3/3</td><td>3/3</td><td>11字（6.1%）</td><td>11字（6.1%）</td></tr>
+        <tr><th scope="row">台本3</th><td>7/10</td><td>10/10</td><td>14字（8.8%）</td><td>9字（5.7%）</td></tr>
+        <tr><th scope="row">台本1（静かな場所・B）</th><td>3/4</td><td>3/4</td><td>7字（3.4%）</td><td>7字（3.4%）</td></tr>
+        <tr><th scope="row">台本1（雑音のある場所・Bluetoothのマイク）</th><td>2/4</td><td>4/4</td><td>14字（6.9%）</td><td>4字（2.0%）</td></tr>
+        <tr><th scope="row">会議</th><td>24/26</td><td>26/26</td><td>32字（2.0%）</td><td>32字（2.0%）</td></tr>
+        <tr><th scope="row">講義</th><td>22/24</td><td>23/24</td><td>27字（1.9%）</td><td>23字（1.6%）</td></tr>
+        <tr><th scope="row">説明会</th><td>27/27</td><td>27/27</td><td>65字（3.7%）</td><td>66字（3.8%）</td></tr>
+      </tbody></table></div></section>
+<section class="sec" id="limits" aria-labelledby="limits-h"><h2 id="limits-h">確かめていないこと</h2>
+      <ul>
+        <li>同じ条件で何度も測ったときのばらつき。登録の効果と偶然の揺れは、1か所ずつでは分けられない。準備で別の1語だけを登録して測った回では、「静岡支社」が正しく出なかった録音がほかに1本あった。誤って2回取り込んだ録音では、登録なし・ありとも、語の結果は1回目と同じだった</li>
+        <li>台本の発音の、読み上げた本人以外による確認</li>
+        <li>ほかの機種、ほかのiOS、ほかのアプリの版</li>
+        <li>「この端末を優先」での取り込みと、録音しながらの文字起こしでの効果</li>
+        <li>無料プランで測ったときの正しさ、日本語以外の言語</li>
+        <li>登録する語の数を変えたときの違い</li>
+        <li>ほかの話者による台本の読み上げ、方言</li>
+      </ul>
+      <p>アプリの版や、サーバーから配る設定によって、結果が変わる場合があります。</p></section>
+<section class="sec" id="sources" aria-labelledby="sources-h"><h2 id="sources-h">録音の出典</h2>
+      <p>会議・説明会・講義には、次の動画の音声を使いました。どれも<a href="https://www.digital.go.jp/resources/open_data/public_data_license_v1.0" target="_blank" rel="noopener noreferrer">公共データ利用規約（第1.0版）</a>に基づいて利用しています。Texter運営が、各動画から5分を切り出しました。音声と文字起こしの全文は公開していません。</p>
+      <ul>
+        <li>こども家庭庁「<a href="https://www.youtube.com/watch?v=iOibzrpiMT8" target="_blank" rel="noopener noreferrer">こども家庭審議会（第１回）</a>」（会議）</li>
+        <li>こども家庭庁「<a href="https://www.youtube.com/watch?v=g_4iQUWcSa0" target="_blank" rel="noopener noreferrer">こども・子育て分野における生成AI利用実証団体の公募説明会</a>」（説明会）</li>
+        <li>個人情報保護委員会「<a href="https://www.youtube.com/watch?v=8i1DH_5xdWo" target="_blank" rel="noopener noreferrer">個人情報保護法の概要_行政機関等向け</a>」（講義）</li>
+      </ul>
+      <p>台本の読み上げは、Texter運営が作った架空の文章です。</p></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Texterで試す</h2><p>Texterは、録音や音声ファイルから文字起こし、要約、やることの抽出までを行うアプリです。手元の録音を1本文字にして、間違った社名や用語を登録してください。この手順はiPhone版のものです。無料で始められます。iPhone版の無料版では、手元の録音を取り込むと、目安として音声60分以上を文字にできます（この枠は、毎月は戻りません）。その場で録音しながらの文字起こしは1回3分、1日15分まで、要約は1日3回までです。処理の前に広告が表示される場合があります。条件は<a href="/pricing/">料金と利用条件</a>で確認できます。</p><div class="row"><a class="btn btn-solid" href="https://apps.apple.com/jp/app/id1482592304?pt=489812&amp;ct=research-dictionary-end&amp;mt=8" target="_blank" rel="noopener noreferrer" data-cta="research-dictionary-end" data-store="app_store">Texterで単語を登録して試す（App Store）</a></div></section>
+</main>
+<footer><div class="wrap">
+  <ul><li><a href="/">ホーム</a></li><li><a href="/guides/">活用ガイド</a></li><li><a href="/pricing/">料金と利用条件</a></li><li><a href="/faq/">よくある質問</a></li><li><a href="/terms-of-service/">利用規約</a></li><li><a href="/privacy-policy/">プライバシーポリシー</a></li><li><a href="/legal-notice/">特定商取引法に基づく表記</a></li></ul>
+  <p>© 2026 Texter app - Kyoto, Japan.</p>
+</div></footer>
+<script>
+(function(){
+  var send=function(name,el){if(window.gtag)gtag('event',name,{location:el.dataset.cta,store:el.dataset.store});};
+  var links=document.querySelectorAll('a[data-cta]');
+  links.forEach(function(a){
+    a.addEventListener('click',function(){send(a.dataset.store==='google_play'?'google_play_click':'app_store_click',a);});
+    if(!('IntersectionObserver' in window))return;
+    var seen=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){send('guide_cta_view',a);seen.disconnect();}});},{threshold:.5});
+    seen.observe(a);
+  });
+})();
+</script>
+</body>
+</html>

@@ -383,6 +383,7 @@ if (process.argv.includes('--self-test')) {
     ['research CSV disagrees with the page', 'research/iphone-offline-transcription-test/results.csv', (s) => s.replace(',89,', ',99,')],
     ['comparison CSV disagrees with the page', 'research/iphone-voice-memos-vs-texter-accuracy/results.csv', (s) => s.replace(',138,', ',139,')],
     ['comparison breakdown disagrees with the CSV', 'research/iphone-voice-memos-vs-texter-accuracy/results.csv', (s) => s.replace(',10,202,52', ',10,203,52')],
+    ['dictionary CSV disagrees with the page', 'research/iphone-transcription-dictionary-test/results.csv', (s) => s.replace(',4,2,4,', ',4,3,4,')],
     ['research page loses its CSV link', 'research/iphone-offline-transcription-test/index.html', (s) => s.replace('href="/research/iphone-offline-transcription-test/results.csv"', 'href="/x.csv"')],
     ['guide listing drops the research page', 'guides/index.html', (s) => s.replace('href="/research/iphone-offline-transcription-test/"', 'href="/research/x/"')],
     ['sitemap drops the research page', 'sitemap.xml', (s) => s.replace('https://texter.work/research/iphone-offline-transcription-test/<', 'https://texter.work/research/x/<')],

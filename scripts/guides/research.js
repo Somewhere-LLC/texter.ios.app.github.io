@@ -245,7 +245,7 @@ const voiceMemosCompare = {
   slug: 'iphone-voice-memos-vs-texter-accuracy',
   base: 'research',
   published: '2026-12-21',
-  modified: '2026-12-21',
+  modified: '2026-12-22',
   verified: '2026-12-21',
   metaLabel: '公開日',
   metaDate: '2026-12-21',
@@ -283,7 +283,8 @@ const voiceMemosCompare = {
       <p>誤りの箇所を、次の順で1つの種類に分けました。抜けだけの箇所、余分だけの箇所、数字か否定の前後2字以内にある誤り、専門用語・固有名詞に重なる誤り、前後を含めて読みが同じになる誤り、その他の置き換えです。「専門用語・固有名詞」は、正解の文から形態素解析で機械的に取った語（固有名詞と、名詞が2つ以上続く4字以上の語）に重なる誤りです。一般的な複合語も入るので、実際の専門用語だけを数えた値ではありません。</p>${cmpCatTable}
       <p>「数字・否定の近く」「読みが同じ別の字」「専門用語・固有名詞」には、両方のアプリとも、「子ども」と「子供」、「丸1」と「マル1」、「当たり」と「あたり」のような書き方の違いが入っています。「数字・否定の近く」のうち、誤った部分そのものに数字か否定の字があったのは、ボイスメモが${CMP_BD_TOTAL.vm.cats[2][0]}か所のうち${CMP_NUM_CORE.vm}か所（うち${CMP_NUM_CORE.vmNotation}か所は「1」と「一」のような書き方の違い）、Texterが${CMP_BD_TOTAL.tx.cats[2][0]}か所のうち${CMP_NUM_CORE.tx}か所でした。Texterの誤り${CMP_BD_TOTAL.tx.runs}か所のうち${CMP_BD_TOTAL.common}か所は、ボイスメモも同じ箇所を誤っていました。</p>${cmpExampleTable ? `
       <h3>誤りの例</h3>
-      <p>原音を聞いて、実際の発言を確かめた例だけを載せました。Texterが誤った例も入れています。抜き書きからは読点と空白を除きました。種類は上の表と同じ分け方で、意味が変わるかどうかの説明は、この例にだけ添えています。</p>${cmpExampleTable}` : ''}` },
+      <p>原音を聞いて、実際の発言を確かめた例だけを載せました。Texterが誤った例も入れています。抜き書きからは読点と空白を除きました。種類は上の表と同じ分け方で、意味が変わるかどうかの説明は、この例にだけ添えています。</p>${cmpExampleTable}
+      <p>別の測定では、「匿名加工情報」「仮称」が、単語の登録なしでは誤り、登録ありで正しく出ました。「精緻化」は直りませんでした。結果は<a href="/research/iphone-transcription-dictionary-test/">辞書登録の効果の実測</a>に載せています。</p>` : ''}` },
     { id: 'steps', cta: 'after-steps', title: 'ボイスメモの録音をTexterで文字にする手順', html: `
       <ol class="steps">
         <li><h3>Texterで文字起こしの方法を選ぶ</h3><p>「設定」→「ファイルをインポート」→「ファイルの文字起こし方法」で「クラウドで文字起こし」を選びます。この測定はこの方法で行いました。</p></li>
@@ -332,4 +333,209 @@ const voiceMemosCompare = {
   ctaBody: 'Texterは、録音や音声ファイルから文字起こし、要約、やることの抽出までを行うアプリです。この手順はiPhone版のものです。',
 };
 
-module.exports = { research: [offlineTest, voiceMemosCompare] };
+// Word registration on/off, measured on 2026-12-22. DICT_WORDS and DICT_TOTAL come from the scored transcripts; counts are places where the word was spoken.
+const DICT_WORDS = [
+  {"kind": "台本", "term": "テキスター", "n": 4, "off": 2, "on": 4, "offSpell": 0, "onSpell": 0, "offBad": "テキスタ・TikiStar", "onBad": ""},
+  {"kind": "台本", "term": "佐々木", "n": 4, "off": 4, "on": 4, "offSpell": 0, "onSpell": 0, "offBad": "", "onBad": ""},
+  {"kind": "台本", "term": "タッチセンサー", "n": 4, "off": 3, "on": 3, "offSpell": 0, "onSpell": 0, "offBad": "えータッチセンサー", "onBad": "えータッチセンサー"},
+  {"kind": "台本", "term": "静岡支社", "n": 4, "off": 3, "on": 4, "offSpell": 0, "onSpell": 0, "offBad": "静岡市", "onBad": ""},
+  {"kind": "台本", "term": "加藤", "n": 1, "off": 1, "on": 1, "offSpell": 0, "onSpell": 0, "offBad": "", "onBad": ""},
+  {"kind": "台本", "term": "美容院", "n": 1, "off": 1, "on": 1, "offSpell": 0, "onSpell": 0, "offBad": "", "onBad": ""},
+  {"kind": "台本", "term": "水戸", "n": 1, "off": 1, "on": 1, "offSpell": 0, "onSpell": 0, "offBad": "", "onBad": ""},
+  {"kind": "台本", "term": "ミナトリア", "n": 1, "off": 1, "on": 1, "offSpell": 0, "onSpell": 0, "offBad": "", "onBad": ""},
+  {"kind": "台本", "term": "斎賀", "n": 1, "off": 0, "on": 1, "offSpell": 0, "onSpell": 0, "offBad": "サイガ", "onBad": ""},
+  {"kind": "台本", "term": "長曽我部", "n": 1, "off": 0, "on": 1, "offSpell": 1, "onSpell": 0, "offBad": "長宗我部", "onBad": ""},
+  {"kind": "台本", "term": "ソラノート", "n": 1, "off": 1, "on": 1, "offSpell": 0, "onSpell": 0, "offBad": "", "onBad": ""},
+  {"kind": "台本", "term": "恵庭", "n": 1, "off": 1, "on": 1, "offSpell": 0, "onSpell": 0, "offBad": "", "onBad": ""},
+  {"kind": "台本", "term": "校正", "n": 1, "off": 1, "on": 1, "offSpell": 0, "onSpell": 0, "offBad": "", "onBad": ""},
+  {"kind": "台本", "term": "光学", "n": 1, "off": 1, "on": 1, "offSpell": 0, "onSpell": 0, "offBad": "", "onBad": ""},
+  {"kind": "台本", "term": "嚥下", "n": 1, "off": 0, "on": 1, "offSpell": 0, "onSpell": 0, "offBad": "園芸", "onBad": ""},
+  {"kind": "台本", "term": "与信", "n": 1, "off": 1, "on": 1, "offSpell": 0, "onSpell": 0, "offBad": "", "onBad": ""},
+  {"kind": "台本", "term": "橋梁点検", "n": 1, "off": 1, "on": 1, "offSpell": 0, "onSpell": 0, "offBad": "", "onBad": ""},
+  {"kind": "会議など", "term": "調査審議", "n": 14, "off": 14, "on": 14, "offSpell": 0, "onSpell": 0, "offBad": "", "onBad": ""},
+  {"kind": "会議など", "term": "所掌事務", "n": 4, "off": 4, "on": 4, "offSpell": 0, "onSpell": 0, "offBad": "", "onBad": ""},
+  {"kind": "会議など", "term": "運営規則", "n": 2, "off": 2, "on": 2, "offSpell": 0, "onSpell": 0, "offBad": "", "onBad": ""},
+  {"kind": "会議など", "term": "他子ども", "n": 3, "off": 3, "on": 3, "offSpell": 0, "onSpell": 0, "offBad": "", "onBad": ""},
+  {"kind": "会議など", "term": "科学技術部会", "n": 2, "off": 2, "on": 2, "offSpell": 0, "onSpell": 0, "offBad": "", "onBad": ""},
+  {"kind": "会議など", "term": "個人情報保護法", "n": 9, "off": 9, "on": 9, "offSpell": 0, "onSpell": 0, "offBad": "", "onBad": ""},
+  {"kind": "会議など", "term": "個人情報等", "n": 3, "off": 3, "on": 3, "offSpell": 0, "onSpell": 0, "offBad": "", "onBad": ""},
+  {"kind": "会議など", "term": "基本原則", "n": 3, "off": 3, "on": 3, "offSpell": 0, "onSpell": 0, "offBad": "", "onBad": ""},
+  {"kind": "会議など", "term": "民間規律", "n": 3, "off": 3, "on": 3, "offSpell": 0, "onSpell": 0, "offBad": "", "onBad": ""},
+  {"kind": "会議など", "term": "民間部門", "n": 3, "off": 3, "on": 3, "offSpell": 0, "onSpell": 0, "offBad": "", "onBad": ""},
+  {"kind": "会議など", "term": "採択団体", "n": 9, "off": 9, "on": 9, "offSpell": 0, "onSpell": 0, "offBad": "", "onBad": ""},
+  {"kind": "会議など", "term": "実証環境", "n": 7, "off": 7, "on": 7, "offSpell": 0, "onSpell": 0, "offBad": "", "onBad": ""},
+  {"kind": "会議など", "term": "実証事業計画書", "n": 5, "off": 5, "on": 5, "offSpell": 0, "onSpell": 0, "offBad": "", "onBad": ""},
+  {"kind": "会議など", "term": "協力事業者", "n": 3, "off": 3, "on": 3, "offSpell": 0, "onSpell": 0, "offBad": "", "onBad": ""},
+  {"kind": "会議など", "term": "検証受託事業者", "n": 3, "off": 3, "on": 3, "offSpell": 0, "onSpell": 0, "offBad": "", "onBad": ""},
+  {"kind": "前に誤った語", "term": "仮称", "n": 2, "off": 0, "on": 2, "offSpell": 0, "onSpell": 0, "offBad": "科省", "onBad": ""},
+  {"kind": "前に誤った語", "term": "匿名加工情報", "n": 1, "off": 0, "on": 1, "offSpell": 0, "onSpell": 0, "offBad": "匿名化公情報", "onBad": ""},
+  {"kind": "前に誤った語", "term": "精緻化", "n": 1, "off": 0, "on": 0, "offSpell": 0, "onSpell": 0, "offBad": "正規化", "onBad": "正規化"},
+  {"kind": "登録していない語", "term": "佐藤", "n": 5, "off": 5, "on": 5, "offSpell": 0, "onSpell": 0, "offBad": "", "onBad": ""},
+  {"kind": "登録していない語", "term": "病院", "n": 2, "off": 2, "on": 2, "offSpell": 0, "onSpell": 0, "offBad": "", "onBad": ""},
+  {"kind": "登録していない語", "term": "佐賀", "n": 1, "off": 1, "on": 1, "offSpell": 0, "onSpell": 0, "offBad": "", "onBad": ""},
+  {"kind": "登録していない語", "term": "恵那", "n": 1, "off": 0, "on": 0, "offSpell": 0, "onSpell": 0, "offBad": "恵南", "onBad": "恵南"},
+  {"kind": "登録していない語", "term": "構成", "n": 1, "off": 0, "on": 0, "offSpell": 0, "onSpell": 0, "offBad": "校正", "onBad": "校正"},
+  {"kind": "登録していない語", "term": "工学", "n": 1, "off": 1, "on": 0, "offSpell": 0, "onSpell": 0, "offBad": "", "onBad": "光学"},
+  {"kind": "登録していない語", "term": "予診", "n": 1, "off": 0, "on": 0, "offSpell": 0, "onSpell": 0, "offBad": "与信", "onBad": "与信"},
+];
+const DICT_TOTAL = {"unsaid": {"script": {"off": ["校正", "与信"], "on": ["校正", "光学", "与信"]}, "natural": {"off": [], "on": []}}, "err": {"script": {"off": [57, 1151], "on": [41, 1151]}, "natural": {"off": [124, 4820], "on": [121, 4820]}}, "rec": [{"name": "台本1（静かな場所・A）", "n": 4, "off": 3, "on": 4, "offErr": 6, "onErr": 5, "chars": 203}, {"name": "台本1（雑音のある場所）", "n": 4, "off": 4, "on": 4, "offErr": 5, "onErr": 5, "chars": 203}, {"name": "台本2", "n": 3, "off": 3, "on": 3, "offErr": 11, "onErr": 11, "chars": 180}, {"name": "台本3", "n": 10, "off": 7, "on": 10, "offErr": 14, "onErr": 9, "chars": 159}, {"name": "台本1（静かな場所・B）", "n": 4, "off": 3, "on": 3, "offErr": 7, "onErr": 7, "chars": 203}, {"name": "台本1（雑音のある場所・Bluetoothのマイク）", "n": 4, "off": 2, "on": 4, "offErr": 14, "onErr": 4, "chars": 203}, {"name": "会議", "n": 26, "off": 24, "on": 26, "offErr": 32, "onErr": 32, "chars": 1629}, {"name": "講義", "n": 24, "off": 22, "on": 23, "offErr": 27, "onErr": 23, "chars": 1453}, {"name": "説明会", "n": 27, "off": 27, "on": 27, "offErr": 65, "onErr": 66, "chars": 1738}]};
+const DICT_SETUP = { device: 'iPhone 17 Pro', ios: '27.0', app: '2.11.88' };
+const dictKind = (k) => DICT_WORDS.filter((w) => w.kind === k);
+const dictSum = (k, f) => dictKind(k).reduce((a, w) => a + w[f], 0);
+const dictRate = (k, c) => `${dictSum(k, c)}/${dictSum(k, 'n')}か所（${pct(dictSum(k, c), dictSum(k, 'n'))}）`;
+const dictPt = (k) => { const d = (dictSum(k, 'on') - dictSum(k, 'off')) / dictSum(k, 'n') * 100; return Math.abs(d) < 0.05 ? '差なし' : `${d > 0 ? '+' : '−'}${Math.abs(d).toFixed(1)}ポイント`; };
+const dictUp = DICT_WORDS.filter((w) => w.kind !== '登録していない語' && w.on > w.off);
+const dictDown = DICT_WORDS.filter((w) => w.kind !== '登録していない語' && w.on < w.off);
+const dictRegistered = DICT_WORDS.filter((w) => w.kind !== '登録していない語');
+const dictSame = dictRegistered.length - dictUp.length - dictDown.length;
+const dictFull = dictRegistered.filter((w) => w.off === w.n && w.on === w.n).length;
+const dictErr = (g, c) => { const [e, n] = DICT_TOTAL.err[g][c]; return `${pct(e, n)}（${num(e)}/${num(n)}字）`; };
+const dictUnsaid = (c) => DICT_TOTAL.unsaid.script[c].length + DICT_TOTAL.unsaid.natural[c].length;
+const dictCsvPath = '/research/iphone-transcription-dictionary-test/results.csv';
+for (const w of DICT_WORDS) if (/[,<\n]/.test(Object.values(w).join(''))) throw new Error(`research: bad CSV field in ${w.term}`);
+const dictResult = (w) => (w.on > w.off ? '改善' : w.on < w.off ? '悪化' : '同じ');
+const dictCsv = '\uFEFF' + ['語,区分,話した箇所,登録なしで正しい,登録ありで正しい,結果,登録なしで書き方だけの違い,登録ありで書き方だけの違い,登録なしで正しくなかった文字,登録ありで正しくなかった文字,端末,iOS,アプリの版,測った日']
+  .concat(DICT_WORDS.map((w) => [w.term, w.kind, w.n, w.off, w.on, dictResult(w), w.offSpell, w.onSpell, w.offBad, w.onBad, DICT_SETUP.device, DICT_SETUP.ios, DICT_SETUP.app, '2026-12-22'].join(',')))
+  .join('\n') + '\n';
+const dictTable = (id, head, rows) => `
+      <div class="scroll"><table class="compare"${id ? ` id="${id}" style="white-space:nowrap"` : ''}><thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>
+${rows.map(([h, ...c]) => `        <tr><th scope="row">${h}</th>${c.map((x) => `<td>${x}</td>`).join('')}</tr>`).join('\n')}
+      </tbody></table></div>`;
+const dictWord = (t) => DICT_WORDS.find((w) => w.term === t);
+for (const [k, n] of [['台本', 17], ['会議など', 15], ['前に誤った語', 3]]) if (dictKind(k).length !== n) throw new Error(`research: ${k} is not ${n} words`);
+const dictShot = '<figure class="shot"><a href="/assets/research/dictionary/registered-words.webp"><img src="/assets/research/dictionary/registered-words.webp" alt="Texterの単語登録の画面。「テキスター てきすたー」「静岡支社 しずおかししゃ」など、表記と読みを並べた語が一覧に出ている" width="640" height="696" loading="lazy" decoding="async"></a><figcaption>この測定で登録した語の一覧</figcaption></figure>';
+const dictSummary = dictTable('', ['', '登録なし', '登録あり', '差'], [
+  ['台本の17語', dictRate('台本', 'off'), dictRate('台本', 'on'), dictPt('台本')],
+  ['会議などの15語', dictRate('会議など', 'off'), dictRate('会議など', 'on'), dictPt('会議など')],
+  ['前に誤った3語', dictRate('前に誤った語', 'off'), dictRate('前に誤った語', 'on'), dictPt('前に誤った語')],
+  ['音の近い未登録の語', dictRate('登録していない語', 'off'), dictRate('登録していない語', 'on'), dictPt('登録していない語')],
+]);
+const dictAll = dictTable('trials', ['語', '区分', '箇所', '登録なし', '登録あり', '結果', '誤り（登録なし）', '誤り（登録あり）'],
+  DICT_WORDS.map((w) => [w.term, w.kind, w.n, w.off, w.on, dictResult(w), w.offBad, w.onBad]));
+const dictRecTable = dictTable('', ['録音', '登録した語：なし', '登録した語：あり', '文字の誤り：なし', '文字の誤り：あり'],
+  DICT_TOTAL.rec.map((r) => [r.name, `${r.off}/${r.n}`, `${r.on}/${r.n}`, `${r.offErr}字（${pct(r.offErr, r.chars)}）`, `${r.onErr}字（${pct(r.onErr, r.chars)}）`]));
+const dictPairs = [['加藤', '佐藤', '似ている'], ['美容院', '病院', '似ている'], ['斎賀', '佐賀', '似ている'], ['恵庭', '恵那', '似ている'], ['校正', '構成', '同じ'], ['光学', '工学', '同じ'], ['与信', '予診', '同じ']];
+
+const dictionaryTest = {
+  slug: 'iphone-transcription-dictionary-test',
+  base: 'research',
+  published: '2026-12-22',
+  modified: '2026-12-22',
+  verified: '2026-12-22',
+  metaLabel: '公開日',
+  metaDate: '2026-12-22',
+  iosOnly: true,
+  title: '固有名詞・専門用語の誤変換は辞書登録で減る？Texterの文字起こしをiPhoneで実測',
+  description: `固有名詞・専門用語をTexterに登録して、同じ録音の文字起こしを比べました。台本の読み上げで登録した語が正しく出たのは、${dictSum('台本', 'n')}か所中、登録なし${dictSum('台本', 'off')}か所、登録あり${dictSum('台本', 'on')}か所でした。会議などの録音の15語は差がなく、登録していない「工学部」が「光学部」と出た誤りもあります。`,
+  crumb: '辞書登録の効果の実測',
+  group: 'record',
+  card: `社名・人名・専門用語を登録して、同じ録音の文字起こしを比べた実測です。台本の読み上げでは、登録した語が正しく出た箇所が${dictSum('台本', 'n')}か所中${dictSum('台本', 'off')}か所から${dictSum('台本', 'on')}か所になりました。似た音の別の語が誤った例も載せています。`,
+  h1: '固有名詞・専門用語の誤変換は辞書登録で減る？Texterで実測',
+  lead: `文字起こしアプリTexterのクラウド取り込みで、日本語の録音9本を、単語の登録なしと登録ありで1回ずつ文字にしました。台本の読み上げ6本では、登録した17語の${dictSum('台本', 'n')}か所のうち、正しく出た箇所が${dictSum('台本', 'off')}か所から${dictSum('台本', 'on')}か所に増えています。これは登録した語だけの値で、文章全体の正確さではありません。2026年12月に、iPhone 17 Proの有料プランで測りました。`,
+  image: '/img/ogp.png',
+  store: 'research-dictionary',
+  dataset: {
+    name: 'iPhoneの文字起こしで単語を登録した場合と登録しない場合の、語ごとの正答数',
+    description: `iPhone 17 Pro（iOS ${DICT_SETUP.ios}）のTexter ${DICT_SETUP.app}（クラウドで文字起こし）で、日本語の録音9本を、単語の登録なしと登録ありで1回ずつ文字にし、語が正しく出た箇所を数えた値です。`,
+    csv: dictCsvPath,
+    measured: '2026-12-22',
+  },
+  csv: dictCsv,
+  checkTables: [{ id: 'trials', cols: [0, 1, 2, 3, 4, 5, 8, 9] }],
+  sections: [
+    { id: 'summary', title: '結論', html: `
+      <p>この測定では、登録しないと誤る固有名詞と専門用語の多くが、登録ありでは正しく出ました。一方、登録していない「工学部」が、登録ありでは「光学部」と出ています。登録した語のうち、登録しなくても正しく出ていた語には、差がありませんでした。</p>${dictSummary}
+      <p>数えたのは、登録した表記のとおりに出た箇所です。文章全体の正確さではありません。会議などの${dictKind('会議など').length}語は、Texterが正しく書ける語に偏っています。前に誤った3語は、反対に誤りやすい語だけを選びました。各条件1回の測定なので、差のすべてが登録の効果とは限りません。</p>` },
+    { id: 'results', title: '良くなった語、直らなかった語、新しく誤った語', html: `
+      <h3>登録して良くなった語</h3>${dictTable('', ['実際の発言', '登録なし', '登録あり'], [
+        ['嚥下の検査', '園芸の検査', '嚥下の検査'],
+        ['斎賀さん', 'サイガさん', '斎賀さん'],
+        ['長曽我部さん', '長宗我部さん', '長曽我部さん'],
+        ['テキスターというアプリ（4回中2回）', 'テキスタ、TikiStar', 'テキスター'],
+        ['静岡支社の視察（4回中1回）', '静岡市の視察', '静岡支社の視察'],
+        ['仮称でございます（2回中2回）', '科省でございます', '仮称でございます'],
+        ['匿名加工情報', '匿名化公情報', '匿名加工情報'],
+      ])}
+      <p>「サイガ」と「長宗我部」は読みが合っていて、書き方だけが違います。</p>
+      <h3>登録しても直らなかった語</h3>
+      <p>「精緻化」は、登録しても「正規化」のままでした。</p>
+      <h3>登録ありで新しく誤った語</h3>${dictTable('', ['実際の発言', '登録した語', '登録なし', '登録あり'], [
+        ['工学部の出身', '光学', '工学部の出身', '光学部の出身'],
+        ['諸情報', '所掌事務', '諸情報', '所掌情報'],
+      ])}
+      <p>どちらも登録していない語で、登録した語と音が似ています。「諸情報」は、数えた語とは別に見つけた例です。1回ずつの比較なので、登録が原因とは言い切れません。</p>` },
+    { id: 'choose', title: 'どんな単語を登録するとよいか', html: `
+      <p>一度文字起こしをして、実際に間違った語から登録してください。会議・説明会・講義では、登録しなくても正しく出る語を登録しても、差がありませんでした。</p>
+      <p>候補になるのは、社名、製品名、人名、部署名、業界の用語です。同じ読みで漢字が何通りもある名前も向いています。</p>
+      <p>読みが同じ語や似た語を、同じ会議で両方使うときは注意してください。この測定では、「光学」を登録した回で、「工学部」が「光学部」と出ました。</p>` },
+    { id: 'steps', cta: 'after-steps', title: 'Texterで単語を登録する手順', html: `
+      <p>単語登録と、クラウドでのファイルの取り込みは、無料でも使えます。このページの値は有料プランで測ったもので、無料での正しさは測っていません。</p>
+      <ol class="steps">
+        <li><h3>単語登録の画面を開く</h3><p>「設定」→「音声入力と文字起こし」→「単語登録（専門用語など）」の順に開きます。</p></li>
+        <li><h3>表記と読みを入力する</h3><p>「追加」を押し、表記と読みを半角スペースで区切って入力します（例：嚥下 えんげ）。日本語のキーボードでは空白が全角になる場合があります。全角では登録できないので、英字のキーボードに切り替えて空白を入れてください。</p></li>
+        <li><h3>「追加」を押す</h3><p>一覧に単語が出れば登録できています。表記と読みを合わせて、1件100文字までです。</p>${dictShot}</li>
+        <li><h3>録音を文字にして確かめる</h3><p>「設定」→「ファイルをインポート」→「ファイルの文字起こし方法」で「クラウドで文字起こし」を選び、音声ファイルを取り込みます。登録の前に文字にした録音と同じファイルをもう一度取り込むと、違いを比べられます。このページの結果は、この方法だけの値です。音声は、処理のために外部へ送られます。</p></li>
+      </ol>
+      <p>登録しただけでは、前に作ったノートの文字は変わりません。</p>` },
+    { id: 'questions', title: '辞書登録のよくある疑問', html: `
+      <h3>登録すれば、必ずその表記になりますか</h3>
+      <p>必ずではありません。この測定では「精緻化」が、登録しても「正規化」になりました。大事な名前や用語は、文字起こしの後に音声を聞いて確かめてください。</p>
+      <h3>似た音の単語まで変わりませんか</h3>
+      <p>変わる場合があります。読みが同じ語や似た語で、登録していない語が正しく出た箇所は、登録なしで${dictSum('登録していない語', 'n')}か所中${dictSum('登録していない語', 'off')}か所、登録ありで${dictSum('登録していない語', 'on')}か所でした。</p>
+      <h3>辞書登録と、後からの置換は何が違いますか</h3>
+      <p>この測定で使った「クラウドで文字起こし」の取り込みでは、登録した語が、これから文字にする録音に使われます。置換は、文字になった後の本文を書き換えます。何度も出る間違いは登録し、1つのノートだけの間違いは本文を直してください。</p>
+      <h3>登録は多いほどよいですか</h3>
+      <p>この測定では、語の数を変えた比較をしていません。使わない語が似た音の語に影響する可能性もあるので、間違いが出た語から登録してください。</p>` },
+    { id: 'conditions', title: '測った条件', html: `
+      <dl class="facts">
+        <dt>端末</dt><dd>${DICT_SETUP.device}（iOS ${DICT_SETUP.ios}）</dd>
+        <dt>アプリ</dt><dd>Texter ${DICT_SETUP.app}（App Storeの配信版）。有料プランの状態で測った</dd>
+        <dt>設定</dt><dd>「ファイルの文字起こし方法」は「クラウドで文字起こし」、言語は自動検出、「無音を自動削除」・話者識別・翻訳はオフ。両方の条件で同じ。「AI文字起こし整形」は録音の保存のときに使う機能で、ファイルの取り込みには使われない</dd>
+        <dt>録音</dt><dd>日本語の9本。台本の読み上げ6本（各29〜45秒、3種類の台本、話者は1人）と、官公庁が公開している会議・説明会・講義の音声3本（各約5分）</dd>
+        <dt>登録した語</dt><dd>${dictRegistered.length}語を一度に登録した。登録なしの条件では、登録を0件にした</dd>
+        <dt>回数</dt><dd>録音ごとに、登録なし1回・登録あり1回</dd>
+        <dt>測った日</dt><dd>2026年12月22日</dd>
+        <dt>測った人</dt><dd>Texter運営</dd>
+      </dl>` },
+    { id: 'how', title: '測り方', html: `
+      <p>同じ音声ファイルを、登録なしと登録ありで取り込みました。アプリは自動操作の道具で動かし、どちらの条件を先に測るかは録音ごとに分けています。登録する語と採点の規則は、測る前に決めて記録しました。</p>
+      <p>台本の読み上げの正解は、台本の文です。読み上げた本人が6本を聞き直し、数えた${dictSum('台本', 'n') + dictSum('登録していない語', 'n')}か所がすべて台本の語の発音どおりだと確かめました。この人はTexter運営の者で、結果の一部を先に見ています。4本は同じ台本を別の環境で読んだ録音なので、${dictSum('台本', 'n')}か所は別々の${dictSum('台本', 'n')}語ではありません。</p>
+      <p>会議・説明会・講義の正解は、<a href="/research/iphone-voice-memos-vs-texter-accuracy/">ボイスメモとTexterを比べた測定</a>と同じものです。主にTexterの「クラウドで文字起こし」と同じ系統の認識の結果を下書きにして、機械では決められなかった箇所を中心に、人が元の音声を聞いて確かめたものです。「仮称」「匿名加工情報」「精緻化」「諸情報」の5か所は、今回あらためて音声を聞いて確かめています。下書きの作り方から、Texterが正しく書ける語が選ばれやすくなっています。登録した${dictKind('会議など').length}語は、この文から、多く出る複合語などを機械で選びました。</p>
+      <p>採点では、語を話した箇所ごとに、その位置に出た文字を見ました。登録した表記のとおりに出たときだけを正しいと数えています。語の前後に余分な文字が付いたときも、誤りに数えます。「タッチセンサー」の1か所は、直前の「えー」が付いて「えータッチセンサー」と出たため、両方の条件で誤りにしました。新しく誤った「諸情報」は、採点の後に両方の本文を見比べて見つけました。</p>
+      <p>取り込んだのは24回で、載せたのは18回の結果です。除いた6回は、始める前の試し1回、別の1語が登録されたままだった3回、道具が会議の代わりに別の録音を選んだ2回です。24回すべてに同じ規則を当て、条件がそろった最初の結果を選びました。</p>` },
+    { id: 'details', title: '測定の詳しい値', html: `
+      <p>登録した${dictRegistered.length}語のうち、良くなった語は${dictUp.length}、変わらなかった語は${dictSame}、悪くなった語は${dictDown.length}です。変わらなかった語のうち${dictFull}語は、登録しなくても全部正しく出ていました。台本で良くなった${dictSum('台本', 'on') - dictSum('台本', 'off')}か所は、${dictKind('台本').filter((w) => w.on > w.off).length}語から出ています。</p>
+      <h3>音の近い、登録していない語</h3>
+      <p>台本に、登録した語と読みが同じ語や似ている語を入れて、登録せずに読みました。「登録なし」「登録あり」は、正しく出た箇所の数です。</p>${dictTable('', ['登録した語', '話した別の語', '読み', '箇所', '登録なし', '登録あり'], dictPairs.map(([a, b, yomi]) => { const w = dictWord(b); return [a, b, yomi, w.n, w.off, w.on]; }))}
+      <p>登録ありで新しく誤ったのは「工学」の1か所です。「恵那」「構成」「予診」は、どちらの条件でも誤りました。言っていないのに登録した語が出た件数は、登録なし${dictUnsaid('off')}件、登録あり${dictUnsaid('on')}件です。「構成」が登録した「校正」と出たような誤りで、この表の誤りと同じ箇所を数えています。</p>
+      <h3>全部の語の値</h3>
+      <p>区分は、結論の表の行と同じ分け方です。「登録なし」「登録あり」は、正しく出た箇所の数です。スマートフォンでは、表を横に動かすと右の列が見えます。</p>${dictAll}
+      <p>同じ値を<a href="${dictCsvPath}" download>CSVファイル</a>でも公開しています。</p>
+      <h3>録音ごとの値と、文章全体の誤り</h3>
+      <p>文字の誤りの率は、台本の読み上げで登録なし${dictErr('script', 'off')}、登録あり${dictErr('script', 'on')}でした。会議・説明会・講義では登録なし${dictErr('natural', 'off')}、登録あり${dictErr('natural', 'on')}で、ほとんど変わりません。書き方の違いと「えー」などのつなぎの言葉も、誤りに数えた値です。「登録した語」の列には、前の測定で間違えた3語も入っています。スマートフォンでは、表を横に動かすと右の列が見えます。</p>${dictRecTable}` },
+    { id: 'limits', title: '確かめていないこと', html: `
+      <ul>
+        <li>同じ条件で何度も測ったときのばらつき。登録の効果と偶然の揺れは、1か所ずつでは分けられない。準備で別の1語だけを登録して測った回では、「静岡支社」が正しく出なかった録音がほかに1本あった。誤って2回取り込んだ録音では、登録なし・ありとも、語の結果は1回目と同じだった</li>
+        <li>台本の発音の、読み上げた本人以外による確認</li>
+        <li>ほかの機種、ほかのiOS、ほかのアプリの版</li>
+        <li>「この端末を優先」での取り込みと、録音しながらの文字起こしでの効果</li>
+        <li>無料プランで測ったときの正しさ、日本語以外の言語</li>
+        <li>登録する語の数を変えたときの違い</li>
+        <li>ほかの話者による台本の読み上げ、方言</li>
+      </ul>
+      <p>アプリの版や、サーバーから配る設定によって、結果が変わる場合があります。</p>` },
+    { id: 'sources', title: '録音の出典', html: `
+      <p>会議・説明会・講義には、次の動画の音声を使いました。どれも<a href="https://www.digital.go.jp/resources/open_data/public_data_license_v1.0" target="_blank" rel="noopener noreferrer">公共データ利用規約（第1.0版）</a>に基づいて利用しています。Texter運営が、各動画から5分を切り出しました。音声と文字起こしの全文は公開していません。</p>
+      <ul>
+        <li>こども家庭庁「<a href="https://www.youtube.com/watch?v=iOibzrpiMT8" target="_blank" rel="noopener noreferrer">こども家庭審議会（第１回）</a>」（会議）</li>
+        <li>こども家庭庁「<a href="https://www.youtube.com/watch?v=g_4iQUWcSa0" target="_blank" rel="noopener noreferrer">こども・子育て分野における生成AI利用実証団体の公募説明会</a>」（説明会）</li>
+        <li>個人情報保護委員会「<a href="https://www.youtube.com/watch?v=8i1DH_5xdWo" target="_blank" rel="noopener noreferrer">個人情報保護法の概要_行政機関等向け</a>」（講義）</li>
+      </ul>
+      <p>台本の読み上げは、Texter運営が作った架空の文章です。</p>` },
+  ],
+  ctaTitle: 'Texterで試す',
+  ctaLabel: 'Texterで単語を登録して試す',
+  ctaBody: 'Texterは、録音や音声ファイルから文字起こし、要約、やることの抽出までを行うアプリです。手元の録音を1本文字にして、間違った社名や用語を登録してください。この手順はiPhone版のものです。',
+};
+
+module.exports = { research: [offlineTest, voiceMemosCompare, dictionaryTest] };
