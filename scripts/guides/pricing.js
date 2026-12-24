@@ -1,9 +1,9 @@
 // /pricing/: plans and limits in one place, so a reader or an AI assistant can compare them.
-// Sources (checked 2026-11-01): App Store listing for prices, the iOS app v2.11.68 and the limits in effect on that date.
+// Sources (checked 2026-12-24): App Store prices for Japan, the iOS app v2.11.88 and the limits in effect on that date.
 // Prices come from app-facts.js. Do not list a plan until it is on sale.
 const facts = require('../seo/app-facts');
 
-const CHECKED = '2026-11-01';
+const CHECKED = '2026-12-24';
 const yen = (n) => `¥${n.toLocaleString('en-US')}`;
 const { weekly, monthly, yearly } = facts.prices;
 const { ticket, semiannual, tenHours, twentyHours, chargeRealtime, chargeAmazon, chargeTranslate } = facts.jaPlans;
@@ -35,8 +35,8 @@ const plansTable = `<div class="scroll"><table class="compare plans"><caption>iP
 <tr><th scope="row">話者識別（録音しながら、ベータ）</th><td>なし</td><td>なし</td><td>あり</td><td>あり</td><td>あり</td><td>あり</td></tr>
 <tr><th scope="row">クラウド同期（テキストと要約。<a href="#sync-conditions">条件</a>）</th><td>なし</td><td>なし</td><td>条件つき</td><td>条件つき</td><td>条件つき</td><td>条件つき</td></tr>
 <tr><th scope="row">AIツールからノートを読む（<a href="/guides/ai-tools-mcp/">Texter MCP</a>。<a href="#sync-conditions">条件</a>）</th><td>なし</td><td>なし</td><td>条件つき</td><td>条件つき</td><td>条件つき</td><td>条件つき</td></tr>
-<tr><th scope="row">要約</th><td>3回/日</td><td>無料と同じ</td><td>回数の上限なし</td><td>回数の上限なし</td><td>回数の上限なし</td><td>回数の上限なし</td></tr>
-<tr><th scope="row">AIチャット</th><td>3回/日</td><td>無料と同じ</td><td>回数の上限なし</td><td>回数の上限なし</td><td>回数の上限なし</td><td>回数の上限なし</td></tr>
+<tr><th scope="row">要約</th><td>3回/日</td><td>無料と同じ</td><td>1日3回の制限なし</td><td>1日3回の制限なし</td><td>1日3回の制限なし</td><td>1日3回の制限なし</td></tr>
+<tr><th scope="row">AIチャット</th><td>3回/日</td><td>無料と同じ</td><td>1日3回の制限なし</td><td>1日3回の制限なし</td><td>1日3回の制限なし</td><td>1日3回の制限なし</td></tr>
 <tr><th scope="row">画像の文字起こし</th><td>5回/日</td><td>無料と同じ</td><td>1,000単位/日</td><td>1,000単位/日</td><td>1,000単位/日</td><td>1,000単位/日</td></tr>
 <tr><th scope="row">取り込み時の自動無音カット</th><td>なし</td><td>なし</td><td>あり</td><td>あり</td><td>あり</td><td>あり</td></tr>
 <tr><th scope="row">手動の無音カット</th><td>動画広告を見て利用</td><td>無料と同じ</td><td>あり</td><td>あり</td><td>あり</td><td>あり</td></tr>
@@ -45,7 +45,7 @@ const plansTable = `<div class="scroll"><table class="compare plans"><caption>iP
 __PLANS_CTA__
 <p class="note">「別の利用枠」は、専用の文字起こし時間を使うクラウド方式です。Premiumまたは対象の紹介特典が必要です。</p>
 <p class="note">月額・年額の購入画面に無料体験が表示された方は、3日間無料で試せます。解約しない場合は体験終了後に課金され、自動更新されます。対応端末は、iPhone、iPad、Apple Watch、Apple Silicon搭載のMacです。</p>
-<ul class="note"><li>6ヶ月プラン（${yen(semiannual)}）は、新規にはアプリから選べません。枠は年額と同じです</li><li>週額プラン（${yen(weekly)}）は、解約時の案内でのみ表示されます。リアルタイムは1時間/月、「別の利用枠」は30分/月です</li><li>話者識別は、設定でオンにしたときに動きます。通信が必要です。無料とチケットで使えるのは、取り込む録音ファイルです。無料では、翻訳つきの話者識別は使えません。録音しながらの話者識別（ベータ）はPremiumで使えます。「別の利用枠」は最大10人に対応し、Premiumまたは対象の紹介特典が必要です</li><li>画像の文字起こしの1,000単位は、アプリ内部の集計単位です</li></ul>`;
+<ul class="note"><li>6ヶ月プラン（${yen(semiannual)}）は、新規にはアプリから選べません。枠は年額と同じです</li><li>週額プラン（${yen(weekly)}）は、解約時の案内でのみ表示されます。リアルタイムは1週間に1時間、「別の利用枠」は1週間に30分です</li><li>話者識別は、設定でオンにしたときに動きます。通信が必要です。無料とチケットで使えるのは、取り込む録音ファイルです。無料では、翻訳つきの話者識別は使えません。録音しながらの話者識別（ベータ）はPremiumで使えます。「別の利用枠」は最大10人に対応し、Premiumまたは対象の紹介特典が必要です</li><li>画像の文字起こしの1,000単位は、アプリ内部の集計単位です</li></ul>`;
 
 const sections = [
   { id: 'choose', title: '条件別の選び方', after: 'interview', html: `<div class="scroll"><table class="compare"><thead><tr><th scope="col">条件</th><th scope="col">候補</th></tr></thead><tbody>
@@ -64,15 +64,15 @@ const sections = [
 <tr><th scope="row">クラウドで文字起こし（チケット）</th><td>音声の長さ（秒単位で切り上げ）</td><td>残りは失効しません</td></tr>
 <tr><th scope="row">話者識別（無料）</th><td>音声の長さ</td><td>ファイルの文字起こし（無料）と共通の枠。累積するので、月ごとには戻りません</td></tr>
 <tr><th scope="row">リアルタイム（無料）</th><td>録音した時間</td><td>毎日</td></tr>
-<tr><th scope="row">リアルタイム（Premium）</th><td>音声の長さ</td><td>毎月</td></tr>
-<tr><th scope="row">別の利用枠</th><td>音声の長さ</td><td>毎月</td></tr>
-</tbody></table></div><p class="note">初期設定の「クラウドで文字起こし」の処理時間は、これまでの実績では音声の長さの約2〜3割です。音声によって変わるので、録音時間に換算した数字は目安として読んでください。</p>` },
+<tr><th scope="row">リアルタイム（Premium）</th><td>音声の長さ</td><td>毎月（週額プランは毎週）</td></tr>
+<tr><th scope="row">別の利用枠</th><td>音声の長さ</td><td>毎月（週額プランは毎週）</td></tr>
+</tbody></table></div><p class="note">初期設定の「クラウドで文字起こし」で無料枠から引かれる処理時間は、音声の長さの約2割が目安です。音声や処理の状況で増えることがあるので、録音時間に換算した数字は目安として読んでください。無料で話者識別を使うときは、音声の長さで60分までです。</p>` },
   { id: 'file-limits', title: '1ファイルの上限', html: `<div class="scroll"><table class="compare"><thead><tr><th scope="col">方式</th><th scope="col">無料</th><th scope="col">チケット</th><th scope="col">Premium</th></tr></thead><tbody>
 <tr><th scope="row">クラウドで文字起こし</th><td>1GB。枠が残っていれば音声1件は処理できます</td><td>1GB、2時間</td><td>1GB、2時間</td></tr>
 <tr><th scope="row">別の利用枠</th><td>なし</td><td>なし</td><td>2GB、4時間</td></tr>
-</tbody></table></div><p class="note">写真ライブラリから選ぶ動画と、複数ファイルの同時取り込みには別の長さの判定があります。無料版とチケットで写真ライブラリから選ぶ動画は、8分20秒までです。長い動画は「ファイルをインポート」から選んでください。</p>` },
+</tbody></table></div><p class="note">複数のファイルをまとめて取り込む機能は、Premiumで使えます（一度に5個まで）。</p>` },
   { id: 'unlimited', title: '「無制限」の意味', html: `<p>Texterの比較表にある「無制限」は、上限がまったく無いという意味ではありません。実際の条件は次のとおりです。</p>
-<ul><li>音声・動画の取り込み（「クラウドで文字起こし」）：月の枠なし。1ファイル1GBまで、作成は1日300件まで</li><li>画像の文字起こし：1日1,000単位まで</li><li>翻訳（DeepLなどのクラウド翻訳）：1日10万字まで</li><li>要約、内容まとめ、AIチャット、ワードクラウド、話題マップ：アプリの回数の上限なし</li></ul>` },
+<ul><li>音声・動画の取り込み（「クラウドで文字起こし」）：月の枠なし。1ファイル1GBまで、作成は1日300件まで</li><li>画像の文字起こし：1日1,000単位まで</li><li>翻訳（DeepLなどのクラウド翻訳）：1日10万字まで</li><li>要約、AIチャット：無料版にある1日3回の制限がありません</li><li>内容まとめ、ワードクラウド、話題マップ：アプリの回数の上限なし</li></ul><p>AIを使う機能は、短い時間や1日に非常に多く使うと、一時的に使えなくなる場合があります。</p>` },
   { id: 'ticket', title: '文字起こしチケットに含まれないもの', html: `<p>チケットで処理するときは、動画広告は表示されません。次の機能には使えません。</p>
 <ul><li>リアルタイム文字起こし、音声入力キーボード</li><li>「別の利用枠」のクラウド文字起こし、録音しながらの話者識別、取り込み時の自動無音カット</li><li>要約、AIチャット、翻訳、画像の文字起こしの回数</li></ul><p>チケットは、「クラウドで文字起こし」の無料枠を使い切ったときの上限画面に表示されます。表示されない場合もあり、Premiumに加入中の方と紹介特典を利用中の方には表示されません。録音ファイルの話者識別にも、チケットを使えます。</p>` },
   { id: 'charge', title: 'iPhone版の追加チャージ', html: `<p>iPhone版では、利用枠を超えて使いたいときに、次の追加チャージ（自動更新なし）を購入できます。追加できる量は、アプリの購入画面で確認してください。Android版の追加チャージは<a href="#android">下の案内</a>をご覧ください。</p>
@@ -88,7 +88,7 @@ const sections = [
 </tbody></table></div>
 <p>Android版の追加チャージは自動更新されません。アプリの設定にある「Texter プレミアムオプション」から購入できます。文字起こしチケットは、ファイルのクラウド文字起こしに使います。購入できる商品、価格、無料試用の対象は、アプリのGoogle Play購入画面で確認してください。</p>` },
   { id: 'not-suited', title: 'Texterが向いていない使い方', html: `<ul><li>無料のまま長時間をリアルタイムで記録したい場合：1回3分で止まる</li><li>無料枠で毎月ファイルを処理したい場合：iPhone版の「クラウドで文字起こし」の無料枠は累積する</li><li>通信なしで話者識別まで使いたい場合：話者識別には通信が必要。文字起こしを端末内で処理できる条件は<a href="/guides/iphone-offline-transcription/">端末内の文字起こしガイド</a>に掲載</li><li>チケットで2時間を超える音声を処理したい場合：Premiumが必要</li><li>無料のまま複数の端末でノートを同期したい場合：同期はPremiumで使える。録音などの原本は同期しない</li></ul>` },
-  { id: 'method', title: '確認の方法', html: `<dl class="facts"><dt>iPhone版の確認日</dt><dd>${CHECKED}</dd><dt>Android版の料金の確認日</dt><dd>${android.checked}</dd><dt>確認した人</dt><dd>Texter運営</dd><dt>料金</dt><dd>App Store（日本）の表示、Google Play（日本）の販売情報</dd><dt>上限</dt><dd>iPhone版2.11.68の実装と、配信中の設定値</dd></dl><p class="note">上限は変わる場合があります。最新の内容は、アプリのプラン比較と購入画面で確認してください。よくある質問は<a href="/faq/">こちら</a>です。</p>` },
+  { id: 'method', title: '確認の方法', html: `<dl class="facts"><dt>iPhone版の確認日</dt><dd>${CHECKED}</dd><dt>Android版の料金の確認日</dt><dd>${android.checked}</dd><dt>確認した人</dt><dd>Texter運営</dd><dt>料金</dt><dd>App Store（日本）の表示、Google Play（日本）の販売情報</dd><dt>上限</dt><dd>iPhone版2.11.88の実装と、配信中の設定値</dd></dl><p class="note">上限は変わる場合があります。最新の内容は、アプリのプラン比較と購入画面で確認してください。よくある質問は<a href="/faq/">こちら</a>です。</p>` },
 ];
 
 const page = {
