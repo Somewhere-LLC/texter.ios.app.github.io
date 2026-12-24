@@ -1887,12 +1887,12 @@ const chatgptAudio = {
   topLabel: '6分を超える録音を無料で文字にする（App Store）',
   sections: [
     { id: 'summary', cta: 'table', title: '録音の長さと用途で選ぶ、4つの方法', html: `
-      <p>表を上から見て、最初に当てはまる行を選んでください。毎週の会議のように、何回分もの録音にくり返し質問したいときは、4に進みます。ボイスメモの録音を読み返すだけなら、iPhone 12以降（iOS 18以降）は標準の「文字起こしを表示」で足ります。iPhone 11以前は3に進んでください。</p>
+      <p>表を上から見て、最初に当てはまる行を選んでください。何回分もの会議をまとめて質問したいときは、4に進みます。ボイスメモの録音を読み返すだけなら、iPhone 12以降（iOS 18以降）は標準の「文字起こしを表示」で足ります。iPhone 11以前は3に進んでください。</p>
       <table class="compare"><thead><tr><th scope="col" style="width:32%">当てはまる状況</th><th scope="col">合う方法と、必要なもの</th></tr></thead><tbody>
         <tr><th scope="row">1. ボイスメモの録音で、文字起こしを読むと内容が分かる</th><td><strong><a href="#voice-memo">文字起こしをコピーして、ChatGPTに貼る</a></strong><br><strong>必要なもの:</strong> iPhone 12以降（iOS 18以降）。ChatGPTは無料プランでよく、Texterは要らない<br><strong>注意:</strong> 抜けた発言は、読むだけでは気づきにくい。数か所を録音と聞き比べる</td></tr>
         <tr><th scope="row">2. 録音が6分以内（GPT-6の「即時」モードの上限）で、ChatGPTの有料プランを使っている</th><td><strong><a href="#attach">ChatGPTに音声を添付する</a></strong><br><strong>必要なもの:</strong> <a href="#attach-conditions">対象の有料プランと、対応するモデル</a>。Texterは要らない<br><strong>注意:</strong> プランによっては文字にならない。<a href="#sample">見本の音声</a>で試し、使えないときは3に進む</td></tr>
         <tr><th scope="row">3. 1と2に当てはまらない（例: GPT-6の「即時」の上限の6分を超える録音で、ボイスメモでは間違いが多い。専門用語が多い。無料プランで、もらった音声ファイルを使いたい）</th><td><strong><a href="#long">Texterで文字にして、確かめた文章を貼る</a></strong><br><strong>必要なもの:</strong> Texter。無料で文字にできるのは、合わせて音声60分ぶんほど（録音によっては、もっと多い）。無料の分が残っていれば、60分を超える録音も1件は処理できる。ChatGPTは無料プランでよい<br><strong>注意:</strong> 使った分は、翌月も戻らない。初期設定では、音声をクラウドへ送る<br><strong>ほかの方法:</strong> ChatGPTのPlus、Pro、Business、Enterpriseの対象者は、GPT-6.3 Astraに添付できる場合もある（<a href="#attach-conditions">条件</a>。長さの上限は公式ヘルプに無く、試していない）</td></tr>
-        <tr><th scope="row">4. 何回分もの会議について、ChatGPTにくり返し質問したい</th><td><strong><a href="#many">Texterにためたノートを、ChatGPTから読む</a></strong><br><strong>必要なもの:</strong> TexterのPremium（有料の定期購入）と、対応するChatGPT<br><strong>注意:</strong> ChatGPTの個人向けプランでつながるかは、確かめていない。<strong>加入しても使えない可能性がある</strong><br><strong>ほかの方法:</strong> 各回の文章を貼る。Premiumは要らない</td></tr>
+        <tr><th scope="row">4. 何回分もの会議について、ChatGPTにまとめて質問したい</th><td><strong>各回の文章を、1つのチャットに貼る</strong><br><strong>必要なもの:</strong> 1か3で文字にした、各回の文章。Premiumは要らない<br><strong>ほかの方法:</strong> 貼る手間を省く「Texter MCP」（Premiumが必要）の使い方と、つながる条件は、<a href="/guides/chatgpt-review-past-meetings/">ChatGPTで複数の会議の議事録を振り返る方法</a>で説明している</td></tr>
       </tbody></table>` },
     { id: 'enough', title: 'Texterが役立つ4つの場面と、測った結果', html: `
       <p>1か2で足りる人に、Texterは要りません。左の列から手順へ、右の列から測定の条件へ進めます。</p>
@@ -1900,7 +1900,7 @@ const chatgptAudio = {
         <tr><th scope="row"><a href="#long">長い録音</a></th><td>90分の録音を、記録できた3回とも約6分で最後まで文字にした。設定を「この端末を優先」（iOS 26以降）に変え、充電中のiPhone 12 Proを機内モードにして測った。初期設定のクラウドの結果ではなく、文章の正確さも測っていない（<a href="#offline">90分の測定の条件</a>）</td></tr>
         <tr><th scope="row"><a href="#words-steps">専門用語が多い</a></th><td>言葉を先に登録すると、台本に出る17語（29か所）のうち、正しく出た箇所が22から28に増えた。登録の有無で各1回（<a href="#words">単語登録の条件</a>）</td></tr>
         <tr><th scope="row"><a href="#steps">ボイスメモの文字起こしに抜けがある</a></th><td>5分の録音3本で、10字以上のまとまった抜けは、ボイスメモが11か所（うち10か所は講義）、Texterは0か所。各1回。比べる元の文章はTexterと同じ系統の認識で下書きしたので、Texterに有利な可能性がある。ChatGPTとは比べていない（<a href="#redo">比較の条件</a>）</td></tr>
-        <tr><th scope="row"><a href="#many">何回分もの会議を管理する</a></th><td>組織で使う有料のChatGPTとTexterのPremiumで、架空の定例会議4回分のノートを読み、変わった決定事項を表にできた。漏れや期限の誤りもあった。ChatGPTの個人向けプランでは試していない（<a href="/guides/chatgpt-review-past-meetings/">試した質問と回答</a>）</td></tr>
+        <tr><th scope="row"><a href="/guides/chatgpt-review-past-meetings/">何回分もの会議を管理する</a></th><td>組織で使う有料のChatGPTとTexterのPremiumで、架空の定例会議4回分のノートを読み、変わった決定事項を表にできた。漏れや期限の誤りもあった。ChatGPTの個人向けプランでは試していない（<a href="/guides/chatgpt-review-past-meetings/">試した質問と回答</a>）</td></tr>
       </tbody></table>` },
     { id: 'answers', title: 'ChatGPTで録音を文字起こし・要約するときの、3つの質問', html: `
       <h3>ChatGPTで録音した音声を文字起こしできますか</h3>
@@ -2010,27 +2010,15 @@ const chatgptAudio = {
       </tbody></table>
       <p><strong>確認待ち</strong></p>
       <ul><li>打ち合わせの日付（録音に出てこない）</li><li>Aさん、Bさんのほかに参加者がいたか</li></ul></div>
-      <p>人が直す前の文字起こしを、議事録のプロンプトでChatGPT（Business、GPT-6の「即時」）に渡しました。決定事項、担当と期限の表、確認待ちの3つに分かれ、日付と数字は合っています（2026年12月23日、1回）。ただし、担当者は「氏名不明」と返りました。文字起こしには「私」とだけあり、誰の発言かは録音を聞かないと分からないためです。文字起こしの誤り「キャンプオン」は、ChatGPTが「キャンペーン」に直しました。人名や社名の誤りも直るとは限らないので、録音で確かめてください。</p>` },
+      <p>人が直す前の文字起こしを、議事録のプロンプトでChatGPT（Business、GPT-6の「即時」）に渡しました。決定事項、担当と期限の表、確認待ちの3つに分かれ、日付と数字は合っています（2026年12月23日、1回）。ただし、担当者は「氏名不明」と返りました。文字起こしには「私」とだけあり、誰の発言かは録音を聞かないと分からないためです。文字起こしの誤り「キャンプオン」は、ChatGPTが「キャンペーン」に直しました。人名や社名の誤りも直るとは限らないので、録音で確かめてください。</p>
+      <h3 id="many">何回分もの会議を、まとめて質問したいとき</h3>
+      <p>何回分もの会議をまとめて質問したいときは、各回の文章を1つのチャットに貼ります。貼る手間を省く「Texter MCP」（Premiumが必要）の使い方と、つながる条件は、<a href="/guides/chatgpt-review-past-meetings/#conditions">ChatGPTで複数の会議の議事録を振り返る方法</a>で説明しています。</p>` },
     { id: 'with-texter', title: '端末の中で文字にする方法と、単語登録の効果', html: `
       <h3 id="words">専門用語や人名が、何度も間違って出るとき</h3>
       <p>35語を登録し、台本を読み上げた録音などをクラウドで文字にしました（2026年12月22日、iPhone 17 Pro、有料プラン、各1回）。台本に出る17語は、正しく出た箇所が29か所中22から28に増えています。もともと正しく出ていた15語と、文章全体の誤りは、ほとんど変わりません。「光学」を登録した回では、登録していない「工学部」が「光学部」と出ました。1回ずつの比較なので、差のすべてが登録の効果とは限りません（<a href="/research/iphone-transcription-dictionary-test/">単語登録の測定</a>、<a href="#words-steps">登録する場所</a>）。</p>
       <h3 id="offline">電波の届かない場所で、長い録音を文字にしたいとき</h3>
       <p>「設定」→「ファイルをインポート」→「ファイルの文字起こし方法」で「この端末を優先」を選びます（iOS 26以降の対応するiPhone）。初回は言語のデータのダウンロードに通信が要るので、出かける前に短い音声を1つ文字にしておいてください。文章をChatGPTに渡すときは、通信が要ります。</p>
       <p>iPhone 12 Pro（iOS 26.6.1、充電中、機内モードでWi-Fiもオフ）では、90分の録音が3回とも約6分で終わり、最後の約1分に出る言葉まで文字になりました。30分の録音も合わせた15回のうち4回は、測定の道具が止まったため、結果を記録できていません。文章の正確さと、無料プランでの動きは調べていません。通信できる状態では、端末で処理できないときに、音声が自動でクラウドへ送られる場合もあります（<a href="/research/iphone-offline-transcription-test/">オフライン文字起こしの測定</a>）。</p>` },
-    { id: 'many', title: '毎週の会議について、ChatGPTにくり返し質問する', html: `
-      <p>まず、契約の要らない方法を試してください。各回の文章を1つのチャットに貼り、文章の前に会議の日付を1行書いて、「決定事項のうち、前の回から変わったものを、日付つきの表にしてください」のように頼みます。ボイスメモの文章なら、文字にする費用はかかりません。Texterの無料の分は、合わせて音声60分ぶんほどです。何回分もあるときは、<a href="#free">使い切った後の方法</a>を先に見てください。</p>
-      <p>毎回貼る手間を省く機能が、「Texter MCP」です。選んだノートの文章などを、Texterのクラウドを通してChatGPTに渡します（録音は渡しません）。使うには、TexterのPremiumが要ります。</p>
-      <div class="doc"><p><strong>加入する前に: 個人向けプランでつながることは、確かめていません</strong></p>
-      <p>Texter MCPを試したのは、組織で使う有料のChatGPTだけです。個人向けのプラン（無料、Go、Plus、Pro）でつながるかは確かめておらず、Premiumに加入しても使えない可能性があります。Texter MCPだけが目的なら、つながることを確かめるまで、年額での加入は避けてください。公式ヘルプには、無料プランとGoでは「プラグイン拡張機能を利用できません」とあります。Texterがこれに当たるかは、確かめていません。</p></div>
-      <ol>
-        <li><a href="https://chatgpt.com/plugins/plugin_asdk_app_6af6ad7b741c81919c457dd81e6c3ea0">ChatGPTのTexterのページ</a>を開き、「プラグインをインストール」が出るかを見ます（プラグインは、ChatGPTに足す機能です）。出ないときや、<a href="https://help.openai.com/ja-jp/articles/20001497-troubleshooting-plugins-and-apps-in-chatgpt" target="_blank" rel="noopener noreferrer">「ご利用のプランでは利用できません」「管理者の承認が必要です」</a>と出るときは、加入しないでください。ボタンが出ても、ノートを読めるとは限りません。</li>
-        <li>Texter側の<a href="/pricing/#sync-conditions">使える条件</a>を読みます。自分で購入したPremium（無料体験中を含む）、サインイン、同期が要ります。文字起こしチケット、ファミリー共有のPremium、紹介特典だけでは使えません。ほかにも使えない場合があります。</li>
-        <li><a href="/guides/ai-minutes/">会議1回分の録音</a>を、先にTexterで文字にしておきます。次に、購入の画面で3日間の無料体験が出るかを見てください。続けないときは、体験が終わる<a href="https://support.apple.com/ja-jp/118428" target="_blank" rel="noopener noreferrer">24時間以上前</a>に<a href="/faq/#cancel">解約</a>が要るので、試せるのは最初の約2日間です。無料体験が出ないと、試すだけでも料金がかかります。どちらの場合も月額を選び、続けないときは解約してください（自動で更新されます）。</li>
-        <li>加入したら、Texterの「設定」→「アカウント」でサインインし、使えるかを見て、同期を始めます。「すべてのノート」を選ぶと、今あるノートと、これから作るノートの文章などが、Texterのクラウドに保存されます。今あるノートを送りたくないときは、「これから作るノートだけ」か「あとで選ぶ」を選んでください。</li>
-        <li><a href="/guides/ai-tools-mcp/#tool-chatgpt">ChatGPTにTexterをつないで</a>ください。つないだだけでは、ノートは読めません。試してよいノートを1つ開き、メニューの<a href="/guides/ai-tools-mcp/#step2">「Texter MCP で読めるようにする」</a>を選びます。ChatGPTに渡した内容は、あとから取り消せません。</li>
-        <li>ChatGPTで読めたら、残りの回も文字にし、題名に会議の日付を入れます。「設定」→「アカウント」→「Texter MCP」の「読めるノート」で、その回を選んでください。読めなければ、解約して文章を貼る方法に戻ります。</li>
-      </ol>
-      <p>合成した声で作った、1回約1分の架空の定例会議4回分では、変わった決定事項や残った課題が表で返りました。漏れや期限の誤りもあったので、元のノートと照らしてください（<a href="/guides/chatgpt-review-past-meetings/">コピーして使える質問と、実際の回答の誤り</a>）。質問の文で「このノートだけ」と頼んでも、読めるようにしたほかのノートは読めるままです。</p>` },
     { id: 'notes', title: '録音を送る前に確かめること', html: `
       <p>録音することと、文字起こしやAIのサービスを使うことは、参加者に先に伝えて、了承を得てください。人から受け取った録音は、送ってくれた人にも確かめます。会社の録音は、外部のサービスに送ってよいかを社内の決まりで確かめてください。</p>
       <p>文字起こし、要約、質問のために送る、主なものは次のとおりです。アプリが利用状況の分析などに使う情報は、<a href="/privacy-policy/">プライバシーポリシー</a>を見てください。</p>
@@ -2043,7 +2031,7 @@ const chatgptAudio = {
       <h3 id="settings">先に変えられる設定</h3>
       <p><strong>Texter:</strong> 文字にした後の要約を自動で作らないようにするには、「設定」→「テキストと表示」→「要約 / 変換」の「自動要約」をオフにします。ほかのAI機能も、使うと文章を送ります（<a href="/faq/#data-sent">送信先</a>）。</p>
       <p><strong>ChatGPT:</strong> 個人向けのプランでは、会話がモデルの改善に使われる場合があります。無料版、Plus、Proでは、この設定が最初からオンです。「設定」→「データ管理」の<a href="https://help.openai.com/ja-jp/articles/7730893-data-controls-in-chatgpt" target="_blank" rel="noopener noreferrer">「すべてのユーザー向けにモデルを改善する」</a>をオフにしてください。Goでも会話が使われる場合があり、設定で止められます。チャットを消しても、<a href="https://help.openai.com/ja-jp/articles/8983778-chat-and-file-retention-in-chatgpt" target="_blank" rel="noopener noreferrer">別に保存されたファイルは残る場合</a>があります。</p>
-      <p>確かめたら、<a href="#attach">ChatGPTに添付する手順</a>、<a href="#voice-memo">ボイスメモの手順</a>、<a href="#steps">Texterの手順</a>、<a href="#many">毎週の会議の手順</a>のどれかに戻ってください。</p>` },
+      <p>確かめたら、<a href="#attach">ChatGPTに添付する手順</a>、<a href="#voice-memo">ボイスメモの手順</a>、<a href="#steps">Texterの手順</a>のどれかに戻ってください。</p>` },
     { id: 'faq', title: 'よくある質問', html: `
       <article><h3>ChatGPTとTexterは、どちらが正確ですか</h3><p>同じ条件で比べていないので、分かりません。見本の音声では、ChatGPTは「キャンペーン」を正しく書き、Texterは「キャンプオン」と誤りました（ChatGPTは2026年12月、Texterは同年10月の開発版で、各1回）。ただし、短い合成音声1本での結果です。手元の短い録音を両方で文字にして、人名と数字の間違いを数えてください。</p></article>
       <article><h3>Texterの要約だけで足りますか</h3><p>決定事項や「やること」を確かめるだけなら、足りる場合があります。録音を取り込むと、要約と作業の一覧が自動で作られます（要約は、無料版では1日3回まで。<a href="/guides/ai-minutes/">録音から議事録を作る手順</a>）。会社の書式にそろえる、メールの文面まで作るといった作業は、ChatGPTに頼んでください。</p></article>` },
@@ -2069,7 +2057,7 @@ const chatgptMeetings = {
   card: '会議の録音をためておくと、ChatGPTに「前回から何が変わった？」と聞けます。4回分の会議で試した回答を載せています（Premium）。',
   verified: '2026-12-21',
   published: '2026-12-21',
-  modified: '2026-12-21',
+  modified: '2026-12-24',
   iosOnly: true,
   title: 'ChatGPTで複数の会議の議事録を振り返る方法｜Texter',
   description: 'Texterにためた会議の文字起こしを、ChatGPTから読んで振り返る方法です。架空の定例会議4回分で、未解決の課題、変わった決定事項、担当と期限の一覧、根拠の発言の確認を試し、実際の回答と誤りを載せています。',
@@ -2261,6 +2249,8 @@ const chatgptMeetings = {
 <p>Texterのアプリの中でも、「思い出す」で複数のノートに質問できます（<a href="/guides/iphone-search-past-recordings/">過去の録音を質問して探す方法</a>）。ほかのアプリを使わずに済ませたいときは「思い出す」が手軽です。無料版でも1日3回まで使えるのが「思い出す」の利点です。</p>
 <p>ChatGPTから読むと、ふだんChatGPTでしている作業に、会議の記録をそのまま使えます。表にまとめた後で、そのまま報告のメールの下書きを頼むこともできます。</p>` },
     { id: 'conditions', title: '使える条件と、送る内容', html: `
+<div class="doc"><p><strong>加入する前に: 個人向けプランでつながることは、確かめていません</strong></p>
+<p>Texter MCPを試したのは、組織で使う有料のChatGPTだけです。個人向けのプラン（無料、Go、Plus、Pro）でつながるかは確かめておらず、Premiumに加入しても使えない可能性があります。Texter MCPだけが目的なら、つながることを確かめるまで、年額での加入は避けてください。<a href="https://chatgpt.com/plugins/plugin_asdk_app_6af6ad7b741c81919c457dd81e6c3ea0">ChatGPTのTexterのページ</a>に「プラグインをインストール」が出ないときは、加入しないでください。ボタンが出ても、ノートを読めるとは限りません。公式ヘルプには、無料プランとGoでは「プラグイン拡張機能を利用できません」とあります（2026年12月23日に確認）。Texterがこれに当たるかは、確かめていません。</p></div>
 <ul>
 <li>Premiumが必要です。自分で購入した自動更新のプランが有効なときに使えます。無料トライアル中も含みます。ファミリー共有で受け取ったプラン、紹介特典だけの期間、文字起こしチケットだけでは使えません。このほか、一部のPremiumでは、現在使えない場合があります</li>
 <li>iPhone版で、AppleかGoogleのアカウントでサインインし、ノートを同期している必要があります。使えるかどうかは、アプリの「設定」の「アカウント」で確かめてください</li>
