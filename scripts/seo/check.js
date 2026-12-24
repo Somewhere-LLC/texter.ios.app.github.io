@@ -18,7 +18,6 @@ const decode = (s) => s.replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/
 const text = (html) => decode(html.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ');
 const yen = (n) => `¥${n.toLocaleString('en-US')}`;
 const offlineTest = text(read('research/iphone-offline-transcription-test/index.html'));
-const homeText = text(read('index.html'));
 // How each plan's price is written on the pages. A swapped price/period pair must fail.
 const PRICE_AS_SHOWN = {
   lp: {
@@ -341,8 +340,42 @@ function checkUseCasePage(file, name, html, errors) {
   if (shown !== read('assets/guides/video-subtitles/sample.srt').replace(/\r/g, '').trim()) errors.push(`${file}: the SRT on the page differs from the exported file`);
 }
 
+// scripts/guides/apps.js types the free limits and plan hours by hand, so each must match the page it comes from:
+// [how the use-case pages write it, the value, the source page, how the source writes it].
+const WATCH_GUIDE = 'guides/apple-watch-recording-transcription/index.html';
+const PLAN_HOURS = '1回3分、1日15分 無料と同じ 5時間/月 10時間/月 10時間/月 20時間/月';
+const LIMITS = [
+  [/1回(\d+)分/g, '3', 'pricing/index.html', PLAN_HOURS],
+  [/(?<!キーボード )1日(\d+)分/g, '15', 'pricing/index.html', PLAN_HOURS],
+  [/キーボード 1日(\d+)分/g, '3', 'pricing/index.html', '音声入力キーボードは、1日3分'],
+  [/音声(\d+)分/g, '60', 'pricing/index.html', '合計で音声60分まで'],
+  [/(?<!画像の文字起こし |写真を文字にする )1日(\d+)回/g, '3', 'pricing/index.html', '要約 3回/日'],
+  [/(?:画像の文字起こし|写真を文字にする) 1日(\d+)回/g, '5', 'pricing/index.html', '画像の文字起こし 5回/日'],
+  [/1回([\d,]+)字/g, '300', 'pricing/index.html', '1入力300字'],
+  [/1日([\d,]+)字/g, '1,000', 'pricing/index.html', '1日1,000字'],
+  [/月額[^。年]{0,14}1か月に(\d+)時間/g, '5', 'pricing/index.html', PLAN_HOURS],
+  [/年額[^。]{0,14}1か月に(\d+)時間/g, '10', 'pricing/index.html', PLAN_HOURS],
+  [/1ファイル(\d+)GB/g, '1', 'pricing/index.html', 'クラウドで文字起こし 1GB'],
+  [/1GB、(\d+)時間/g, '2', 'pricing/index.html', '1GB、2時間 1GB、2時間'],
+  [/1ファイル(\d+)時間/g, '4', 'pricing/index.html', '1本4時間まで'],
+  [/最大(\d+)人/g, '10', 'pricing/index.html', '最大10人'],
+  [/およそ(\d+)分/g, '18', WATCH_GUIDE, '無料版はおよそ18分'],
+  [/無料版は(\d+)分|(?<!\d)(\d+)分が目安/g, '15', WATCH_GUIDE, '無料版は15分'],
+  [/Premium[はで](\d+)時間/g, '2', WATCH_GUIDE, 'Premiumは2時間'],
+  [/watchOS (\d+)以降/g, '11', WATCH_GUIDE, 'watchOS 11以降'],
+];
+// Claims the app cannot keep: audio may go to the cloud when the iPhone cannot process it.
+const NEVER = /端末(内|の中)だけで|端末の外(へ|に)は?(一切|絶対に)?(出|送)(ません|りません)|外部(へ|に)は?(一切|絶対に)?送(りません|らない)|完全(無料|オフライン)/;
+
+// The review excerpts on the home page and /facts/ are exactly the ones in app-facts.js.
+function checkReviews(file, html, errors) {
+  const box = (html.match(/<section[^>]*id="(?:reviews|voices)"[\s\S]*?<\/section>/) || [''])[0];
+  const shown = [...box.matchAll(/<blockquote[^>]*>(?:<p>)?([\s\S]*?)(?:<\/p>|<\/blockquote>)/g)].map((m) => text(m[1]).trim().replace(/^「|」$/g, ''));
+  if (JSON.stringify(shown) !== JSON.stringify(facts.reviews.map((r) => r.text))) errors.push(`${file}: the reviews differ from app-facts.js`);
+}
+
 // The pages for readers who are choosing an app, and /facts/ (scripts/guides/apps.js).
-function checkApp(a, html, errors) {
+function checkApp(a, html, files, errors) {
   const file = `${a.slug}/index.html`;
   const graph = nodes(jsonLd(html, file, errors));
   const webpage = graph.find((node) => [].concat(node['@type']).includes('WebPage'));
@@ -362,9 +395,12 @@ function checkApp(a, html, errors) {
   if (a.waitsOnDevice ? autoUpload.test(text(html)) || !main.includes('「クラウドで文字起こし」に戻し') : !autoUpload.test(main)) errors.push(`${file}: wrong or missing note on when audio goes to the cloud`);
   // Structured data may only list prices the page shows.
   for (const offer of graph.flatMap((node) => node.offers || [])) if (offer.price && !main.includes(yen(offer.price))) errors.push(`${file}: the structured data lists ${yen(offer.price)}, which the page does not show`);
-  // Test results are copied from the test page, and reviews from the home page.
+  // Limits and test results are copied from other pages.
+  const page = text(html);
+  for (const [pattern, value] of LIMITS) for (const m of page.matchAll(pattern)) if ((m[1] || m[2]) !== value) errors.push(`${file}: "${m[0]}" should say ${value}`);
+  for (const [source, values] of a.evidence) for (const v of values) for (const [name, body] of [[file, page], [`${source}/index.html`, text(files[`${source}/index.html`])]]) if (!body.includes(v)) errors.push(`${name}: does not say "${v}", which /${a.slug}/ takes from /${source}/`);
+  if (NEVER.test(page)) errors.push(`${file}: a claim the app cannot keep: ${page.match(NEVER)[0]}`);
   if (html.includes('かかった時間（中央値）')) for (const [label, done, time] of offlineRows) if (!offlineTest.includes(`${label.match(/（\d+分）/)[0]} ${done} ${time}`) || !main.includes(`${label} ${done} ${time}`)) errors.push(`${file}: ${label} differs from the offline test page`);
-  for (const m of html.matchAll(/<blockquote class="voice"><p>([\s\S]*?)<\/p><cite>([\s\S]*?)<\/cite>/g)) if (!homeText.includes(text(m[1]).trim()) || !homeText.includes(text(m[2]).trim())) errors.push(`${file}: a review differs from the home page: ${text(m[2]).trim()}`);
   // The visible questions and answers and the structured data must be the same.
   const shown = [...((html.match(/<section class="sec" id="faq"[\s\S]*?<\/section>/) || [''])[0]).matchAll(/<article id="[^"]+"><h3>([\s\S]*?)<\/h3>([\s\S]*?)<\/article>/g)].map((m) => [text(m[1]).trim(), text(m[2]).trim()]);
   const listed = (webpage?.mainEntity || []).map((q) => [q.name, text(q.acceptedAnswer.text).trim()]);
@@ -388,7 +424,11 @@ function run(files, { stale = true } = {}) {
   checkJaInterview(files['interview/index.html'], errors);
   checkUseCasePage('subtitle/index.html', 'subtitle', files['subtitle/index.html'], errors);
   checkUseCasePage('hearing-support/index.html', 'hearing', files['hearing-support/index.html'], errors);
-  for (const a of apps) checkApp(a, files[`${a.slug}/index.html`], errors);
+  for (const a of apps) checkApp(a, files[`${a.slug}/index.html`], files, errors);
+  for (const [, , source, phrase] of LIMITS) if (!text(files[source]).includes(phrase)) errors.push(`${source}: no longer says "${phrase}". Check the limits on the use-case pages`);
+  for (const file of ['index.html', 'facts/index.html']) checkReviews(file, files[file], errors);
+  const stores = [...guides, ...research, ...apps].map((g) => g.store);
+  if (new Set(stores).size !== stores.length) errors.push('two pages share a campaign token (store)');
   checkSite(files, errors);
   return errors;
 }
@@ -494,7 +534,15 @@ if (process.argv.includes('--self-test')) {
     ['watch page says recordings go to the cloud by themselves', 'apple-watch-recording-app/index.html', (s) => s.replace('この方法に戻してください。', '端末内で処理できないときは、自動でクラウドへ送る場合があります。')],
     ['app page structured data lists a price that is not shown', 'facts/index.html', (s) => s.replace(/¥8,800/g, '年額')],
     ['app page test result differs from the test page', 'offline-transcription-app/index.html', (s) => s.replace('5分56秒', '5分50秒')],
-    ['app page review differs from the home page', 'facts/index.html', (s) => s.replace('期待以上でした', '最高でした')],
+    ['app page free limit is wrong', 'free-transcription-app/index.html', (s) => s.replace('1日15分まで', '1日20分まで')],
+    ['app page summary limit is wrong', 'meeting-minutes-app/index.html', (s) => s.replace('1日3回まで', '1日5回まで')],
+    ['app page plan hours are wrong', 'facts/index.html', (s) => s.replace('1か月に5時間', '1か月に8時間')],
+    ['pricing page changes a limit the app pages repeat', 'pricing/index.html', (s) => s.replaceAll('1日15分', '1日20分')],
+    ['app page number differs from its source', 'lecture-transcription-app/index.html', (s) => s.replaceAll('12,697文字', '12,679文字')],
+    ['source page changes a number an app page repeats', 'guides/multi-speaker-meeting-minutes/index.html', (s) => s.replaceAll('15分44秒', '15分40秒')],
+    ['app page promises that audio never leaves the iPhone', 'free-transcription-app/index.html', (s) => s.replace('まずiPhoneの中で処理します', '端末内だけで処理します')],
+    ['home page review is edited', 'index.html', (s) => s.replace('よほど元のPDFの文字がかすれているなどない限りは、', '')],
+    ['app page review differs from the original', 'facts/index.html', (s) => s.replace('期待以上でした', '最高でした')],
     ['app page App Store link loses its campaign', 'meeting-minutes-app/index.html', (s) => s.replace('?pt=489812&amp;ct=app-meeting-end&amp;mt=8"', '"')],
     ['app page question edited only in HTML', 'lecture-transcription-app/index.html', (s) => s.replace('<h3>英語の講義も文字にできますか？</h3>', '<h3>別の質問</h3>')],
     ['app page answer edited only in the structured data', 'apple-watch-recording-app/index.html', (s) => s.replace('"text": "\\u003cp>', '"text": "\\u003cp>追記。')],

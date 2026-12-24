@@ -22,6 +22,13 @@ module.exports = {
   prices: { weekly: 600, monthly: 1800, yearly: 8800 },
   // JPY, from the App Store listing (checked 2026-12-24). Shown on /pricing/ and the pages of scripts/guides/apps.js.
   jaPlans: { ticket: 500, semiannual: 5400, tenHours: 3000, twentyHours: 6000, chargeRealtime: 2000, chargeAmazon: 2000, chargeTranslate: 1300 },
+  // App Store reviews on the home page and /facts/. Each is an excerpt, word for word (compared with the App Store on 2026-12-24).
+  // （前略） and （後略） mark what is left out. Reviewer names stay off the site.
+  reviews: [
+    { about: 'ライターの方', posted: '2021年12月', text: 'ライターです。ここまで、性能が良いとは期待以上でした！これまで全て手打ちしていたときに比べて随分助かります。早速一年で契約しました。（後略）' },
+    { about: 'ご家族との会話・聴覚サポート', posted: '2021年3月', text: '補聴器をつけても、聞き取る事が難しい母に画面を見せて理解してもらえるので、とても助かっております。' },
+    { about: '画像の文字起こし', posted: '2020年12月', text: '（前略）OCRが他のスキャナーアプリなどと比較しても速くて正確です。よほど元のPDFの文字がかすれているなどない限りは、ほぼ100%の精度で読み取ってくれます。（後略）' },
+  ],
   // JPY, from the Google Play catalog for Japan. Shown on /pricing/ only.
   androidJapan: { checked: '2026-11-26', monthly: 1800, semiannual: 5400, yearly: 8800, ticket: 500, chargeRealtime: 1800, chargeTranslate: 1200 },
   ja: {

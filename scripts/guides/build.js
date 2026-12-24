@@ -5,7 +5,7 @@ for (const g of guides) if (!g.card || !groups.some((gr) => gr.id === g.group)) 
 for (const c of index.extraCards) if (!groups.some((gr) => gr.id === c.group) || !require('fs').existsSync(require('path').join(__dirname, '..', '..', c.href, 'index.html'))) throw new Error(`extra card needs an existing group and page: ${c.href}`);
 const pricing = require('./pricing');
 const { research } = require('./research');
-const { PUBLISHED: APPS_PUBLISHED, CHECKED: APPS_CHECKED, apps, handWritten } = require('./apps');
+const { PUBLISHED: APPS_PUBLISHED, apps, handWritten } = require('./apps');
 // Guides and tests whose readers may still be choosing an app: each points to the use-case page on the same subject.
 const APP_FOR = {
   'ai-minutes': 'meeting-minutes-app',
@@ -449,7 +449,7 @@ function renderApp(a) {
         description: a.description,
         inLanguage: 'ja',
         datePublished: APPS_PUBLISHED,
-        dateModified: APPS_CHECKED,
+        dateModified: a.checked,
         isPartOf: { '@id': SITE_ID },
         about: { '@id': `${SITE}/#app` },
         publisher: { '@id': ORG_ID },
@@ -469,7 +469,7 @@ function renderApp(a) {
 <h1>${esc(a.h1)}</h1>
 <p class="lead">${esc(a.lead)}</p>
 <p class="try"><a href="${appStoreHref(`${a.store}-top`)}" target="_blank" rel="noopener noreferrer" data-cta="${a.store}-top" data-store="app_store">無料で試す（App Store）</a></p>
-<p class="meta">確認日 <time datetime="${APPS_CHECKED}">${APPS_CHECKED}</time>（Texter運営）</p>
+<p class="meta">確認日 <time datetime="${a.checked}">${a.checked}</time>（Texter運営）</p>
 <section class="points" aria-labelledby="points-h"><h2 id="points-h">要点</h2><ul>${a.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></section>${a.hero ? `\n<div class="hero-shots">${a.hero}</div>` : ''}
 <nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">目次</h2><ul>${toc.map((s) => `<li><a href="#${s.id}">${esc(s.title)}</a></li>`).join('')}</ul></nav>
 ${sections}${qa}
