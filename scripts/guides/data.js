@@ -1884,6 +1884,8 @@ const chatgptAudio = {
   store: 'guide-chatgpt-audio',
   topProof: '同じ録音（5分×3本）を文字にすると、10字以上のまとまった抜けは、ボイスメモが11か所、Texterが0か所でした。11か所のうち10か所は講義の録音です。比べる元の文章はTexterと同じ系統の認識で下書きしたので、Texterに有利な可能性があります（<a href="#redo">測り方</a>）。',
   topNote: '録音済みのファイルを取り込む場合、無料の分は合わせて音声60分ぶんほどです。毎月は戻りません。アプリで録音しながらの文字起こしは、無料では1回約3分までです。',
+  // The code holds the App Store link with ct=guide-chatgpt-audio-qr. Make it again if the link changes.
+  topQr: { src: '/assets/guides/chatgpt-audio-transcription/app-store-qr.svg', alt: 'App StoreのTexterのページを開くQRコード', text: 'iPhoneで読み取ると、アプリのページが開きます' },
   topLabel: '6分を超える録音を無料で文字にする（App Store）',
   sections: [
     { id: 'summary', cta: 'table', title: '録音の長さと用途で選ぶ、4つの方法', html: `
