@@ -427,6 +427,8 @@ function run(files, { stale = true } = {}) {
   for (const a of apps) checkApp(a, files[`${a.slug}/index.html`], files, errors);
   for (const [, , source, phrase] of LIMITS) if (!text(files[source]).includes(phrase)) errors.push(`${source}: no longer says "${phrase}". Check the limits on the use-case pages`);
   for (const file of ['index.html', 'facts/index.html']) checkReviews(file, files[file], errors);
+  const quoted = (html) => facts.reviews.some((r) => text(html).replace(/\s/g, '').includes(`「${r.text.replace(/\s/g, '')}」`));
+  for (const file of ['interview/index.html', 'hearing-support/index.html', 'pdf/texter-for-business.html']) if (!quoted(files[file] || read(file))) errors.push(`${file}: the review differs from app-facts.js`);
   const stores = [...guides, ...research, ...apps].map((g) => g.store);
   if (new Set(stores).size !== stores.length) errors.push('two pages share a campaign token (store)');
   checkSite(files, errors);
@@ -542,6 +544,8 @@ if (process.argv.includes('--self-test')) {
     ['source page changes a number an app page repeats', 'guides/multi-speaker-meeting-minutes/index.html', (s) => s.replaceAll('15分44秒', '15分40秒')],
     ['app page promises that audio never leaves the iPhone', 'free-transcription-app/index.html', (s) => s.replace('まずiPhoneの中で処理します', '端末内だけで処理します')],
     ['home page review is edited', 'index.html', (s) => s.replace('よほど元のPDFの文字がかすれているなどない限りは、', '')],
+    ['hearing page review is edited', 'hearing-support/index.html', (s) => s.replace('補聴器をつけても、聞き取る', '補聴器をつけても聞き取る')],
+    ['interview page review is edited', 'interview/index.html', (s) => s.replace('ここまで、性能が', 'ここまで性能が')],
     ['app page review differs from the original', 'facts/index.html', (s) => s.replace('期待以上でした', '最高でした')],
     ['app page App Store link loses its campaign', 'meeting-minutes-app/index.html', (s) => s.replace('?pt=489812&amp;ct=app-meeting-end&amp;mt=8"', '"')],
     ['app page question edited only in HTML', 'lecture-transcription-app/index.html', (s) => s.replace('<h3>英語の講義も文字にできますか？</h3>', '<h3>別の質問</h3>')],
