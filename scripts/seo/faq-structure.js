@@ -6,12 +6,15 @@ const ORDER = [
   { id: 'files', ja: 'ファイルの文字起こし', en: 'Transcribing files', items: ['import', 'import-troubleshooting', 'import-service', 'wrong-language', 'cloud-link', 'silence-cut', 'import-limit'] },
   { id: 'speakers', ja: '話者識別・言語・翻訳', en: 'Speakers, languages, and translation', items: ['speaker-diarization', 'speaker-diarization-free', 'languages', 'translate-how'] },
   { id: 'image', ja: '画像とPDF', en: 'Images and PDFs', items: ['ocr-how', 'ocr-accuracy'] },
-  { id: 'ai', ja: '要約・タスク・AIチャット', en: 'Summaries, tasks, and AI chat', items: ['summary', 'action-items', 'ask-notes', 'ai-tools', 'topic-map', 'ai-title'] },
+  { id: 'ai', ja: '要約・タスク・AIチャット', en: 'Summaries, tasks, and AI chat', items: ['summary', 'action-items', 'ask-notes', 'chatgpt-minutes', 'ai-tools', 'topic-map', 'ai-title'] },
   { id: 'manage', ja: 'ノートの管理と共有', en: 'Managing and sharing notes', items: ['folders', 'export', 'share-choice', 'slack', 'reminder', 'display', 'subtitle-off'] },
   { id: 'premium', ja: '料金・Premium・支払い', en: 'Pricing, Premium, and billing', items: ['price', 'free-limits', 'premium-what', 'platform-diff', 'charge', 'restore', 'billing', 'cancel', 'business'] },
   { id: 'privacy', ja: 'プライバシー・データの扱い', en: 'Privacy and your data', items: ['storage', 'data-sent', 'ai-training'] },
   { id: 'support', ja: '困ったとき', en: 'Troubleshooting and contact', items: ['not-suited', 'voice-permission', 'contact'] },
 ];
+
+// Questions that exist only in Japanese, because the guide they link to has no English version.
+const JA_ONLY = new Set(['chatgpt-minutes']);
 
 const OVERRIDES = {
   ja: {
@@ -117,7 +120,7 @@ function arrange(lang, sections) {
   return ORDER.map((s) => ({
     id: s.id,
     title: s[lang],
-    items: s.items.map((id) => {
+    items: s.items.filter((id) => lang === 'ja' || !JA_ONLY.has(id)).map((id) => {
       const base = items[id];
       const over = overrides[id];
       if (!base && !over) throw new Error(`faq ${lang}: unknown question ${id}`);

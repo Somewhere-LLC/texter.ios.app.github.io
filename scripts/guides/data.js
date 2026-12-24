@@ -1864,7 +1864,7 @@ codex mcp login texter</pre>
   },
 };
 
-// The ChatGPT conditions were read on the official help pages on 2026-12-23 and can change. Model names appear in the lead, "summary", the first and third answers, "attach-conditions", "attach", "prompt" and "method".
+// The ChatGPT conditions were read on the official help pages on 2026-12-23 and can change. Model names appear in the description, the lead, "summary", the first and third answers, "attach-conditions", "attach", "prompt" and "method".
 const chatgptAudio = {
   slug: 'chatgpt-audio-transcription',
   group: 'ai',
@@ -1873,26 +1873,28 @@ const chatgptAudio = {
   metaLabel: '確認日',
   metaDate: '2026-12-23',
   published: '2026-12-23',
-  modified: '2026-12-23',
+  modified: '2026-12-24',
   iosOnly: true,
-  title: 'ChatGPTで音声ファイルを文字起こしする方法｜iPhoneのボイスメモ・長時間録音の活用ガイド',
-  description: 'ChatGPTに音声ファイルを添付して文字起こしできる条件（プラン、長さ、形式）と、iPhoneのボイスメモや長い録音を文字にしてから、ChatGPTで議事録や要約にする手順です。録音に合う方法を選ぶ表、コピーして使うプロンプト、仕上がりの見本も載せました。',
+  title: 'ChatGPTで音声ファイルを文字起こしする方法｜無料版と6分超の録音の対処',
+  description: 'ChatGPTに音声を添付して文字起こしできるのは、対象の有料プランで1件6分までです（GPT-6の「即時」、2026年12月23日確認）。無料版や長い会議の録音を、iPhoneで文字にしてから、ChatGPTで議事録や要約にする手順とプロンプトを紹介します。',
   crumb: 'ChatGPTで音声ファイルを文字起こしする方法',
   h1: 'ChatGPTで音声ファイルを文字起こしする方法',
-  lead: 'ChatGPTでは、対象の有料プランでGPT-6の「即時」モードを選ぶと、1件6分までの録音を添付して文字起こしを頼めます（<a href="#attach-conditions">2026年12月23日に確認した条件</a>。GPT-6.3 Astraは別の条件です）。無料プランのときや、録音が長いときは、iPhoneの「ボイスメモ」か文字起こしアプリのTexterで先に文字にして、その文章を渡してください。合う方法は、<a href="#summary">この下の表</a>で選べます。',
+  lead: 'ChatGPTに音声ファイルを添付して文字起こしできるのは、対象の有料プランで、1件6分までです（GPT-6の「即時」モードの<a href="#attach-conditions">2026年12月23日に確認した条件</a>。GPT-6.3 Astraは別の条件です）。</p>\n<p class="lead">無料版の人と、6分を超える録音は、先にiPhoneで文字にして、その文章をChatGPTに貼ってください。iPhone 12以降（iOS 18以降）なら、まず標準の<a href="#voice-memo">「ボイスメモ」</a>を試してください。抜けが多いときや、もらった音声ファイルのときは、文字起こしアプリの<a href="#long">Texter</a>を使えます。無料の分が残っていれば、60分を超える録音も1件は文字にできます。合う方法は、<a href="#summary">この下の表</a>で選んでください。',
   image: '/img/ogp.png',
   store: 'guide-chatgpt-audio',
-  topLabel: 'Texterを無料で試す（App Store）',
+  topProof: '同じ録音（5分×3本）を文字にすると、10字以上のまとまった抜けは、ボイスメモが11か所、Texterが0か所でした。11か所のうち10か所は講義の録音です。比べる元の文章はTexterと同じ系統の認識で下書きしたので、Texterに有利な可能性があります（<a href="#redo">測り方</a>）。',
+  topNote: '無料の分は、全部の録音を合わせて音声60分ぶんほどです。毎月は戻りません。',
+  topLabel: '6分を超える録音を無料で文字にする（App Store）',
   sections: [
-    { id: 'summary', title: '録音の長さと用途で選ぶ、4つの方法', html: `
+    { id: 'summary', cta: 'table', title: '録音の長さと用途で選ぶ、4つの方法', html: `
       <p>表を上から見て、最初に当てはまる行を選んでください。毎週の会議のように、何回分もの録音にくり返し質問したいときは、4に進みます。ボイスメモの録音を読み返すだけなら、iPhone 12以降（iOS 18以降）は標準の「文字起こしを表示」で足ります。iPhone 11以前は3に進んでください。</p>
       <table class="compare"><thead><tr><th scope="col" style="width:32%">当てはまる状況</th><th scope="col">合う方法と、必要なもの</th></tr></thead><tbody>
         <tr><th scope="row">1. ボイスメモの録音で、文字起こしを読むと内容が分かる</th><td><strong><a href="#voice-memo">文字起こしをコピーして、ChatGPTに貼る</a></strong><br><strong>必要なもの:</strong> iPhone 12以降（iOS 18以降）。ChatGPTは無料プランでよく、Texterは要らない<br><strong>注意:</strong> 抜けた発言は、読むだけでは気づきにくい。数か所を録音と聞き比べる</td></tr>
         <tr><th scope="row">2. 録音が6分以内（GPT-6の「即時」モードの上限）で、ChatGPTの有料プランを使っている</th><td><strong><a href="#attach">ChatGPTに音声を添付する</a></strong><br><strong>必要なもの:</strong> <a href="#attach-conditions">対象の有料プランと、対応するモデル</a>。Texterは要らない<br><strong>注意:</strong> プランによっては文字にならない。<a href="#sample">見本の音声</a>で試し、使えないときは3に進む</td></tr>
         <tr><th scope="row">3. 1と2に当てはまらない（例: GPT-6の「即時」の上限の6分を超える録音で、ボイスメモでは間違いが多い。専門用語が多い。無料プランで、もらった音声ファイルを使いたい）</th><td><strong><a href="#long">Texterで文字にして、確かめた文章を貼る</a></strong><br><strong>必要なもの:</strong> Texter。無料で文字にできるのは、合わせて音声60分ぶんほど（録音によっては、もっと多い）。無料の分が残っていれば、60分を超える録音も1件は処理できる。ChatGPTは無料プランでよい<br><strong>注意:</strong> 使った分は、翌月も戻らない。初期設定では、音声をクラウドへ送る<br><strong>ほかの方法:</strong> ChatGPTのPlus、Pro、Business、Enterpriseの対象者は、GPT-6.3 Astraに添付できる場合もある（<a href="#attach-conditions">条件</a>。長さの上限は公式ヘルプに無く、試していない）</td></tr>
         <tr><th scope="row">4. 何回分もの会議について、ChatGPTにくり返し質問したい</th><td><strong><a href="#many">Texterにためたノートを、ChatGPTから読む</a></strong><br><strong>必要なもの:</strong> TexterのPremium（有料の定期購入）と、対応するChatGPT<br><strong>注意:</strong> ChatGPTの個人向けプランでつながるかは、確かめていない。<strong>加入しても使えない可能性がある</strong><br><strong>ほかの方法:</strong> 各回の文章を貼る。Premiumは要らない</td></tr>
-      </tbody></table>
-      <h3 id="enough">Texterが役立つ4つの場面と、測った結果</h3>
+      </tbody></table>` },
+    { id: 'enough', title: 'Texterが役立つ4つの場面と、測った結果', html: `
       <p>1か2で足りる人に、Texterは要りません。左の列から手順へ、右の列から測定の条件へ進めます。</p>
       <table class="compare"><thead><tr><th scope="col" style="width:26%">場面</th><th scope="col">Texterの運営者が測った結果（2026年12月）</th></tr></thead><tbody>
         <tr><th scope="row"><a href="#long">長い録音</a></th><td>90分の録音を、記録できた3回とも約6分で最後まで文字にした。設定を「この端末を優先」（iOS 26以降）に変え、充電中のiPhone 12 Proを機内モードにして測った。初期設定のクラウドの結果ではなく、文章の正確さも測っていない（<a href="#offline">90分の測定の条件</a>）</td></tr>
@@ -2057,7 +2059,7 @@ const chatgptAudio = {
       </ul>` },
   ],
   ctaTitle: '長い録音を、iPhoneで文字にする',
-  ctaLabel: '無料で音声ファイルを文字にする',
+  ctaLabel: '6分を超える録音を無料で文字にする',
   ctaBody: 'ボイスメモの録音をTexterに共有すると、文章と録音が1つのノートに残ります。録音を聞いて直した文章を、コピーしてChatGPTに渡してください。',
 };
 
