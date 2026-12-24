@@ -174,6 +174,10 @@ footer p{margin:12px 0 0}
 @media (max-width:400px){.nav ul .opt{display:none}}
 @media (max-width:560px){.nav ul a{padding:8px 5px;font-size:13px}.shot{width:calc(50% - 8px);margin-right:6px}.shot.wide{width:100%;max-width:320px;margin-right:0}.steps>li{padding:16px}.facts{grid-template-columns:1fr}.facts dd{margin-bottom:8px}.compare{font-size:14px}.compare th,.compare td{padding:10px}}
 </style>
+<style>
+.qr{display:none}
+@media (min-width:1024px) and (hover:hover) and (pointer:fine){.qr{display:flex;align-items:center;gap:14px;margin:16px 0 0}.qr img{display:block;width:135px;height:135px}.qr figcaption{font-size:14px;color:var(--sub)}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
@@ -189,6 +193,7 @@ footer p{margin:12px 0 0}
 <p>同じ録音（5分×3本）を文字にすると、10字以上のまとまった抜けは、ボイスメモが11か所、Texterが0か所でした。11か所のうち10か所は講義の録音です。比べる元の文章はTexterと同じ系統の認識で下書きしたので、Texterに有利な可能性があります（<a href="#redo">測り方</a>）。</p>
 <p class="try"><a href="https://apps.apple.com/jp/app/id1482592304?pt=489812&amp;ct=guide-chatgpt-audio-top&amp;mt=8" target="_blank" rel="noopener noreferrer" data-cta="guide-chatgpt-audio-top" data-store="app_store">6分を超える録音を無料で文字にする（App Store）</a></p>
 <p class="note">録音済みのファイルを取り込む場合、無料の分は合わせて音声60分ぶんほどです。毎月は戻りません。アプリで録音しながらの文字起こしは、無料では1回約3分までです。</p>
+<figure class="qr"><img src="/assets/guides/chatgpt-audio-transcription/app-store-qr.svg" alt="App StoreのTexterのページを開くQRコード" width="135" height="135" loading="lazy" decoding="async"><figcaption>iPhoneで読み取ると、アプリのページが開きます</figcaption></figure>
 <p class="meta">確認日 <time datetime="2026-12-23">2026-12-23</time></p>
 <nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">目次</h2><ul><li><a href="#summary">録音の長さと用途で選ぶ、4つの方法</a></li><li><a href="#enough">Texterが役立つ4つの場面と、測った結果</a></li><li><a href="#answers">ChatGPTで録音を文字起こし・要約するときの、3つの質問</a></li><li><a href="#attach-conditions">ChatGPTに音声を添付できる条件（2026年12月23日に確認）</a></li><li><a href="#attach">ChatGPTに音声ファイルを添付して文字起こしする手順</a></li><li><a href="#voice-memo">iPhoneのボイスメモをChatGPTで議事録にする</a></li><li><a href="#long">ボイスメモで足りない録音や、ほかの録音をTexterで文字にする</a></li><li><a href="#steps">Texterで文字にして、ChatGPTに渡す手順</a></li><li><a href="#prompt">ChatGPTで議事録や要約にするプロンプトと、仕上がりの見本</a></li><li><a href="#with-texter">端末の中で文字にする方法と、単語登録の効果</a></li><li><a href="#many">毎週の会議について、ChatGPTにくり返し質問する</a></li><li><a href="#notes">録音を送る前に確かめること</a></li><li><a href="#faq">よくある質問</a></li><li><a href="#method">確認の範囲</a></li></ul></nav>
 <section class="sec" id="summary" aria-labelledby="summary-h"><h2 id="summary-h">録音の長さと用途で選ぶ、4つの方法</h2>

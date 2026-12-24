@@ -143,7 +143,7 @@ footer p{margin:12px 0 0}
 @media (max-width:560px){.nav ul a{padding:8px 5px;font-size:13px}.shot{width:calc(50% - 8px);margin-right:6px}.shot.wide{width:100%;max-width:320px;margin-right:0}.steps>li{padding:16px}.facts{grid-template-columns:1fr}.facts dd{margin-bottom:8px}.compare{font-size:14px}.compare th,.compare td{padding:10px}}
 `;
 
-const shell = ({ title, description, url, ld, body, ogType, L = LANG.ja, robots = 'index, follow', alternates = '', scripts = '' }) => `<!DOCTYPE html>
+const shell = ({ title, description, url, ld, body, ogType, L = LANG.ja, robots = 'index, follow', alternates = '', scripts = '', styles = '' }) => `<!DOCTYPE html>
 <html lang="${L.lang}">
 <head>
 <meta charset="utf-8">
@@ -183,7 +183,7 @@ const shell = ({ title, description, url, ld, body, ogType, L = LANG.ja, robots 
 ${jsonForScript(ld)}
 </script>
 <style>${CSS}</style>
-</head>
+${styles}</head>
 <body>
 <a class="skip" href="#main">${L.skip}</a>
 <header class="nav"><div class="wrap">
@@ -209,6 +209,13 @@ const crumbLd = (url, items) => ({
   itemListElement: items.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: c.href ? `${SITE}${c.href}` : url })),
 });
 
+// A QR code beside the first button, for readers on a computer. Phones and tablets already have the button, so it stays hidden there.
+const QR_STYLE = `<style>
+.qr{display:none}
+@media (min-width:1024px) and (hover:hover) and (pointer:fine){.qr{display:flex;align-items:center;gap:14px;margin:16px 0 0}.qr img{display:block;width:135px;height:135px}.qr figcaption{font-size:14px;color:var(--sub)}}
+</style>
+`;
+const topQr = (g) => `\n<figure class="qr"><img src="${g.topQr.src}" alt="${esc(g.topQr.alt)}" width="135" height="135" loading="lazy" decoding="async"><figcaption>${esc(g.topQr.text)}</figcaption></figure>`;
 function renderGuide(g0, lang = 'ja') {
   const L = LANG[lang];
   const g = lang === 'en' ? { ...g0, ...g0.en } : g0;
@@ -272,12 +279,12 @@ function renderGuide(g0, lang = 'ja') {
   const body = `${crumbs(items, L)}
 <h1>${esc(g.h1)}</h1>
 <p class="lead">${g.lead}</p>${g.topProof ? `\n<p>${g.topProof}</p>` : ''}
-${topLink(g, L)}${g.topNote ? `\n<p class="note">${esc(g.topNote)}</p>` : ''}
+${topLink(g, L)}${g.topNote ? `\n<p class="note">${esc(g.topNote)}</p>` : ''}${g.topQr ? topQr(g) : ''}
 <p class="meta">${esc(g.metaLabel || L.metaLabel)} <time datetime="${g.metaDate || verified}">${g.metaDate || verified}</time></p>
 <nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">${L.tocLabel}</h2><ul>${g.sections.map((s) => `<li><a href="#${s.id}">${esc(s.title)}</a></li>`).join('')}</ul></nav>
 ${sections}${g.slug === 'iphone-search-past-recordings' ? '\n<aside class="toc" aria-label="取材での活用"><h2>取材音声を、次の原稿に生かす</h2><p>取材の文字起こしから過去の発言の確認まで。<a href="/interview/">取材向けの使い方・操作デモ・料金</a>をご覧ください。</p></aside>' : ''}${['video-subtitles', 'iphone-subtitled-video'].includes(g.slug) ? '\n<aside class="toc" aria-label="動画づくりでの活用"><h2>動画に字幕を付けたい方へ</h2><p>SRTと字幕付き動画の使い分け、実際の出力、料金の選び方は、<a href="/subtitle/">動画の字幕づくりのページ</a>にまとめています。</p></aside>' : ''}
 <section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">${esc(g.ctaTitle)}</h2><p>${esc(g.ctaBody)}${g.conditions || CONDITIONS}</p><div class="row">${appStoreLink(g, 'end', L)}${g.iosOnly ? '' : `<a class="btn btn-line" href="${facts.googlePlay}" target="_blank" rel="noopener noreferrer" data-cta="${g.store}-end" data-store="google_play">Google Playで見る</a>`}</div></section>`;
-  return shell({ title: g.title, description: g.description, url, ld, body, ogType: 'article', L, alternates });
+  return shell({ title: g.title, description: g.description, url, ld, body, ogType: 'article', L, alternates, styles: g.topQr ? QR_STYLE : '' });
 }
 
 function renderIndex() {
