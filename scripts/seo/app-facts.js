@@ -26,7 +26,7 @@ module.exports = {
   androidJapan: { checked: '2026-11-26', monthly: 1800, semiannual: 5400, yearly: 8800, ticket: 500, chargeRealtime: 1800, chargeTranslate: 1200 },
   ja: {
     alternateName: ['Texter 議事録・音声文字起こし', 'テキスター'],
-    description: '録音やボイスメモ、動画を文字にして、要約と「やること」までまとめる文字起こしアプリです。iPhoneの無料版は、録音ファイルなら合計で目安60分以上、録音しながらなら1回3分・1日15分まで。iPhone、iPad、Android対応。',
+    description: '録音やボイスメモ、動画を文字にして、要約と「やること」までまとめる文字起こしアプリです。iOS 26以降の対応iPhoneなら、録音ファイルは長さの上限なく無料です（「この端末を優先」を選んだ場合）。録音しながらなら、無料で1回3分・1日15分まで。iPhone、iPad、Android対応。',
     category: 'AI文字起こし・議事録アプリ',
     offers: { free: '無料', weekly: 'Premium 週額', monthly: 'Premium 月額', yearly: 'Premium 年額' },
     // Mirrors the feature headings on the LP.

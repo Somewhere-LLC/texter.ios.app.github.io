@@ -9,7 +9,7 @@ const PAGES = [['ogp-ja.html', 'ogp.png'], ['ogp-en.html', 'ogp-en.png']];
 const GUIDES = [
   ['ogp-guide.html', 'ogp-ai-minutes.png', { kind: '活用ガイド', h1: 'iPhoneのボイスメモから\n議事録を作る方法', sub: '取り込み方、人が直す3か所、仕上げた完成例' }],
   ['ogp-guide.html', 'ogp-offline-test.png', { kind: '実測', h1: '機内モードのiPhoneで\n文字起こしはできるか', sub: '30分と90分の録音を11回取り込んだ結果と、全回の値' }],
-  ['ogp-guide.html', 'ogp-voice-memos-test.png', { kind: '実測', h1: 'ボイスメモの文字起こしは\nどのくらい正確か', sub: '日本語の会議・説明会・講義を5分ずつ録音して測った結果' }],
+  ['ogp-guide.html', 'ogp-voice-memos-test.png', { kind: '実測', h1: 'ボイスメモの文字起こしは\nどのくらい正確か', sub: '会議・説明会・講義の音声を流し、5分ずつ録音した結果' }],
 ];
 (async () => {
   const browser = await puppeteer.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true, pipe: true,

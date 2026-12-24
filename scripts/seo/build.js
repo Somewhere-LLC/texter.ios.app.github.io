@@ -128,6 +128,7 @@ function render(lang) {
   const altUrl = (l) => `${SITE}${data[l].path}`;
   const entries = t.sections.flatMap((s) => s.items);
   for (const q of entries) checkAnswer(q.a, q.id);
+  if (entries.some((q) => q.cta) && !t.answerCtaLabel) throw new Error(`FAQ ${lang}: a question has a store button but answerCtaLabel is missing`);
   const ids = [...entries.map((q) => q.id), ...t.sections.flatMap((s) => [s.id, `${s.id}-h`]), 'main', 'toc-h', 'cta-h'];
   const dup = ids.find((id, i) => ids.indexOf(id) !== i);
   if (dup) throw new Error(`duplicate id on ${t.path}: ${dup}`);
