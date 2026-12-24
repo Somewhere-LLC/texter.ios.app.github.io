@@ -314,7 +314,7 @@ const sideButton = {
         <li>無料版のリアルタイム文字起こしは、1回約3分で止まり、1日15分までです。サイドボタンで始めた録音で会議全体を文字にするには、Premiumが必要です。長い会議を無料で文字にしたいときは、ボイスメモで録音してから取り込めます。手順は<a href="/guides/iphone-voice-memos-vs-texter/#import">iPhoneのボイスメモを文字起こしする方法</a>をご覧ください。取り込みの無料枠の目安は音声60分以上で、使った分は月が変わっても戻りません。iOS 26以降なら、動画広告を見て端末内の方式も選べます。条件は<a href="/pricing/">料金と利用条件</a>で確認できます</li>
         <li>録音する前に、参加者へ録音することを伝えてください</li>
       </ul>` },
-    { id: 'next', title: '録音のあとにすること', html: `<p>録音から議事録を仕上げる手順は、<a href="/guides/ai-minutes/">録音から議事録を作る方法</a>で説明しています。</p>
+    { id: 'next', title: '録音のあとにすること', html: `<p>録音から議事録を仕上げる手順は、<a href="/guides/ai-minutes/">ボイスメモから議事録を作る方法</a>で説明しています。</p>
       <p>Apple Watchで長く録音するときは、<a href="/guides/apple-watch-recording-transcription/">Apple Watchで長時間録音して文字起こしする方法</a>をご覧ください。</p>
       <p>取材を録音したあとは、文字起こしから内容の整理、過去の発言確認へつなげられます。<a href="/interview/">取材向けの活用例と操作デモ</a>をまとめました。</p>` },
     { id: 'method', title: '検証の条件', html: `
@@ -697,7 +697,7 @@ const voiceMemosVsTexter = {
     { id: 'notes', title: '選ぶ前の注意', html: `
       <ul>
         <li>Texterの無料版には上限があります。リアルタイムの文字起こしは1回3分、1日15分です。条件は<a href="/pricing/">料金と利用条件</a>で確認してください</li>
-        <li>Texterの「クラウドで文字起こし」は、音声をクラウドへ送ります。端末内の処理を優先する設定と、自動で音声を送る条件は<a href="/guides/iphone-offline-transcription/">端末内の文字起こしを優先する方法</a>で説明しています</li>
+        <li>Texterの「クラウドで文字起こし」は、音声をクラウドへ送ります。端末内の処理を優先する設定と、自動で音声を送る条件は<a href="/guides/iphone-offline-transcription/">オフライン文字起こしをする方法</a>で説明しています</li>
         <li>録音の精度は、環境や話し方しだいです。同じ録音で両方の誤りの率を比べた結果は、<a href="/research/iphone-voice-memos-vs-texter-accuracy/">比較の記事</a>に載せています（1台・5分×3本の値です）</li>
       </ul>` },
     { id: 'method', title: '確認の範囲', html: `
@@ -846,7 +846,7 @@ const watchGuide = {
       </ul>` },
     { id: 'know', title: '知っておきたいこと', html: `
       <ul>
-        <li><strong>音声の送り先</strong>。初期設定では、音声がインターネット経由で文字起こしのサービスに送られます。iPhone内の処理を優先するときは、準備の手順3で切り替えてください。設定と送信条件は、<a href="/guides/iphone-offline-transcription/">端末内の文字起こしを優先する方法</a>で説明しています</li>
+        <li><strong>音声の送り先</strong>。初期設定では、音声がインターネット経由で文字起こしのサービスに送られます。iPhone内の処理を優先するときは、準備の手順3で切り替えてください。設定と送信条件は、<a href="/guides/iphone-offline-transcription/">オフライン文字起こしをする方法</a>で説明しています</li>
         <li><strong>無料版とPremium</strong>。iPhoneの中で文字にするとき、Premiumは自動で始まります。無料版は、広告を見るボタンを押します。このとき、無料で使える分は減りません。減るのは、インターネット経由で文字にするときだけです。無料で使える分は、月が変わっても戻りません。条件は<a href="/pricing/">料金と利用条件</a>で確認できます</li>
         <li><strong>無音の自動削除</strong>。取り込み時の「無音を自動削除」（Premium）は、ファイルを取り込む機能です。Watchの録音には使えません</li>
         <li><strong>参加者への連絡</strong>。録音する前に、参加者へ録音することを伝えてください</li>
@@ -872,7 +872,7 @@ const watchGuide = {
       <h3>「この録音に使える文字起こし方式がありません」と出る</h3>
       <p>設定の「ファイルの文字起こし方法」で方法を選び直してください。Premiumや対象の紹介特典が終了したあとも「別の利用枠」を選んでいると、この表示が出ることがあります。音声はノートから書き出せます。</p>` },
     { id: 'next', title: '録音のあとにすること', html: `
-      <p>Watchの録音から作ったノートでも、要約を使えます。無料版は1日3回までです。録音から議事録を仕上げる手順は、<a href="/guides/ai-minutes/">録音から議事録を作る方法</a>で説明しています。</p>
+      <p>Watchの録音から作ったノートでも、要約を使えます。無料版は1日3回までです。録音から議事録を仕上げる手順は、<a href="/guides/ai-minutes/">ボイスメモから議事録を作る方法</a>で説明しています。</p>
       <p>iPhoneですぐ録音を始めたいときは、<a href="/guides/iphone-side-button-recording/">サイドボタンで録音を始める方法</a>もご覧ください。</p>
       <p>iPhoneのボイスメモで録った音声は、<a href="/guides/iphone-voice-memos-vs-texter/">ボイスメモを文字起こしする方法</a>で文字にできます。</p>` },
     { id: 'detail', title: 'くわしい条件', html: `

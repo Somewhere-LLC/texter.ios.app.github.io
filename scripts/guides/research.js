@@ -105,7 +105,7 @@ const offlineTest = {
         <li><h3>通信できるうちに、短い音声を1つ文字にする</h3><p>初回は、取り込んだときに言語データをダウンロードします。短い音声を1つ取り込み、文字になるまで待ってください。</p></li>
         <li><h3>機内モードにして、音声ファイルを取り込む</h3><p>「設定」→「ファイルをインポート」→「音声ファイルをインポート」で、ファイルを選びます。</p></li>
       </ol>
-      <p>方式の選び方は、<a href="/guides/iphone-offline-transcription/">端末内の文字起こしを優先する方法</a>で説明しています。</p>` },
+      <p>方式の選び方は、<a href="/guides/iphone-offline-transcription/">オフライン文字起こしをする方法</a>で説明しています。</p>` },
     { id: 'conditions', title: '測った条件', html: `
       <dl class="facts">
         <dt>端末</dt><dd>iPhone 12 Pro（iOS 26.6.1）</dd>
@@ -133,7 +133,7 @@ const offlineTest = {
         <li>90分より長い録音と、バッテリーだけで動かしたときの時間</li>
         <li>通信を戻した後の動き</li>
       </ul>
-      <p>アプリの版や、サーバーから配る設定によって、結果が変わる場合があります。通信できる状態では、端末内で処理できないときに、音声を自動でクラウドへ送る場合があります。条件は<a href="/guides/iphone-offline-transcription/#fallback">端末内の文字起こしを優先する方法</a>をご覧ください。</p>` },
+      <p>アプリの版や、サーバーから配る設定によって、結果が変わる場合があります。通信できる状態では、端末内で処理できないときに、音声を自動でクラウドへ送る場合があります。条件は<a href="/guides/iphone-offline-transcription/#fallback">オフライン文字起こしをする方法</a>をご覧ください。</p>` },
     { id: 'sources', title: '録音の出典', html: `
       <p>次の動画の音声を使いました。どれも<a href="https://www.digital.go.jp/resources/open_data/public_data_license_v1.0" target="_blank" rel="noopener noreferrer">公共データ利用規約（第1.0版）</a>に基づいて利用しています。Texter運営が、各動画の先頭の30分を切り出して音声の形式を変え、${shortCount}本をつないだ90分の録音も作りました。音声と文字起こしの結果は公開していません。</p>
       <ul>
