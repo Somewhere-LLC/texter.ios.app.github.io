@@ -261,14 +261,14 @@ const videoSubtitles = {
 
 const sideButton = {
   slug: 'iphone-side-button-recording',
-  modified: '2026-11-26',
+  modified: '2026-12-24',
   group: 'record',
   card: 'サイドボタンの長押しで、録音と文字起こしをすぐ始める設定です。',
   published: '2026-11-01',
   iosOnly: true,
   verified: '2026-11-01',
   metaLabel: '更新日',
-  metaDate: '2026-11-26',
+  metaDate: '2026-12-24',
   title: 'iPhoneのサイドボタン長押しで録音・文字起こしを始める方法｜設定手順と実例',
   description: 'iPhoneのサイドボタンを長押しして、Texterの録音と文字起こしを始める手順です。実機の設定画面と、設定項目が見つからない場合やSiriが開く場合に確かめることを紹介します。',
   crumb: 'サイドボタンで録音を始める方法',
@@ -311,7 +311,7 @@ const sideButton = {
     { id: 'notes', title: '始める前の注意', html: `
       <ul>
         <li>この機能はiPhoneのロック解除を必要とします。ロック中に押したときの動作は、今回確かめていません</li>
-        <li>無料版のリアルタイム文字起こしは、1回約3分で止まり、1日15分までです。サイドボタンで始めた録音で会議全体を文字にするには、Premiumが必要です。無料枠が残っていれば、<a href="/guides/ai-minutes/#voice-memo">ボイスメモの録音を取り込んで</a>文字にできます。枠は累積で、目安は音声60分以上です。iOS 26以降なら、動画広告を見て端末内の方式も選べます。条件は<a href="/pricing/">料金と利用条件</a>で確認できます</li>
+        <li>無料版のリアルタイム文字起こしは、1回約3分で止まり、1日15分までです。サイドボタンで始めた録音で会議全体を文字にするには、Premiumが必要です。長い会議を無料で文字にしたいときは、ボイスメモで録音してから取り込めます。手順は<a href="/guides/iphone-voice-memos-vs-texter/#import">iPhoneのボイスメモを文字起こしする方法</a>をご覧ください。取り込みの無料枠の目安は音声60分以上で、使った分は月が変わっても戻りません。iOS 26以降なら、動画広告を見て端末内の方式も選べます。条件は<a href="/pricing/">料金と利用条件</a>で確認できます</li>
         <li>録音する前に、参加者へ録音することを伝えてください</li>
       </ul>` },
     { id: 'next', title: '録音のあとにすること', html: `<p>録音から議事録を仕上げる手順は、<a href="/guides/ai-minutes/">録音から議事録を作る方法</a>で説明しています。</p>
@@ -332,7 +332,7 @@ const sideButton = {
 
 const pipGuide = {
   slug: 'iphone-pip-transcription',
-  modified: '2026-11-13',
+  modified: '2026-12-24',
   group: 'record',
   card: '資料やSafariを見ながら、小窓で文字起こしを確認します。',
   verified: '2026-11-01',
@@ -373,7 +373,7 @@ const pipGuide = {
         <li>文字にするのはマイクが拾った音です。イヤホンで聞いている動画の音は文字になりません</li>
         <li>録音する前に、参加者へ録音することを伝えてください</li>
       </ul>` },
-    { id: 'next', title: '関連するガイド', html: `<p>録音をすばやく始めるには<a href="/guides/iphone-side-button-recording/">サイドボタンのガイド</a>、録音を議事録にするには<a href="/guides/ai-minutes/">議事録のガイド</a>をご覧ください。</p>` },
+    { id: 'next', title: '関連するガイド', html: `<p>録音をすばやく始めるには<a href="/guides/iphone-side-button-recording/">サイドボタンのガイド</a>、録音を議事録にするには<a href="/guides/ai-minutes/">議事録のガイド</a>をご覧ください。</p><p>手元の動画に字幕を付けるときは、<a href="/guides/video-subtitles/">SRT字幕を作る方法</a>と<a href="/guides/iphone-subtitled-video/">字幕付き動画を作る方法</a>をご覧ください。</p>` },
     { id: 'method', title: '検証の条件', html: `
       <dl class="facts">
         <dt>検証した人</dt><dd>Texter運営</dd>
@@ -791,18 +791,18 @@ const offlineTranscription = {
 
 const watchGuide = {
   slug: 'apple-watch-recording-transcription',
-  modified: '2026-12-01',
+  modified: '2026-12-24',
   group: 'record',
   card: 'Apple Watchだけで録音し、iPhoneで文字にする手順と、うまくいかないときの対処をまとめました。',
   published: '2026-11-26',
   iosOnly: true,
   verified: '2026-11-26',
   metaLabel: '確認日',
-  title: 'Apple Watchで長時間録音して文字起こしする方法｜iPhoneで文字にする手順',
-  description: 'Apple Watchだけで録音できます。録音はあとでiPhoneに届き、Texterが文字にします。対応しているiPhoneなら、1時間を超える録音も、そのまま文字にすることが可能です。',
+  title: 'Apple Watchで長時間録音して文字起こしする方法｜何時間録れるか・無料の範囲',
+  description: 'Apple Watchだけで録音し、iPhoneのTexterで文字にする方法です。Apple Intelligence対応のiPhone（iOS 26以降）なら無料版でも時間の上限なし、それ以外は無料版15分、Premium2時間が目安です。準備の手順と、うまくいかないときの対処も載せています。',
   crumb: 'Apple Watchで長時間録音して文字起こしする方法',
   h1: 'Apple Watchで長時間録音して文字起こしする方法',
-  lead: 'Apple Watchだけで録音できます。録音はあとでiPhoneに届き、Texterが文字にします。対応しているiPhoneなら、1時間を超える録音も、そのまま文字にすることが可能です。',
+  lead: 'Apple Watchだけで録音できます。録音はあとでiPhoneに届き、Texterが文字にします。iOS 26以降でApple Intelligence対応のiPhoneなら、無料版でも時間の上限なく録音して文字にできます（電池と空き容量が続くかぎり。<a href="#prep">最初の準備</a>が必要で、無料版は文字にするとき、録音ごとに広告を見ます）。それ以外のiPhoneでは、無料版は15分、Premiumは2時間が目安です。',
   image: '/img/ogp.png',
   store: 'guide-apple-watch',
   sections: [
@@ -873,7 +873,8 @@ const watchGuide = {
       <p>設定の「ファイルの文字起こし方法」で方法を選び直してください。Premiumや対象の紹介特典が終了したあとも「別の利用枠」を選んでいると、この表示が出ることがあります。音声はノートから書き出せます。</p>` },
     { id: 'next', title: '録音のあとにすること', html: `
       <p>Watchの録音から作ったノートでも、要約を使えます。無料版は1日3回までです。録音から議事録を仕上げる手順は、<a href="/guides/ai-minutes/">録音から議事録を作る方法</a>で説明しています。</p>
-      <p>iPhoneですぐ録音を始めたいときは、<a href="/guides/iphone-side-button-recording/">サイドボタンで録音を始める方法</a>もご覧ください。</p>` },
+      <p>iPhoneですぐ録音を始めたいときは、<a href="/guides/iphone-side-button-recording/">サイドボタンで録音を始める方法</a>もご覧ください。</p>
+      <p>iPhoneのボイスメモで録った音声は、<a href="/guides/iphone-voice-memos-vs-texter/">ボイスメモを文字起こしする方法</a>で文字にできます。</p>` },
     { id: 'detail', title: 'くわしい条件', html: `
       <ul>
         <li><strong>何時間でも録音できる条件</strong>。iPhoneとWatchのTexterが、どちらも2.11.80以降であること。iPhoneが、iOS 26以降で、Apple Intelligenceに対応していること。iPhoneのTexterを、インターネットにつないで一度開いたあとに始めた録音であること。この動きは、サーバーから配信される設定で変わる場合があります</li>
@@ -2309,6 +2310,10 @@ const index = {
   h1: '活用ガイド',
   lead: '会議の議事録、取材の原稿、講義の復習、動画の字幕など、録音を文字にした後の進め方を、実際の画面と結果で紹介します。やりたいことに近いガイドからお読みください。',
   crumb: '活用ガイド',
+  // Hand-written pages that are listed with the guides of a group.
+  extraCards: [
+    { group: 'record', href: '/hearing-support/', title: '聴覚サポートで会話を文字にする使い方', card: '話している言葉をその場で文字にして、画面で見せながら会話を進める使い方です。無料版は1回3分までです。' },
+  ],
 };
 
 module.exports = { VERIFIED, guides: [interviewWriting, researchInterview, interviewTopics, lectureNotes, talkShowNotes, aiMinutes, meetingTasks, multiSpeakerMinutes, voiceMemosVsTexter, sideButton, watchGuide, pipGuide, searchNotes, chatgptAudio, aiToolsMcp, chatgptMeetings, offlineTranscription, subtitledVideo, videoSubtitles], index, groups };
