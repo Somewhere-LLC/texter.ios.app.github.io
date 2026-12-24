@@ -97,7 +97,7 @@ const OVERRIDES = {
     summary: { q: 'Can Texter write meeting minutes and summaries?',
       a: '<p>Yes. There are 20 templates, such as meeting minutes, interview, lecture, and structured summary. To summarize automatically after recording, set Auto Summary under Settings → Text &amp; Display → Summary &amp; Text Conversion Settings.</p>' },
     'ask-notes': { q: 'Can I ask questions about my past recordings?',
-      a: '<p>Yes. Tap the chat icon at the bottom right of a note and ask things like “What deadline did we agree on?” The note list also lets you ask across several notes. The free plan allows 3 questions a day, and Premium has no daily limit.</p>' },
+      a: '<p>Yes. Tap the chat icon at the bottom right of a note and ask things like “What deadline did we agree on?” The note list also lets you ask across several notes. The free plan allows 3 questions a day, and Premium removes that limit.</p>' },
     'ai-title': { q: 'Can Texter name notes automatically?',
       a: '<p>Yes. On iOS 26 or later, on devices where the on-device AI model is available, a title is added after recording.</p>' },
     export: { q: 'How do I share or export a note?',
