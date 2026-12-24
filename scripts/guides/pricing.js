@@ -42,12 +42,13 @@ const plansTable = `<div class="scroll"><table class="compare plans"><caption>iP
 <tr><th scope="row">手動の無音カット</th><td>動画広告を見て利用</td><td>無料と同じ</td><td>あり</td><td>あり</td><td>あり</td><td>あり</td></tr>
 <tr><th scope="row">広告</th><td>あり</td><td>バナーは無料と同じ。チケットの処理に動画広告なし</td><td>なし</td><td>なし</td><td>なし</td><td>なし</td></tr>
 </tbody></table></div>
+__PLANS_CTA__
 <p class="note">「別の利用枠」は、専用の文字起こし時間を使うクラウド方式です。Premiumまたは対象の紹介特典が必要です。</p>
 <p class="note">月額・年額の購入画面に無料体験が表示された方は、3日間無料で試せます。解約しない場合は体験終了後に課金され、自動更新されます。対応端末は、iPhone、iPad、Apple Watch、Apple Silicon搭載のMacです。</p>
 <ul class="note"><li>6ヶ月プラン（${yen(semiannual)}）は、新規にはアプリから選べません。枠は年額と同じです</li><li>週額プラン（${yen(weekly)}）は、解約時の案内でのみ表示されます。リアルタイムは1時間/月、「別の利用枠」は30分/月です</li><li>話者識別は、設定でオンにしたときに動きます。通信が必要です。無料とチケットで使えるのは、取り込む録音ファイルです。無料では、翻訳つきの話者識別は使えません。録音しながらの話者識別（ベータ）はPremiumで使えます。「別の利用枠」は最大10人に対応し、Premiumまたは対象の紹介特典が必要です</li><li>画像の文字起こしの1,000単位は、アプリ内部の集計単位です</li></ul>`;
 
 const sections = [
-  { id: 'choose', title: '条件別の選び方', html: `<div class="scroll"><table class="compare"><thead><tr><th scope="col">条件</th><th scope="col">候補</th></tr></thead><tbody>
+  { id: 'choose', title: '条件別の選び方', after: 'interview', html: `<div class="scroll"><table class="compare"><thead><tr><th scope="col">条件</th><th scope="col">候補</th></tr></thead><tbody>
 <tr><th scope="row">サブスクなしで、ときどき録音を文字にしたい</th><td>無料版。枠を使い切ったら文字起こしチケット</td></tr>
 <tr><th scope="row">iOS 26以降で、費用をかけず、広告は許容できる</th><td>無料版の「この端末を優先」（対応する端末・言語）</td></tr>
 <tr><th scope="row">毎月4時間以上のファイルを処理する</th><td>月額（${yen(monthly)}）。1年続けるなら年額（月あたり約¥733）。1時間ちょうどの音声なら、月3枚（${yen(ticket * 3)}）まではチケットが割安</td></tr>
@@ -91,7 +92,7 @@ const sections = [
 ];
 
 const page = {
-  modified: '2026-12-01',
+  modified: '2026-12-24',
   title: 'Texterの料金と利用条件｜無料枠、単発チケット、月額、年額の比較',
   description: `Texterの無料枠、文字起こしチケット（1時間${yen(ticket)}）、月額${yen(monthly)}、年額${yen(yearly)}を比較します。時間の数え方、1ファイルの上限、「無制限」の条件、iPhoneとAndroidの違いも載せています。`,
   h1: 'Texterの料金と利用条件',
