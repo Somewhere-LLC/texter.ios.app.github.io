@@ -7,6 +7,7 @@ const facts = require('./app-facts');
 const data = require('./faq-data');
 const { guides } = require('../guides/data');
 const { research } = require('../guides/research');
+const { apps, offlineRows } = require('../guides/apps');
 const { generate } = require('./build');
 
 const root = path.resolve(__dirname, '..', '..');
@@ -16,6 +17,7 @@ const voiceMemosGuide = 'guides/iphone-voice-memos-vs-texter/';
 const decode = (s) => s.replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
 const text = (html) => decode(html.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ');
 const yen = (n) => `¥${n.toLocaleString('en-US')}`;
+const offlineTest = text(read('research/iphone-offline-transcription-test/index.html'));
 // How each plan's price is written on the pages. A swapped price/period pair must fail.
 const PRICE_AS_SHOWN = {
   lp: {
@@ -221,7 +223,9 @@ function checkSite(files, errors) {
     const rel = m[1] === '' ? 'index.html' : `${m[1]}index.html`;
     if (!fs.existsSync(path.join(root, rel))) errors.push(`sitemap: ${m[1] || '/'} has no ${rel}`);
   }
-  for (const p of ['faq/', 'en/faq/', 'guides/', ...guides.map((g) => `guides/${g.slug}/`), ...guides.filter((g) => g.en).map((g) => `en/guides/${g.slug}/`), ...research.map((r) => `research/${r.slug}/`), 'pricing/', 'interview/', 'subtitle/', 'hearing-support/']) if (!sitemap.includes(`https://texter.work/${p}<`)) errors.push(`sitemap: missing ${p}`);
+  for (const p of ['faq/', 'en/faq/', 'guides/', ...guides.map((g) => `guides/${g.slug}/`), ...guides.filter((g) => g.en).map((g) => `en/guides/${g.slug}/`), ...research.map((r) => `research/${r.slug}/`), 'pricing/', 'interview/', 'subtitle/', 'hearing-support/', ...apps.map((a) => `${a.slug}/`)]) if (!sitemap.includes(`https://texter.work/${p}<`)) errors.push(`sitemap: missing ${p}`);
+  // Readers and crawlers reach these pages from the home page and from the guide index.
+  for (const a of apps) for (const rel of ['index.html', 'guides/index.html']) if (!files[rel].includes(`href="/${a.slug}/"`)) errors.push(`${rel}: does not link /${a.slug}/`);
   // Any Disallow, for any user agent (including AI crawlers such as OAI-SearchBot), hides pages from search.
   if (/^[ \t]*Disallow:[ \t]*\S/im.test(files['robots.txt'])) errors.push('robots.txt: has a Disallow rule');
   const alternates = {};
@@ -248,7 +252,7 @@ function checkSite(files, errors) {
       checkResearch(rel, html, files, errors);
       continue; // Research pages exist in Japanese only.
     }
-    if (rel.startsWith('guides/') || rel.startsWith('pricing/') || rel.startsWith('subtitle/') || rel.startsWith('hearing-support/')) {
+    if (rel.startsWith('guides/') || rel.startsWith('pricing/') || rel.startsWith('subtitle/') || rel.startsWith('hearing-support/') || apps.some((a) => rel === `${a.slug}/index.html`)) {
       checkGuide(rel, html, errors);
       continue; // Guides exist in Japanese only, so they have no hreflang pairs.
     }
@@ -306,7 +310,8 @@ function checkLocalLinks(file, html, errors) {
     const url = decode(match[1]);
     if (/^(https?:|data:|mailto:|tel:)/.test(url)) continue;
     const [pathname, hash] = url.split('#');
-    const target = pathname ? path.resolve(root, path.dirname(file), pathname.split('?')[0]) : path.join(root, file);
+    const from = pathname.startsWith('/') ? '.' : path.dirname(file);
+    const target = pathname ? path.resolve(root, from, pathname.split('?')[0].replace(/^\//, '')) : path.join(root, file);
     const resolved = pathname.endsWith('/') || (pathname && !path.extname(target)) ? path.join(target, 'index.html') : target;
     if (!fs.existsSync(resolved)) { errors.push(`${file}: missing ${url}`); continue; }
     if (hash && !read(path.relative(root, resolved)).includes(`id="${hash}"`)) errors.push(`${file}: missing anchor ${url}`);
@@ -335,6 +340,111 @@ function checkUseCasePage(file, name, html, errors) {
   if (shown !== read('assets/guides/video-subtitles/sample.srt').replace(/\r/g, '').trim()) errors.push(`${file}: the SRT on the page differs from the exported file`);
 }
 
+// scripts/guides/apps.js types the free limits and plan hours by hand, so each must match the page it comes from:
+// [what the number is, how the use-case pages write it, the value, the source page, how the source writes it].
+const PRICING = 'pricing/index.html';
+const WATCH_GUIDE = 'guides/apple-watch-recording-transcription/index.html';
+const PLAN_HOURS = '1回3分、1日15分 無料と同じ 5時間/月 10時間/月 10時間/月 20時間/月';
+const EXTRA_HOURS = '別の利用枠 なし なし 3時間/月 5時間/月 10時間/月 20時間/月';
+const LIMITS = [
+  ['free live transcription, one recording', /1回(\d+)分(?=まで|、|で)/g, '3', PRICING, PLAN_HOURS],
+  ['free live transcription, one day', /(?<!キーボード )1日(\d+)分/g, '15', PRICING, PLAN_HOURS],
+  ['free voice keyboard, one day', /キーボード 1日(\d+)分/g, '3', PRICING, '音声入力キーボードは、1日3分'],
+  ['free cloud and speaker-label quota', /音声(\d+)分(?=まで|以上)/g, '60', PRICING, '合計で音声60分まで'],
+  ['free summaries and AI chat, one day', /(?<!画像の文字起こし |写真を文字にする )1日(\d+)回/g, '3', PRICING, '要約 3回/日'],
+  ['free image transcription, one day', /(?:画像の文字起こし|写真を文字にする) 1日(\d+)回/g, '5', PRICING, '画像の文字起こし 5回/日'],
+  ['free cloud translation, one entry', /1回([\d,]+)字/g, '300', PRICING, '1入力300字'],
+  ['free cloud translation, one day', /1日([\d,]+)字/g, '1,000', PRICING, '1日1,000字'],
+  ['live hours of the monthly plan', /(?<!別の利用枠[^。]*)月額(?![^。]*別の利用枠)[^。年]{0,14}1か月に(\d+)時間/g, '5', PRICING, PLAN_HOURS],
+  ['live hours of the yearly plan', /(?<!別の利用枠[^。]*)年額(?![^。]*別の利用枠)[^。]{0,14}1か月に(\d+)時間/g, '10', PRICING, PLAN_HOURS],
+  ['live hours of the 10-hour plan', /10時間プラン ¥[\d,]+\/月 1か月に(\d+)時間/g, '10', PRICING, PLAN_HOURS],
+  ['live hours of the 20-hour plan', /20時間プラン ¥[\d,]+\/月 1か月に(\d+)時間/g, '20', PRICING, PLAN_HOURS],
+  ['separate quota of the monthly plan', /月額が(\d+)時間/g, '3', PRICING, EXTRA_HOURS],
+  ['separate quota of the yearly plan', /年額が(\d+)時間/g, '5', PRICING, EXTRA_HOURS],
+  ['separate quota, one file', /(?<!チケット[^。]*)1ファイル(\d+)時間/g, '4', PRICING, '1本4時間まで'],
+  ['ticket, how much audio', /1枚で音声(\d+)時間|(\d+)時間ぶん(?:で)? ?¥/g, '1', PRICING, '1枚で音声1時間'],
+  ['ticket, one file', /(?<!別の利用枠[^。]*)1本(\d+)時間まで/g, '2', PRICING, '120分を超える音声はチケットでは処理できません'],
+  ['cloud transcription, file size', /1ファイル(\d+)GB/g, '1', PRICING, 'クラウドで文字起こし 1GB'],
+  ['cloud transcription, file length', /1GB、(\d+)時間/g, '2', PRICING, '1GB、2時間 1GB、2時間'],
+  ['speakers in the separate quota', /最大(\d+)人/g, '10', PRICING, '最大10人'],
+  ['free Watch recording in the cloud', /無料版はおよそ(\d+)分|1件およそ(\d+)分/g, '18', WATCH_GUIDE, '無料版はおよそ18分'],
+  ['free Watch recording', /無料版は(\d+)分|(?<!\d)(\d+)分が目安/g, '15', WATCH_GUIDE, '無料版は15分'],
+  ['Premium Watch recording', /Premium[はで](\d+)時間|(\d+)時間が目安/g, '2', WATCH_GUIDE, 'Premiumは2時間'],
+  ['iOS version for on-device transcription', /iOS (\d+)以降(?:の、?対応|で、?Apple Intelligence|のiPhoneで「この端末を優先)/g, '26', PRICING, 'iOS 26以降の対応する端末と音声の言語なら'],
+  ['oldest iOS version', /iOS (\d+)以降(?:が必要|。|のiPhoneでは「クラウド)/g, '16', 'facts/index.html', 'iOS / iPadOS 16.0以降'],
+  ['watchOS version', /watchOS (\d+)以降/g, '11', WATCH_GUIDE, 'watchOS 11以降'],
+];
+// A price next to a plan name must be that plan's price: the list of known prices alone would miss two swapped ones.
+const { ticket, tenHours, twentyHours } = facts.jaPlans;
+const PLAN_PRICES = [
+  ['monthly plan', /月額[（ ]?(¥[\d,]+)/g, facts.prices.monthly],
+  ['yearly plan', /年額[（ ]?(¥[\d,]+)/g, facts.prices.yearly],
+  ['yearly plan', /(¥[\d,]+)\/年/g, facts.prices.yearly],
+  ['10-hour plan', /10時間プラン ?(¥[\d,]+)/g, tenHours],
+  ['20-hour plan', /20時間プラン ?(¥[\d,]+)/g, twentyHours],
+  ['ticket', /(¥[\d,]+)のチケット/g, ticket],
+  ['ticket', /チケット(?:（[^）]{0,12}?)? ?(¥[\d,]+)/g, ticket],
+  ['ticket', /1時間ぶん(?:で)? ?(¥[\d,]+)/g, ticket],
+];
+// Claims the app cannot keep: audio may go to the cloud when the iPhone cannot process it. While the iPhone is offline (その間は) nothing is sent.
+const NEVER = /端末(内|の中)だけで|(?<!その間は[^。]*)(端末の外|外部|外|クラウド|サーバー|インターネット)(へ|に)は?、?(一切|絶対に|決して)?(出|出し|送り|送信し|アップロードし|送られ|送信され|アップロードされ)ません|外部(へ|に)は?送らない|完全に?(無料|オフライン)/;
+// The day a page was checked is shown to readers: a real day, written the same way everywhere, and not in the future (Japan time).
+const today = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+const validDay = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d) && !Number.isNaN(Date.parse(d)) && new Date(d).toISOString().slice(0, 10) === d && d <= today();
+
+// The review excerpts on the home page and /facts/ are exactly the ones in app-facts.js.
+function checkReviews(file, html, errors) {
+  const box = (html.match(/<section[^>]*id="(?:reviews|voices)"[\s\S]*?<\/section>/) || [''])[0];
+  const shown = [...box.matchAll(/<blockquote[^>]*>(?:<p>)?([\s\S]*?)(?:<\/p>|<\/blockquote>)/g)].map((m) => text(m[1]).trim().replace(/^「|」$/g, ''));
+  if (JSON.stringify(shown) !== JSON.stringify(facts.reviews.map((r) => r.text))) errors.push(`${file}: the reviews differ from app-facts.js`);
+  const order = facts.reviews.map((r) => text(box).indexOf(r.about));
+  if (order.some((at, i) => at < 0 || at < order[i - 1])) errors.push(`${file}: the review headings are missing or in another order`);
+  for (const r of facts.reviews) if (!postedAfter(box, r)) errors.push(`${file}: the review under "${r.about}" needs the month it was posted (${r.posted})`);
+}
+// The first month written after a review must be the month that review was posted.
+const squeeze = (html) => text(html).replace(/\s/g, '');
+const postedAfter = (html, r) => (squeeze(html).split(squeeze(r.text))[1] || '').match(/\d{4}年\d{1,2}月の投稿/)?.[0] === `${r.posted}の投稿`;
+
+// The pages for readers who are choosing an app, and /facts/ (scripts/guides/apps.js).
+function checkApp(a, html, files, errors) {
+  const file = `${a.slug}/index.html`;
+  const graph = nodes(jsonLd(html, file, errors));
+  const webpage = graph.find((node) => [].concat(node['@type']).includes('WebPage'));
+  if (!webpage || webpage.isPartOf?.['@id'] !== `${facts.site}/#website`) errors.push(`${file}: WebPage must reference the existing WebSite`);
+  const title = decode((html.match(/<title>([^<]*)<\/title>/) || [])[1] || '');
+  if (webpage && webpage.name !== title) errors.push(`${file}: WebPage.name differs from <title>`);
+  if (!html.includes(`affiliate-data=pt=${facts.appStorePt}&amp;ct=${a.store}-banner`)) errors.push(`${file}: Smart App Banner without campaign (affiliate-data)`);
+  for (const m of html.matchAll(/href="(https:\/\/apps\.apple\.com[^"]*)"/g)) if (!new RegExp(`[?]pt=\\d+&amp;ct=${a.store}-[a-z0-9-]+&amp;mt=8$`).test(m[1])) errors.push(`${file}: App Store link without campaign (pt/ct): ${m[1]}`);
+  for (const pos of ['top', 'end']) if (html.split(`ct=${a.store}-${pos}&amp;`).length !== 2) errors.push(`${file}: expected one App Store button with ct=${a.store}-${pos}`);
+  // The first lines are what readers and AI search quote, so "no limit" needs its condition right there and not only at the end of the page.
+  const opening = text((html.match(/<p class="lead">[\s\S]*?<\/section>/) || [])[0] || '');
+  if (!opening) errors.push(`${file}: no lead and key points`);
+  if (/(長さ|時間)(の|に)上限/.test(opening) && !opening.includes('iOS 26以降')) errors.push(`${file}: the opening says "no limit" without the iOS version`);
+  // The last box repeats the shared note, so look for the automatic upload in the page itself.
+  const main = text(html.replace(/<section class="cta" aria-labelledby="cta-h">[\s\S]*?<\/section>/, ''));
+  const autoUpload = /端末内で処理できないとき(は、|に、)[^。]{0,12}自動でクラウドへ送る場合があ/;
+  if (a.waitsOnDevice ? autoUpload.test(text(html)) || !main.includes('「クラウドで文字起こし」に戻し') : !autoUpload.test(main)) errors.push(`${file}: wrong or missing note on when audio goes to the cloud`);
+  // Structured data may only list prices the page shows.
+  for (const offer of graph.flatMap((node) => node.offers || [])) if (offer.price && !main.includes(yen(offer.price))) errors.push(`${file}: the structured data lists ${yen(offer.price)}, which the page does not show`);
+  // Limits and test results are copied from other pages.
+  const page = text(html);
+  for (const [what, pattern, value, source] of LIMITS) for (const m of page.matchAll(pattern)) if ((m[1] || m[2]) !== value) errors.push(`${file}: "${m[0]}" reads as the ${what}, which is ${value} on ${source}. If the sentence is about something else, narrow its pattern in LIMITS and keep the sentence`);
+  for (const [plan, pattern, price] of PLAN_PRICES) for (const m of page.matchAll(pattern)) if (m[1] !== yen(price)) errors.push(`${file}: "${m[0]}" is not the price of the ${plan} (${yen(price)})`);
+  if (!validDay(a.checked) || !html.includes(`<time datetime="${a.checked}">${a.checked}</time>`)) errors.push(`${file}: "${a.checked}" is not a valid day of checking`);
+  for (const [source] of a.evidence) if (!files[`${source}/index.html`]) errors.push(`${file}: takes numbers from /${source}/, which does not exist`);
+  for (const [source, values] of a.evidence.filter(([source]) => files[`${source}/index.html`])) for (const v of values) for (const [name, body] of [[file, page], [`${source}/index.html`, text(files[`${source}/index.html`])]]) if (!body.includes(v)) errors.push(`${name}: does not say "${v}", which /${a.slug}/ takes from /${source}/`);
+  if (!main.includes('広告')) errors.push(`${file}: does not say that the free version may show ads`);
+  if (NEVER.test(page)) errors.push(`${file}: a claim the app cannot keep: ${page.match(NEVER)[0]}`);
+  if (html.includes('かかった時間（中央値）')) for (const [label, done, time] of offlineRows) if (!offlineTest.includes(`${label.match(/（\d+分）/)[0]} ${done} ${time}`) || !main.includes(`${label} ${done} ${time}`)) errors.push(`${file}: ${label} differs from the offline test page`);
+  // The visible questions and answers and the structured data must be the same.
+  const shown = [...((html.match(/<section class="sec" id="faq"[\s\S]*?<\/section>/) || [''])[0]).matchAll(/<article id="[^"]+"><h3>([\s\S]*?)<\/h3>([\s\S]*?)<\/article>/g)].map((m) => [text(m[1]).trim(), text(m[2]).trim()]);
+  const listed = (webpage?.mainEntity || []).map((q) => [q.name, text(q.acceptedAnswer.text).trim()]);
+  if (JSON.stringify(shown) !== JSON.stringify(listed)) errors.push(`${file}: the questions differ between the page and the structured data`);
+  const known = new Set([...Object.values(facts.prices), ...Object.values(facts.jaPlans)].map(yen).concat(['¥0']));
+  for (const m of text(html).matchAll(/¥[\d,]+/g)) if (!known.has(m[0])) errors.push(`${file}: price ${m[0]} is not in app-facts`);
+  checkLocalLinks(file, html, errors);
+}
+
 function run(files, { stale = true } = {}) {
   const errors = [];
   if (stale) for (const [rel, content] of Object.entries(generate())) {
@@ -349,11 +459,23 @@ function run(files, { stale = true } = {}) {
   checkJaInterview(files['interview/index.html'], errors);
   checkUseCasePage('subtitle/index.html', 'subtitle', files['subtitle/index.html'], errors);
   checkUseCasePage('hearing-support/index.html', 'hearing', files['hearing-support/index.html'], errors);
+  for (const a of apps) checkApp(a, files[`${a.slug}/index.html`], files, errors);
+  for (const [what, , , source, phrase] of LIMITS) if (!text(files[source]).includes(phrase)) errors.push(`${source}: no longer says "${phrase}" (${what}). Check the use-case pages`);
+  for (const file of ['index.html', 'facts/index.html']) checkReviews(file, files[file], errors);
+  for (const file of ['interview/index.html', 'hearing-support/index.html', 'pdf/texter-for-business.html']) if (!facts.reviews.some((r) => squeeze(files[file] || read(file)).includes(`「${squeeze(r.text)}」`) && postedAfter(files[file] || read(file), r))) errors.push(`${file}: the review or its month differs from app-facts.js`);
+  const english = [...(files['en/index.html'].match(/<section[^>]*id="reviews"[\s\S]*?<\/section>/) || [''])[0].matchAll(/<blockquote>“([\s\S]*?)”<\/blockquote>/g)].map((m) => decode(m[1]));
+  if (JSON.stringify(english) !== JSON.stringify(facts.reviews.map((r) => r.en))) errors.push('en/index.html: the translated reviews differ from app-facts.js');
+  if (!facts.reviews.some((r) => text(files['en/interview/index.html']).includes(`“${r.en}”`))) errors.push('en/interview/index.html: the translated review differs from app-facts.js');
+  // A pattern that matches nothing checks nothing: the wording has changed and the pattern must follow.
+  const appText = apps.map((a) => text(files[`${a.slug}/index.html`])).join('\n');
+  for (const [what, pattern] of [...LIMITS, ...PLAN_PRICES]) if (![...appText.matchAll(pattern)].length) errors.push(`the use-case pages no longer say the ${what} in a form ${pattern} can check`);
+  const stores = [...guides, ...research, ...apps].map((g) => g.store);
+  if (new Set(stores).size !== stores.length) errors.push('two pages share a campaign token (store)');
   checkSite(files, errors);
   return errors;
 }
 
-const files = Object.fromEntries(['index.html', 'en/index.html', 'faq/index.html', 'en/faq/index.html', 'guides/index.html', ...guides.map((g) => `guides/${g.slug}/index.html`), ...guides.filter((g) => g.en).map((g) => `en/guides/${g.slug}/index.html`), ...research.flatMap((r) => [`research/${r.slug}/index.html`, ...(r.csv ? [`research/${r.slug}/results.csv`] : [])]), 'pricing/index.html', 'interview/index.html', 'en/interview/index.html', 'subtitle/index.html', 'hearing-support/index.html', 'sitemap.xml', 'robots.txt'].map((f) => [f, read(f)]));
+const files = Object.fromEntries(['index.html', 'en/index.html', 'faq/index.html', 'en/faq/index.html', 'guides/index.html', ...guides.map((g) => `guides/${g.slug}/index.html`), ...guides.filter((g) => g.en).map((g) => `en/guides/${g.slug}/index.html`), ...research.flatMap((r) => [`research/${r.slug}/index.html`, ...(r.csv ? [`research/${r.slug}/results.csv`] : [])]), 'pricing/index.html', 'interview/index.html', 'en/interview/index.html', 'subtitle/index.html', 'hearing-support/index.html', ...apps.map((a) => `${a.slug}/index.html`), 'sitemap.xml', 'robots.txt'].map((f) => [f, read(f)]));
 const errors = run(files);
 errors.forEach((e) => console.error('NG', e));
 if (errors.length) process.exit(1);
@@ -449,11 +571,57 @@ if (process.argv.includes('--self-test')) {
     ['hearing page mail link is accepted', 'hearing-support/index.html', (s) => s.replace('mailto:support@texter.work?subject=', 'mailto:support@texter.work?x=1&subject='), true],
     ['hearing Google Play link loses its campaign', 'hearing-support/index.html', (s) => s.replace('utm_campaign%3Dhearing', 'utm_campaign%3Dx')],
     ['sitemap drops the hearing page', 'sitemap.xml', (s) => s.replace('https://texter.work/hearing-support/<', 'https://texter.work/hearing/<')],
+    ['app page opening drops the iOS version', 'free-transcription-app/index.html', (s) => s.replace(/<p class="lead">[\s\S]*?<\/section>/, (m) => m.replaceAll('iOS 26以降', ''))],
+    ['app page hides the automatic upload', 'offline-transcription-app/index.html', (s) => s.replaceAll('自動でクラウドへ送る場合があります', '文字にできない場合があります')],
+    ['watch page says recordings go to the cloud by themselves', 'apple-watch-recording-app/index.html', (s) => s.replace('この方法に戻してください。', '端末内で処理できないときは、自動でクラウドへ送る場合があります。')],
+    ['app page structured data lists a price that is not shown', 'facts/index.html', (s) => s.replace(/¥8,800/g, '年額')],
+    ['app page test result differs from the test page', 'offline-transcription-app/index.html', (s) => s.replace('5分56秒', '5分50秒')],
+    ['app page free limit is wrong', 'free-transcription-app/index.html', (s) => s.replace('1日15分まで', '1日20分まで')],
+    ['app page summary limit is wrong', 'meeting-minutes-app/index.html', (s) => s.replace('1日3回まで', '1日5回まで')],
+    ['app page plan hours are wrong', 'facts/index.html', (s) => s.replace('1か月に5時間', '1か月に8時間')],
+    ['pricing page changes a limit the app pages repeat', 'pricing/index.html', (s) => s.replaceAll('1日15分', '1日20分')],
+    ['app page number differs from its source', 'lecture-transcription-app/index.html', (s) => s.replaceAll('12,697文字', '12,679文字')],
+    ['app page swaps the monthly and yearly price', 'free-transcription-app/index.html', (s) => s.replaceAll('月額¥1,800', '月額¥8,800').replaceAll('年額¥8,800', '年額¥1,800')],
+    ['app page plan table swaps two prices', 'facts/index.html', (s) => s.replace('¥3,000/月', '¥0/x').replace('¥6,000/月', '¥3,000/月').replace('¥0/x', '¥6,000/月')],
+    ['app page 20-hour plan hours are wrong', 'facts/index.html', (s) => s.replace('1か月に20時間', '1か月に30時間')],
+    ['app page ticket covers too much', 'facts/index.html', (s) => s.replace('1枚で音声1時間', '1枚で音声2時間')],
+    ['app page ticket file limit is wrong', 'free-transcription-app/index.html', (s) => s.replaceAll('1本2時間まで', '1本4時間まで')],
+    ['app page separate quota is wrong', 'meeting-minutes-app/index.html', (s) => s.replaceAll('月額が3時間', '月額が5時間')],
+    ['app page checked day differs', 'facts/index.html', (s) => s.replace(/<time datetime="[\d-]+">[\d-]+</, '<time datetime="2026/12/24">2026/12/24<')],
+    ['a sentence about a ticket file or a long lecture', 'lecture-transcription-app/index.html', (s) => s.replace('</main>', '<p>1回90分の講義。音声90分のファイルは、チケット2枚です。およそ6分で文字になりました。音声2時間ぶんなら、チケット2枚です。「別の利用枠」は、1本4時間までです。チケットは1ファイル2時間まで。月額の「別の利用枠」は1か月に3時間、年額は1か月に5時間です。</p></main>'), true],
+    ['source page changes a number an app page repeats', 'guides/multi-speaker-meeting-minutes/index.html', (s) => s.replaceAll('15分44秒', '15分40秒')],
+    ['app page promises that audio never leaves the iPhone', 'free-transcription-app/index.html', (s) => s.replace('まずiPhoneの中で処理します', '端末内だけで処理します')],
+    ['app page promises not to send audio', 'offline-transcription-app/index.html', (s) => s.replace('</main>', '<p>音声はクラウドへ送りません。</p></main>')],
+    ['app page promises that audio is not sent', 'offline-transcription-app/index.html', (s) => s.replace('</main>', '<p>音声は外部へ送信されません。</p></main>')],
+    ['app page hides the ads', 'free-transcription-app/index.html', (s) => s.replaceAll('広告', '案内')],
+    ['app page promises not to send audio outside', 'offline-transcription-app/index.html', (s) => s.replace('</main>', '<p>音声は外部に送信しません。</p></main>')],
+    ['app page Watch table is wrong', 'apple-watch-recording-app/index.html', (s) => s.replace('2時間が目安', '3時間が目安')],
+    ['app page iOS version is wrong', 'offline-transcription-app/index.html', (s) => s.replace('iOS 26以降の対応する機種', 'iOS 25以降の対応する機種')],
+    ['home page review headings are swapped', 'index.html', (s) => s.replace('<p class="ctx">ライターの方</p>', '<p class="ctx">x</p>').replace('<p class="ctx">画像の文字起こし</p>', '<p class="ctx">ライターの方</p>').replace('<p class="ctx">x</p>', '<p class="ctx">画像の文字起こし</p>')],
+    ['English review is edited', 'en/index.html', (s) => s.replace('almost 100% correctly', 'perfectly')],
+    ['English interview review is edited', 'en/interview/index.html', (s) => s.replace('far better than I expected', 'perfectly')],
+    ['home page review month is wrong', 'index.html', (s) => s.replace('2021年12月の投稿', '2022年12月の投稿')],
+    ['hearing page review month is wrong', 'hearing-support/index.html', (s) => s.replace('2021年3月の投稿', '2021年12月の投稿')],
+    ['home page review is edited', 'index.html', (s) => s.replace('よほど元のPDFの文字がかすれているなどない限りは、', '')],
+    ['hearing page review is edited', 'hearing-support/index.html', (s) => s.replace('補聴器をつけても、聞き取る', '補聴器をつけても聞き取る')],
+    ['interview page review is edited', 'interview/index.html', (s) => s.replace('ここまで、性能が', 'ここまで性能が')],
+    ['app page review differs from the original', 'facts/index.html', (s) => s.replace('期待以上でした', '最高でした')],
+    ['app page App Store link loses its campaign', 'meeting-minutes-app/index.html', (s) => s.replace('?pt=489812&amp;ct=app-meeting-end&amp;mt=8"', '"')],
+    ['app page question edited only in HTML', 'lecture-transcription-app/index.html', (s) => s.replace('<h3>英語の講義も文字にできますか？</h3>', '<h3>別の質問</h3>')],
+    ['app page answer edited only in the structured data', 'apple-watch-recording-app/index.html', (s) => s.replace('"text": "\\u003cp>', '"text": "\\u003cp>追記。')],
+    ['app page price changed', 'facts/index.html', (s) => s.replaceAll('¥1,800', '¥1,700')],
+    ['app page links to a missing anchor', 'meeting-minutes-app/index.html', (s) => s.replace('href="/faq/#data-sent"', 'href="/faq/#missing"')],
+    ['app page title differs from the structured data', 'offline-transcription-app/index.html', (s) => s.replace('<title>', '<title>別の題名')],
+    ['app page banner loses its campaign', 'facts/index.html', (s) => s.replace(/, affiliate-data=[^"]*"/, '"')],
+    ['sitemap drops an app page', 'sitemap.xml', (s) => s.replace('https://texter.work/lecture-transcription-app/<', 'https://texter.work/lecture/<')],
+    ['home page drops the link to an app page', 'index.html', (s) => s.replaceAll('href="/free-transcription-app/"', 'href="/pricing/"')],
+    ['guide index drops the link to an app page', 'guides/index.html', (s) => s.replace('href="/facts/">Texterの基本情報</a></li></ul></aside>', 'href="/faq/">x</a></li></ul></aside>').replaceAll('href="/facts/"', 'href="/faq/"')],
     ['yen price back on the English LP', 'en/index.html', (s) => s.replace('</body>', '<p>¥600</p></body>')],
     ['yen price back in the English FAQ', 'en/faq/index.html', (s) => s.replace('comes in weekly, monthly, and yearly plans.', 'is ¥1,800 per month.')],
     ['generated page edited by hand', 'en/faq/index.html', (s) => s.replace('</footer>', '<p>hand edit</p></footer>')],
   ];
   let failed = 0;
+  for (const [day, ok] of [['2026-12-24', true], ['2026/12/24', false], ['2026-02-30', false], ['2999-01-01', false]]) if (validDay(day) !== ok) { console.error(`MISSED: validDay(${day})`); failed++; }
   for (const [name, file, mutate, shouldPass] of mutations) {
     const broken = { ...files, [file]: mutate(files[file]) };
     if (broken[file] === files[file]) { console.error(`SELF-TEST BROKEN: mutation "${name}" did not change ${file}`); failed++; continue; }
