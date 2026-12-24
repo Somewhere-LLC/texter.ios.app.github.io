@@ -82,7 +82,7 @@ const ja = {
         { id: 'export', q: 'どんな形式で書き出せますか？',
           a: '<ul><li>ノート：テキスト、PDF、SRT字幕ファイル、字幕付き動画</li><li>要約：Markdown、テキスト、HTML、PDF</li></ul><p>SlackのWebhookを設定すると、文字起こし結果をSlackに投稿することもできます。</p>' },
         { id: 'chatgpt-minutes', q: '録音をChatGPTで議事録にできますか？',
-          a: '<p>できます。Texterで録音を文字にし、本文をコピーしてChatGPTに貼ります。Premiumは要りません。手順とプロンプトは、<a href="/guides/chatgpt-audio-transcription/">ChatGPTで音声ファイルを文字起こしする方法</a>をご覧ください。</p>' },
+          a: '<p>できます。Texterで録音を文字にし、本文をコピーしてChatGPTに貼ります。Premiumは要りません。録音済みのファイルなら、無料で合わせて音声60分ぶんほどを文字にできます。手順とプロンプトは、<a href="/guides/chatgpt-audio-transcription/">ChatGPTで音声ファイルを文字起こしする方法</a>をご覧ください。</p>' },
         { id: 'ai-tools', q: 'ChatGPTやClaudeから、Texterのノートを読めますか？',
           a: '<p>読めます。PremiumのTexter MCPを使うと、ChatGPT、Claude、MuseなどのAIツールから、自分で選んだノートを検索して読めます。ファミリー共有で受け取ったプランなど、対象外のPremiumもあるので、条件は<a href="/pricing/#sync-conditions">料金と利用条件</a>で確かめてください。AIツールに渡るのは、アプリで読めるようにしたノートのテキスト、要約、話者名、作成日時などの情報です。録音などの元のファイルは送りません。手順は<a href="/guides/ai-tools-mcp/">Texter MCPの使い方</a>をご覧ください。</p>' },
       ],
