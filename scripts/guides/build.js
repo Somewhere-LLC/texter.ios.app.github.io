@@ -5,7 +5,21 @@ for (const g of guides) if (!g.card || !groups.some((gr) => gr.id === g.group)) 
 for (const c of index.extraCards) if (!groups.some((gr) => gr.id === c.group) || !require('fs').existsSync(require('path').join(__dirname, '..', '..', c.href, 'index.html'))) throw new Error(`extra card needs an existing group and page: ${c.href}`);
 const pricing = require('./pricing');
 const { research } = require('./research');
-const { CHECKED: APPS_CHECKED, apps, handWritten } = require('./apps');
+const { PUBLISHED: APPS_PUBLISHED, CHECKED: APPS_CHECKED, apps, handWritten } = require('./apps');
+// Guides and tests whose readers may still be choosing an app: each points to the use-case page on the same subject.
+const APP_FOR = {
+  'ai-minutes': 'meeting-minutes-app',
+  'multi-speaker-meeting-minutes': 'meeting-minutes-app',
+  'lecture-recording-review-notes': 'lecture-transcription-app',
+  'apple-watch-recording-transcription': 'apple-watch-recording-app',
+  'iphone-offline-transcription': 'offline-transcription-app',
+  'iphone-offline-transcription-test': 'offline-transcription-app',
+  'iphone-voice-memos-vs-texter': 'free-transcription-app',
+};
+const appLink = (g, L) => {
+  const app = L.lang === 'ja' && apps.find((a) => a.slug === APP_FOR[g.slug]);
+  return app ? `\n<aside class="toc" aria-label="アプリを選んでいる方へ"><h2>アプリを選んでいる方へ</h2><p>無料で使える範囲と、向いている使い方、向いていない使い方は、<a href="/${app.slug}/">${esc(app.crumb)}</a>のページにまとめています。</p></aside>` : '';
+};
 
 const SITE = facts.site;
 const ORG_ID = `${SITE}/#organization`;
@@ -292,7 +306,7 @@ function renderGuide(g0, lang = 'ja') {
 ${topLink(g, L)}${g.topNote ? `\n<p class="note">${esc(g.topNote)}</p>` : ''}${g.topQr ? topQr(g) : ''}
 <p class="meta">${esc(g.metaLabel || L.metaLabel)} <time datetime="${g.metaDate || verified}">${g.metaDate || verified}</time></p>
 <nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">${L.tocLabel}</h2><ul>${g.sections.map((s) => `<li><a href="#${s.id}">${esc(s.title)}</a></li>`).join('')}</ul></nav>
-${sections}${g.slug === 'iphone-search-past-recordings' ? '\n<aside class="toc" aria-label="取材での活用"><h2>取材音声を、次の原稿に生かす</h2><p>取材の文字起こしから過去の発言の確認まで。<a href="/interview/">取材向けの使い方・操作デモ・料金</a>をご覧ください。</p></aside>' : ''}${['video-subtitles', 'iphone-subtitled-video'].includes(g.slug) ? '\n<aside class="toc" aria-label="動画づくりでの活用"><h2>動画に字幕を付けたい方へ</h2><p>SRTと字幕付き動画の使い分け、実際の出力、料金の選び方は、<a href="/subtitle/">動画の字幕づくりのページ</a>にまとめています。</p></aside>' : ''}
+${sections}${g.slug === 'iphone-search-past-recordings' ? '\n<aside class="toc" aria-label="取材での活用"><h2>取材音声を、次の原稿に生かす</h2><p>取材の文字起こしから過去の発言の確認まで。<a href="/interview/">取材向けの使い方・操作デモ・料金</a>をご覧ください。</p></aside>' : ''}${['video-subtitles', 'iphone-subtitled-video'].includes(g.slug) ? '\n<aside class="toc" aria-label="動画づくりでの活用"><h2>動画に字幕を付けたい方へ</h2><p>SRTと字幕付き動画の使い分け、実際の出力、料金の選び方は、<a href="/subtitle/">動画の字幕づくりのページ</a>にまとめています。</p></aside>' : ''}${appLink(g, L)}
 <section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">${esc(g.ctaTitle)}</h2><p>${esc(g.ctaBody)}${g.conditions || CONDITIONS}</p><div class="row">${appStoreLink(g, 'end', L)}${g.iosOnly ? '' : `<a class="btn btn-line" href="${facts.googlePlay}" target="_blank" rel="noopener noreferrer" data-cta="${g.store}-end" data-store="google_play">Google Playで見る</a>`}</div></section>`;
   return shell({ title: g.title, description: g.description, url, ld, body, ogType: 'article', L, alternates, styles: g.topQr ? QR_STYLE : '', ogImage: OG_IMAGES[g.slug] });
 }
@@ -393,6 +407,10 @@ const APP_STYLE = `<style>
 .points ul{margin:6px 0 0;padding-left:1.3em}
 .scroll .compare th[scope=row]{min-width:7.2em}
 .scroll .compare td{min-width:6.4em}
+.scroll .compare.tight th,.scroll .compare.tight td{min-width:0;padding:9px 7px}
+.voice{margin:14px 0 0;padding:14px 18px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.voice p{margin:0}
+.voice cite{display:block;margin-top:6px;font-size:13px;font-style:normal;color:var(--sub)}
 </style>
 `;
 const appUrl = (a) => `${SITE}/${a.slug}/`;
@@ -430,14 +448,15 @@ function renderApp(a) {
         name: a.title,
         description: a.description,
         inLanguage: 'ja',
-        datePublished: a.published || APPS_CHECKED,
-        dateModified: a.modified || APPS_CHECKED,
+        datePublished: APPS_PUBLISHED,
+        dateModified: APPS_CHECKED,
         isPartOf: { '@id': SITE_ID },
         about: { '@id': `${SITE}/#app` },
         publisher: { '@id': ORG_ID },
         ...(a.faq.length ? { mainEntity: a.faq.map(([, q, html]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: plain(html) } })) } : {}),
       },
-      softwareNode(url),
+      // Prices go into the structured data only where the page shows all of them. The other pages point to the app node of the home page.
+      ...(a.software ? [softwareNode(url)] : []),
       crumbLd(url, items),
     ],
   };
@@ -450,16 +469,17 @@ function renderApp(a) {
 <h1>${esc(a.h1)}</h1>
 <p class="lead">${esc(a.lead)}</p>
 <p class="try"><a href="${appStoreHref(`${a.store}-top`)}" target="_blank" rel="noopener noreferrer" data-cta="${a.store}-top" data-store="app_store">無料で試す（App Store）</a></p>
-<p class="meta">確認日 <time datetime="${a.modified || APPS_CHECKED}">${a.modified || APPS_CHECKED}</time>（Texter運営）</p>
-<section class="points" aria-labelledby="points-h"><h2 id="points-h">要点</h2><ul>${a.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></section>
+<p class="meta">確認日 <time datetime="${APPS_CHECKED}">${APPS_CHECKED}</time>（Texter運営）</p>
+<section class="points" aria-labelledby="points-h"><h2 id="points-h">要点</h2><ul>${a.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></section>${a.hero ? `\n<div class="hero-shots">${a.hero}</div>` : ''}
 <nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">目次</h2><ul>${toc.map((s) => `<li><a href="#${s.id}">${esc(s.title)}</a></li>`).join('')}</ul></nav>
 ${sections}${qa}
 <section class="sec" id="others" aria-labelledby="others-h"><h2 id="others-h">ほかの使い方から探す</h2><ul>${others.map((o) => `<li><a href="${o.href}">${esc(o.label)}</a></li>`).join('')}</ul></section>
-<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">${esc(a.ctaTitle)}</h2><p>${CONDITIONS}</p><div class="row">${appStoreLink(g, 'end')}</div></section>`;
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">${esc(a.ctaTitle)}</h2><p>${a.conditions || CONDITIONS}</p><div class="row">${appStoreLink(g, 'end')}${a.android ? `<a class="btn btn-line" href="${facts.googlePlay}" target="_blank" rel="noopener noreferrer" data-cta="${a.store}-end" data-store="google_play">Google Playで見る</a>` : ''}</div></section>`;
   return shell({ title: a.title, description: a.description, url, ld, body, ogType: 'website', styles: APP_STYLE, banner: `${a.store}-banner` });
 }
 
 function generate() {
+  for (const [slug, app] of Object.entries(APP_FOR)) if (![...guides, ...research].some((g) => g.slug === slug) || !apps.some((a) => a.slug === app)) throw new Error(`use-case link needs an existing guide and page: ${slug} -> ${app}`);
   for (const [slug, image] of Object.entries(OG_IMAGES)) if (![...guides, ...research].some((g) => g.slug === slug) || !require('fs').existsSync(require('path').join(__dirname, '..', '..', image))) throw new Error(`share image needs an existing guide and file: ${slug}`);
   const out = { 'guides/index.html': renderIndex(), 'pricing/index.html': renderPricing() };
   for (const g of guides) {

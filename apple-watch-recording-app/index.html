@@ -73,7 +73,7 @@
           "name": "2時間の会議を録音できますか？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "\u003cp>iOS 26以降でApple Intelligenceに対応するiPhoneなら、無料版でも録音できます。電池と空き容量が続くことが条件です。それ以外のiPhoneでは、Premiumで2時間が目安です。大事な録音の前に、短い録音で試してください。\u003c/p>"
+            "text": "\u003cp>iOS 26以降でApple Intelligenceに対応するiPhoneなら、「この端末を優先」を選んで準備をすると、無料版でも録音して文字にできます。電池と空き容量が続くことが条件です。それ以外のiPhoneでは、Premiumで2時間が目安です。大事な録音の前に、短い録音で試してください。\u003c/p>"
           }
         },
         {
@@ -81,7 +81,7 @@
           "name": "無料で使えますか？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "\u003cp>使えます。「この端末を優先」を選んだ場合、無料で使える分は減りません。文字にするとき、録音ごとに広告を見ます。初期設定の「クラウドで文字起こし」では、ファイルの文字起こしと同じ無料の枠を使います。\u003c/p>"
+            "text": "\u003cp>使えます。「この端末を優先」を選んだ場合、無料で使える分は減りません。文字にするとき、録音ごとに広告を見ます。初期設定の「クラウドで文字起こし」では、ファイルの文字起こしと同じ無料の枠を使い、文字にできるのは1件およそ18分までです。\u003c/p>"
           }
         },
         {
@@ -98,91 +98,6 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "\u003cp>Apple Watchの録音の文字起こしが、始まらないことがあります。その場合は「クラウドで文字起こし」に戻してください。音声を外部の音声認識へ送り、無料の枠を使います。\u003c/p>"
-          }
-        }
-      ]
-    },
-    {
-      "@type": "SoftwareApplication",
-      "@id": "https://texter.work/#app",
-      "name": "Texter",
-      "description": "録音やボイスメモ、動画を文字にして、要約と「やること」までまとめる文字起こしアプリです。iOS 26以降の対応iPhoneなら、録音ファイルは長さの上限なく無料です（「この端末を優先」を選んだ場合）。録音しながらなら、無料で1回3分・1日15分まで。iPhone、iPad、Android対応。",
-      "url": "https://texter.work/",
-      "applicationCategory": "BusinessApplication",
-      "applicationSubCategory": "AI文字起こし・議事録アプリ",
-      "operatingSystem": "iOS 16.0 or later, iPadOS, watchOS, macOS (Apple Silicon), Android",
-      "installUrl": "https://apps.apple.com/jp/app/id1482592304",
-      "offers": [
-        {
-          "@type": "Offer",
-          "name": "無料（iPhone版）",
-          "price": 0,
-          "priceCurrency": "JPY",
-          "eligibleRegion": "JP",
-          "url": "https://texter.work/apple-watch-recording-app/"
-        },
-        {
-          "@type": "Offer",
-          "name": "文字起こしチケット（1時間）（iPhone版）",
-          "price": 500,
-          "priceCurrency": "JPY",
-          "eligibleRegion": "JP",
-          "url": "https://texter.work/apple-watch-recording-app/"
-        },
-        {
-          "@type": "Offer",
-          "name": "Premium 月額（iPhone版）",
-          "price": 1800,
-          "priceCurrency": "JPY",
-          "eligibleRegion": "JP",
-          "url": "https://texter.work/apple-watch-recording-app/",
-          "priceSpecification": {
-            "@type": "UnitPriceSpecification",
-            "price": 1800,
-            "priceCurrency": "JPY",
-            "billingDuration": "P1M"
-          }
-        },
-        {
-          "@type": "Offer",
-          "name": "Premium 年額（iPhone版）",
-          "price": 8800,
-          "priceCurrency": "JPY",
-          "eligibleRegion": "JP",
-          "url": "https://texter.work/apple-watch-recording-app/",
-          "priceSpecification": {
-            "@type": "UnitPriceSpecification",
-            "price": 8800,
-            "priceCurrency": "JPY",
-            "billingDuration": "P1Y"
-          }
-        },
-        {
-          "@type": "Offer",
-          "name": "月10時間プラン（iPhone版）",
-          "price": 3000,
-          "priceCurrency": "JPY",
-          "eligibleRegion": "JP",
-          "url": "https://texter.work/apple-watch-recording-app/",
-          "priceSpecification": {
-            "@type": "UnitPriceSpecification",
-            "price": 3000,
-            "priceCurrency": "JPY",
-            "billingDuration": "P1M"
-          }
-        },
-        {
-          "@type": "Offer",
-          "name": "月20時間プラン（iPhone版）",
-          "price": 6000,
-          "priceCurrency": "JPY",
-          "eligibleRegion": "JP",
-          "url": "https://texter.work/apple-watch-recording-app/",
-          "priceSpecification": {
-            "@type": "UnitPriceSpecification",
-            "price": 6000,
-            "priceCurrency": "JPY",
-            "billingDuration": "P1M"
           }
         }
       ]
@@ -304,6 +219,10 @@ footer p{margin:12px 0 0}
 .points ul{margin:6px 0 0;padding-left:1.3em}
 .scroll .compare th[scope=row]{min-width:7.2em}
 .scroll .compare td{min-width:6.4em}
+.scroll .compare.tight th,.scroll .compare.tight td{min-width:0;padding:9px 7px}
+.voice{margin:14px 0 0;padding:14px 18px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.voice p{margin:0}
+.voice cite{display:block;margin-top:6px;font-size:13px;font-style:normal;color:var(--sub)}
 </style>
 </head>
 <body>
@@ -315,33 +234,35 @@ footer p{margin:12px 0 0}
 <main id="main" class="wrap">
 <nav aria-label="パンくずリスト"><ol class="crumbs"><li><a href="/">Texter</a></li><li aria-current="page">Apple Watchの録音アプリ</li></ol></nav>
 <h1>Apple Watchだけで長時間録音して、文字起こしできるアプリ</h1>
-<p class="lead">Texterは、Apple Watchだけで録音し、あとでiPhoneで文字にできるアプリです。iOS 26以降でApple Intelligenceに対応するiPhoneなら、無料版でも時間の上限なく録音できます（電池と空き容量が続くかぎり）。それ以外のiPhoneでは、無料版は15分、Premiumは2時間が目安です。</p>
+<p class="lead">Texterは、Apple Watchだけで録音し、あとでiPhoneで文字起こしできるアプリです。iOS 26以降でApple Intelligenceに対応するiPhoneなら、最初に準備をすると、無料版でも時間の上限なく録音して文字にできます（電池と空き容量が続くかぎり）。それ以外のiPhoneでは、無料版は15分、Premiumは2時間が目安です。</p>
 <p class="try"><a href="https://apps.apple.com/jp/app/id1482592304?pt=489812&amp;ct=app-watch-top&amp;mt=8" target="_blank" rel="noopener noreferrer" data-cta="app-watch-top" data-store="app_store">無料で試す（App Store）</a></p>
 <p class="meta">確認日 <time datetime="2026-12-24">2026-12-24</time>（Texter運営）</p>
-<section class="points" aria-labelledby="points-h"><h2 id="points-h">要点</h2><ul><li>録音の間、iPhoneは手元になくてもかまいません</li><li>録音はあとでiPhoneに届き、Texterが文字にします</li><li>長時間の録音には、最初の1回だけ準備が必要です</li><li>無料版で「この端末を優先」を選んだときは、文字にする前に、録音ごとに広告を見ます</li></ul></section>
+<section class="points" aria-labelledby="points-h"><h2 id="points-h">要点</h2><ul><li>録音の間、iPhoneは手元になくてもかまいません</li><li>録音はあとでiPhoneに届き、Texterが文字にします</li><li>長時間の録音には、最初の準備が必要です（iPhoneの設定で「この端末を優先」を選び、Texterをインターネットにつないで開く）</li><li>無料版で「この端末を優先」を選んだときは、文字にする前に、録音ごとに広告を見ます</li></ul></section>
 <nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">目次</h2><ul><li><a href="#length">録音できる長さ</a></li><li><a href="#voice-memos">標準のボイスメモとの違い</a></li><li><a href="#steps">準備と録音の手順</a></li><li><a href="#fit">向いている使い方、向いていない使い方</a></li><li><a href="#faq">よくある質問</a></li></ul></nav>
 <section class="sec" id="length" aria-labelledby="length-h"><h2 id="length-h">録音できる長さ</h2>
-      <div class="scroll"><table class="compare"><thead><tr><th scope="col">お使いのiPhone</th><th scope="col">無料版</th><th scope="col">Premium</th></tr></thead><tbody><tr><th scope="row">iOS 26以降で、Apple Intelligenceに対応するiPhone</th><td>時間の上限なし（電池と空き容量が続くかぎり）</td><td>無料版と同じ</td></tr><tr><th scope="row">それ以外のiPhone</th><td>15分が目安</td><td>2時間が目安</td></tr></tbody></table></div>
-      <p>時間の上限なく録音するには、iPhoneの設定で「この端末を優先」を選んでおきます。iPhoneとApple WatchのTexterは、どちらも2.11.80以降が必要です。</p>
-      <p>長時間の録音は、電池の残りが10%を切るか、空き容量が約100MBを下回ると止まります。止まるまでの録音は保存されます。</p></section>
+      <div class="scroll"><table class="compare"><thead><tr><th scope="col">お使いのiPhone</th><th scope="col">無料版</th><th scope="col">Premium</th></tr></thead><tbody><tr><th scope="row">iOS 26以降で、Apple Intelligenceに対応するiPhone（準備をした場合）</th><td>時間の上限なし（電池と空き容量が続くかぎり）</td><td>無料版と同じ</td></tr><tr><th scope="row">それ以外のiPhone</th><td>15分が目安</td><td>2時間が目安</td></tr></tbody></table></div>
+      <p>時間の上限なく録音して文字にするには、iPhoneの設定で「この端末を優先」を選び、Texterをインターネットにつないで一度開いておきます。iPhoneとApple WatchのTexterは、どちらも2.11.80以降が必要です。</p>
+      <p>初期設定の「クラウドで文字起こし」のままだと、文字にできる長さは、Apple Watchの録音1件で、無料版はおよそ18分、Premiumは2時間までです（2026年11月時点。変わる場合があります）。超えた録音は、文字になりません。</p>
+      <p>長時間の録音は、電話などで中断したとき、電池の残りが10%を切ったとき、空き容量が約100MBを下回ったときに止まります。止まるまでの録音は保存されます。電池の残りが10%を切っていると、録音を始められません。</p>
+      <p>ここに書いた長さと条件は、アプリのコードで確かめたものです。何時間も続けた録音が文字になるまでの時間と、文字の正確さは、実機で測っていません。</p></section>
 <section class="sec" id="voice-memos" aria-labelledby="voice-memos-h"><h2 id="voice-memos-h">標準のボイスメモとの違い</h2>
       <div class="scroll"><table class="compare"><thead><tr><th scope="col">比べる点</th><th scope="col">ボイスメモ</th><th scope="col">Texter</th></tr></thead><tbody><tr><th scope="row">Apple Watchだけで録音する</th><td>できる</td><td>できる</td></tr><tr><th scope="row">iPhoneへの受け渡し</th><td>同じApple Accountの端末に、自動で同期される</td><td>iPhoneのTexterに届く</td></tr><tr><th scope="row">日本語の文字起こし</th><td>iPhone 12以降で表示できる</td><td>できる</td></tr><tr><th scope="row">要約</th><td>Apple Intelligenceの作文ツールで要約できる。対応する機種と言語が必要</td><td>できる。無料版は1日3回まで</td></tr><tr><th scope="row">「やること」の抽出</th><td>Appleの資料に記載がない</td><td>できる</td></tr></tbody></table></div>
-      <p>録音して読むだけなら、標準のボイスメモで足ります。要約と「やること」まで残したいときは、Texterをお使いください。ボイスメモの欄は、<a href="https://support.apple.com/ja-jp/guide/watch/apd441786282/watchos" target="_blank" rel="noopener noreferrer">Apple Watchのボイスメモ</a>と<a href="https://support.apple.com/ja-jp/guide/iphone/iph00953a982/ios" target="_blank" rel="noopener noreferrer">Appleの案内</a>をもとにしています。</p></section>
+      <p>録音して読むだけなら、標準のボイスメモで足ります。要約と「やること」まで残したいときは、Texterをお使いください。ボイスメモの欄は、<a href="https://support.apple.com/ja-jp/guide/watch/apd441786282/watchos" target="_blank" rel="noopener noreferrer">Apple Watchのボイスメモ</a>と<a href="https://support.apple.com/ja-jp/guide/iphone/iph00953a982/ios" target="_blank" rel="noopener noreferrer">Appleの案内</a>をもとにしました。要約の行の出典は、<a href="/guides/iphone-voice-memos-vs-texter/">ボイスメモの文字起こしのガイド</a>にあります。</p></section>
 <section class="sec" id="steps" aria-labelledby="steps-h"><h2 id="steps-h">準備と録音の手順</h2>
-      <ol class="steps"><li><h3>最初の1回だけ、準備する</h3><p>iPhoneのTexterで、「設定」→「ファイルをインポート」→「ファイルの文字起こし方法」を開き、「この端末を優先」を選びます。Apple Watchで1分ほど録音し、iPhoneで文字になるかを確かめてください。</p></li><li><h3>Apple Watchで録音する</h3><p>Apple WatchでTexterを開き、録音ボタンを押します。終わったら、Apple Watchの画面で止めてください。録音する前に、参加者へ伝えておきましょう。</p></li><li><h3>iPhoneで文字にする</h3><p>iPhoneのTexterを開くと、録音が届きます。無料版は、ノート一覧の「広告を見てこの録音を文字起こし」を押してください。Premiumは自動で始まります。</p></li></ol>
+      <ol class="steps"><li><h3>最初の1回だけ、準備する</h3><p>iOS 26以降でApple Intelligenceに対応するiPhoneでは、Texterの「設定」→「ファイルをインポート」→「ファイルの文字起こし方法」で「この端末を優先」を選びます。それ以外のiPhoneでは、初期設定の「クラウドで文字起こし」のまま使ってください。</p><p>iPhoneをインターネットにつないだまま、Texterを一度開いておきます。次に、Apple Watchで1分ほど録音し、iPhoneで文字になるかを確かめてください。文字にならないときは、「クラウドで文字起こし」に戻します。</p></li><li><h3>Apple Watchで録音する</h3><p>Apple WatchでTexterを開き、録音ボタンを押します。終わったら、Apple Watchの画面で止めてください。録音する前に、参加者へ伝えておきましょう。</p></li><li><h3>iPhoneで文字にする</h3><p>iPhoneのTexterを開くと、録音が届きます。無料版は、ノート一覧の「広告を見てこの録音を文字起こし」を押してください。Premiumは自動で始まります。</p></li></ol>
       <p>くわしい準備と、録音が届かないときの対処は、<a href="/guides/apple-watch-recording-transcription/">Apple Watchで長時間録音して文字起こしする方法</a>で説明しています。</p></section><aside class="cta inline" aria-label="アプリで試す"><div class="row"><a class="btn btn-solid" href="https://apps.apple.com/jp/app/id1482592304?pt=489812&amp;ct=app-watch-after-steps&amp;mt=8" target="_blank" rel="noopener noreferrer" data-cta="app-watch-after-steps" data-store="app_store">Apple Watchで試す（App Store）</a></div></aside>
 <section class="sec" id="fit" aria-labelledby="fit-h"><h2 id="fit-h">向いている使い方、向いていない使い方</h2>
       <h3>向いている使い方</h3>
       <ul><li>iPhoneを取り出しにくい場所で、会議や講義を録音したい</li><li>思いついたことを手首で録音し、あとで文字にして残したい</li><li>録音から、要約と「やること」まで作りたい</li></ul>
       <h3>向いていない使い方</h3>
-      <ul><li>Apple Watchの画面で、文字起こしを読みたい（文字にするのはiPhoneです）</li><li>iOS 26より前のiPhoneで、2時間を超えて録音したい</li><li>Android版で使いたい（この機能はiPhone版だけです）</li></ul></section>
+      <ul><li>Apple Watchの画面で、文字起こしを読みたい（文字にするのはiPhoneです）</li><li>Apple Intelligenceに対応していないiPhoneで、長く録音したい（無料版は15分、Premiumは2時間が目安です）</li><li>Android版で使いたい（この機能はiPhone版だけです）</li></ul></section>
 <section class="sec" id="faq" aria-labelledby="faq-h"><h2 id="faq-h">よくある質問</h2><article id="without-iphone"><h3>iPhoneが近くになくても録音できますか？</h3><p>できます。録音はApple Watchに保存されるので、iPhoneは家や机に置いたままでかまいません。あとでiPhoneをApple Watchの近くに置き、Texterを開くと届きます。</p></article>
-<article id="two-hours"><h3>2時間の会議を録音できますか？</h3><p>iOS 26以降でApple Intelligenceに対応するiPhoneなら、無料版でも録音できます。電池と空き容量が続くことが条件です。それ以外のiPhoneでは、Premiumで2時間が目安です。大事な録音の前に、短い録音で試してください。</p></article>
-<article id="watch-free"><h3>無料で使えますか？</h3><p>使えます。「この端末を優先」を選んだ場合、無料で使える分は減りません。文字にするとき、録音ごとに広告を見ます。初期設定の「クラウドで文字起こし」では、ファイルの文字起こしと同じ無料の枠を使います。</p></article>
+<article id="two-hours"><h3>2時間の会議を録音できますか？</h3><p>iOS 26以降でApple Intelligenceに対応するiPhoneなら、「この端末を優先」を選んで準備をすると、無料版でも録音して文字にできます。電池と空き容量が続くことが条件です。それ以外のiPhoneでは、Premiumで2時間が目安です。大事な録音の前に、短い録音で試してください。</p></article>
+<article id="watch-free"><h3>無料で使えますか？</h3><p>使えます。「この端末を優先」を選んだ場合、無料で使える分は減りません。文字にするとき、録音ごとに広告を見ます。初期設定の「クラウドで文字起こし」では、ファイルの文字起こしと同じ無料の枠を使い、文字にできるのは1件およそ18分までです。</p></article>
 <article id="which-watch"><h3>どのApple Watchで使えますか？</h3><p>watchOS 11以降のApple Watchで使えます。iPhoneはiOS 16以降が必要です。時間の上限なく録音するには、iOS 26以降でApple Intelligenceに対応するiPhoneが必要です。</p></article>
 <article id="not-supported"><h3>対応していないiPhoneで「この端末を優先」を選ぶと、どうなりますか？</h3><p>Apple Watchの録音の文字起こしが、始まらないことがあります。その場合は「クラウドで文字起こし」に戻してください。音声を外部の音声認識へ送り、無料の枠を使います。</p></article></section>
 <section class="sec" id="others" aria-labelledby="others-h"><h2 id="others-h">ほかの使い方から探す</h2><ul><li><a href="/free-transcription-app/">無料で使える文字起こしアプリ</a></li><li><a href="/meeting-minutes-app/">会議の議事録アプリ</a></li><li><a href="/lecture-transcription-app/">講義の文字起こしアプリ</a></li><li><a href="/offline-transcription-app/">オフラインの文字起こしアプリ</a></li><li><a href="/facts/">Texterの基本情報</a></li><li><a href="/interview/">取材・インタビューの文字起こし</a></li><li><a href="/subtitle/">動画の字幕づくり</a></li><li><a href="/hearing-support/">聴覚サポート</a></li></ul></section>
-<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Apple Watchで、1分だけ録音してみる</h2><p>無料で始められます。iPhone版では、iOS 26以降の対応する機種と言語なら、録音や動画のファイルは長さの上限なく無料です。<a href="/faq/#import-service">設定で「この端末を優先」を選んでください</a>。端末内で処理できないときは、自動でクラウドへ送る場合があります。初期設定の「クラウドで文字起こし」は、無料では合わせて音声60分以上が目安です（この枠は、毎月は戻りません）。その場で録音しながらの文字起こしは1回3分、1日15分まで、要約は1日3回までです。処理の前に動画広告が表示される場合があります。条件は<a href="/pricing/">料金と利用条件</a>で確認できます。</p><div class="row"><a class="btn btn-solid" href="https://apps.apple.com/jp/app/id1482592304?pt=489812&amp;ct=app-watch-end&amp;mt=8" target="_blank" rel="noopener noreferrer" data-cta="app-watch-end" data-store="app_store">Apple Watchで試す（App Store）</a></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Apple Watchで、1分だけ録音してみる</h2><p>無料で始められます。Apple Watchの録音は、iOS 26以降でApple Intelligenceに対応するiPhoneなら、「この端末を優先」を選んで準備をすると、無料版でも時間の上限なく文字にできます（電池と空き容量が続くかぎり。文字にするとき、録音ごとに広告を見ます）。それ以外のiPhoneでは、無料版は15分、Premiumは2時間が目安です。初期設定の「クラウドで文字起こし」は、音声をクラウドへ送る方法で、無料では合わせて音声60分以上が目安です（毎月は戻りません）。「この端末を優先」で文字にならないときは、この方法に戻してください。条件は<a href="/pricing/">料金と利用条件</a>で確認できます。</p><div class="row"><a class="btn btn-solid" href="https://apps.apple.com/jp/app/id1482592304?pt=489812&amp;ct=app-watch-end&amp;mt=8" target="_blank" rel="noopener noreferrer" data-cta="app-watch-end" data-store="app_store">Apple Watchで試す（App Store）</a></div></section>
 </main>
 <footer><div class="wrap">
   <ul><li><a href="/">ホーム</a></li><li><a href="/facts/">Texterの基本情報</a></li><li><a href="/guides/">活用ガイド</a></li><li><a href="/pricing/">料金と利用条件</a></li><li><a href="/faq/">よくある質問</a></li><li><a href="/terms-of-service/">利用規約</a></li><li><a href="/privacy-policy/">プライバシーポリシー</a></li><li><a href="/legal-notice/">特定商取引法に基づく表記</a></li></ul>

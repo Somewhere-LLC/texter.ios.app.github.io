@@ -7,7 +7,7 @@ const facts = require('./app-facts');
 const data = require('./faq-data');
 const { guides } = require('../guides/data');
 const { research } = require('../guides/research');
-const { apps } = require('../guides/apps');
+const { apps, offlineRows } = require('../guides/apps');
 const { generate } = require('./build');
 
 const root = path.resolve(__dirname, '..', '..');
@@ -17,6 +17,8 @@ const voiceMemosGuide = 'guides/iphone-voice-memos-vs-texter/';
 const decode = (s) => s.replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
 const text = (html) => decode(html.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ');
 const yen = (n) => `¥${n.toLocaleString('en-US')}`;
+const offlineTest = text(read('research/iphone-offline-transcription-test/index.html'));
+const homeText = text(read('index.html'));
 // How each plan's price is written on the pages. A swapped price/period pair must fail.
 const PRICE_AS_SHOWN = {
   lp: {
@@ -354,7 +356,15 @@ function checkApp(a, html, errors) {
   const opening = text((html.match(/<p class="lead">[\s\S]*?<\/section>/) || [])[0] || '');
   if (!opening) errors.push(`${file}: no lead and key points`);
   if (/(長さ|時間)(の|に)上限/.test(opening) && !opening.includes('iOS 26以降')) errors.push(`${file}: the opening says "no limit" without the iOS version`);
-  if (!text(html).includes('端末内で処理できないときは、自動でクラウドへ送る場合があります')) errors.push(`${file}: missing the automatic upload`);
+  // The last box repeats the shared note, so look for the automatic upload in the page itself.
+  const main = text(html.replace(/<section class="cta" aria-labelledby="cta-h">[\s\S]*?<\/section>/, ''));
+  const autoUpload = /端末内で処理できないとき(は、|に、)[^。]{0,12}自動でクラウドへ送る場合があ/;
+  if (a.waitsOnDevice ? autoUpload.test(text(html)) || !main.includes('「クラウドで文字起こし」に戻し') : !autoUpload.test(main)) errors.push(`${file}: wrong or missing note on when audio goes to the cloud`);
+  // Structured data may only list prices the page shows.
+  for (const offer of graph.flatMap((node) => node.offers || [])) if (offer.price && !main.includes(yen(offer.price))) errors.push(`${file}: the structured data lists ${yen(offer.price)}, which the page does not show`);
+  // Test results are copied from the test page, and reviews from the home page.
+  if (html.includes('かかった時間（中央値）')) for (const [label, done, time] of offlineRows) if (!offlineTest.includes(`${label.match(/（\d+分）/)[0]} ${done} ${time}`) || !main.includes(`${label} ${done} ${time}`)) errors.push(`${file}: ${label} differs from the offline test page`);
+  for (const m of html.matchAll(/<blockquote class="voice"><p>([\s\S]*?)<\/p><cite>([\s\S]*?)<\/cite>/g)) if (!homeText.includes(text(m[1]).trim()) || !homeText.includes(text(m[2]).trim())) errors.push(`${file}: a review differs from the home page: ${text(m[2]).trim()}`);
   // The visible questions and answers and the structured data must be the same.
   const shown = [...((html.match(/<section class="sec" id="faq"[\s\S]*?<\/section>/) || [''])[0]).matchAll(/<article id="[^"]+"><h3>([\s\S]*?)<\/h3>([\s\S]*?)<\/article>/g)].map((m) => [text(m[1]).trim(), text(m[2]).trim()]);
   const listed = (webpage?.mainEntity || []).map((q) => [q.name, text(q.acceptedAnswer.text).trim()]);
@@ -481,6 +491,10 @@ if (process.argv.includes('--self-test')) {
     ['sitemap drops the hearing page', 'sitemap.xml', (s) => s.replace('https://texter.work/hearing-support/<', 'https://texter.work/hearing/<')],
     ['app page opening drops the iOS version', 'free-transcription-app/index.html', (s) => s.replace(/<p class="lead">[\s\S]*?<\/section>/, (m) => m.replaceAll('iOS 26以降', ''))],
     ['app page hides the automatic upload', 'offline-transcription-app/index.html', (s) => s.replaceAll('自動でクラウドへ送る場合があります', '文字にできない場合があります')],
+    ['watch page says recordings go to the cloud by themselves', 'apple-watch-recording-app/index.html', (s) => s.replace('この方法に戻してください。', '端末内で処理できないときは、自動でクラウドへ送る場合があります。')],
+    ['app page structured data lists a price that is not shown', 'facts/index.html', (s) => s.replace(/¥8,800/g, '年額')],
+    ['app page test result differs from the test page', 'offline-transcription-app/index.html', (s) => s.replace('5分56秒', '5分50秒')],
+    ['app page review differs from the home page', 'facts/index.html', (s) => s.replace('期待以上でした', '最高でした')],
     ['app page App Store link loses its campaign', 'meeting-minutes-app/index.html', (s) => s.replace('?pt=489812&amp;ct=app-meeting-end&amp;mt=8"', '"')],
     ['app page question edited only in HTML', 'lecture-transcription-app/index.html', (s) => s.replace('<h3>英語の講義も文字にできますか？</h3>', '<h3>別の質問</h3>')],
     ['app page answer edited only in the structured data', 'apple-watch-recording-app/index.html', (s) => s.replace('"text": "\\u003cp>', '"text": "\\u003cp>追記。')],
@@ -489,7 +503,7 @@ if (process.argv.includes('--self-test')) {
     ['app page title differs from the structured data', 'offline-transcription-app/index.html', (s) => s.replace('<title>', '<title>別の題名')],
     ['app page banner loses its campaign', 'facts/index.html', (s) => s.replace(/, affiliate-data=[^"]*"/, '"')],
     ['sitemap drops an app page', 'sitemap.xml', (s) => s.replace('https://texter.work/lecture-transcription-app/<', 'https://texter.work/lecture/<')],
-    ['home page drops the link to an app page', 'index.html', (s) => s.replace('href="/free-transcription-app/"', 'href="/pricing/"')],
+    ['home page drops the link to an app page', 'index.html', (s) => s.replaceAll('href="/free-transcription-app/"', 'href="/pricing/"')],
     ['guide index drops the link to an app page', 'guides/index.html', (s) => s.replace('href="/facts/">Texterの基本情報</a></li></ul></aside>', 'href="/faq/">x</a></li></ul></aside>').replaceAll('href="/facts/"', 'href="/faq/"')],
     ['yen price back on the English LP', 'en/index.html', (s) => s.replace('</body>', '<p>¥600</p></body>')],
     ['yen price back in the English FAQ', 'en/faq/index.html', (s) => s.replace('comes in weekly, monthly, and yearly plans.', 'is ¥1,800 per month.')],

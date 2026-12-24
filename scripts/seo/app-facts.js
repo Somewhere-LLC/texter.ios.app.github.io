@@ -20,7 +20,7 @@ module.exports = {
   operatingSystem: 'iOS 16.0 or later, iPadOS, watchOS, macOS (Apple Silicon), Android',
   // JPY, as listed on the LP pricing section.
   prices: { weekly: 600, monthly: 1800, yearly: 8800 },
-  // JPY, from the App Store listing (checked 2026-12-24). Shown on /pricing/ only.
+  // JPY, from the App Store listing (checked 2026-12-24). Shown on /pricing/ and the pages of scripts/guides/apps.js.
   jaPlans: { ticket: 500, semiannual: 5400, tenHours: 3000, twentyHours: 6000, chargeRealtime: 2000, chargeAmazon: 2000, chargeTranslate: 1300 },
   // JPY, from the Google Play catalog for Japan. Shown on /pricing/ only.
   androidJapan: { checked: '2026-11-26', monthly: 1800, semiannual: 5400, yearly: 8800, ticket: 500, chargeRealtime: 1800, chargeTranslate: 1200 },

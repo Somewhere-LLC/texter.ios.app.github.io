@@ -111,91 +111,6 @@
       ]
     },
     {
-      "@type": "SoftwareApplication",
-      "@id": "https://texter.work/#app",
-      "name": "Texter",
-      "description": "録音やボイスメモ、動画を文字にして、要約と「やること」までまとめる文字起こしアプリです。iOS 26以降の対応iPhoneなら、録音ファイルは長さの上限なく無料です（「この端末を優先」を選んだ場合）。録音しながらなら、無料で1回3分・1日15分まで。iPhone、iPad、Android対応。",
-      "url": "https://texter.work/",
-      "applicationCategory": "BusinessApplication",
-      "applicationSubCategory": "AI文字起こし・議事録アプリ",
-      "operatingSystem": "iOS 16.0 or later, iPadOS, watchOS, macOS (Apple Silicon), Android",
-      "installUrl": "https://apps.apple.com/jp/app/id1482592304",
-      "offers": [
-        {
-          "@type": "Offer",
-          "name": "無料（iPhone版）",
-          "price": 0,
-          "priceCurrency": "JPY",
-          "eligibleRegion": "JP",
-          "url": "https://texter.work/lecture-transcription-app/"
-        },
-        {
-          "@type": "Offer",
-          "name": "文字起こしチケット（1時間）（iPhone版）",
-          "price": 500,
-          "priceCurrency": "JPY",
-          "eligibleRegion": "JP",
-          "url": "https://texter.work/lecture-transcription-app/"
-        },
-        {
-          "@type": "Offer",
-          "name": "Premium 月額（iPhone版）",
-          "price": 1800,
-          "priceCurrency": "JPY",
-          "eligibleRegion": "JP",
-          "url": "https://texter.work/lecture-transcription-app/",
-          "priceSpecification": {
-            "@type": "UnitPriceSpecification",
-            "price": 1800,
-            "priceCurrency": "JPY",
-            "billingDuration": "P1M"
-          }
-        },
-        {
-          "@type": "Offer",
-          "name": "Premium 年額（iPhone版）",
-          "price": 8800,
-          "priceCurrency": "JPY",
-          "eligibleRegion": "JP",
-          "url": "https://texter.work/lecture-transcription-app/",
-          "priceSpecification": {
-            "@type": "UnitPriceSpecification",
-            "price": 8800,
-            "priceCurrency": "JPY",
-            "billingDuration": "P1Y"
-          }
-        },
-        {
-          "@type": "Offer",
-          "name": "月10時間プラン（iPhone版）",
-          "price": 3000,
-          "priceCurrency": "JPY",
-          "eligibleRegion": "JP",
-          "url": "https://texter.work/lecture-transcription-app/",
-          "priceSpecification": {
-            "@type": "UnitPriceSpecification",
-            "price": 3000,
-            "priceCurrency": "JPY",
-            "billingDuration": "P1M"
-          }
-        },
-        {
-          "@type": "Offer",
-          "name": "月20時間プラン（iPhone版）",
-          "price": 6000,
-          "priceCurrency": "JPY",
-          "eligibleRegion": "JP",
-          "url": "https://texter.work/lecture-transcription-app/",
-          "priceSpecification": {
-            "@type": "UnitPriceSpecification",
-            "price": 6000,
-            "priceCurrency": "JPY",
-            "billingDuration": "P1M"
-          }
-        }
-      ]
-    },
-    {
       "@type": "BreadcrumbList",
       "@id": "https://texter.work/lecture-transcription-app/#breadcrumb",
       "itemListElement": [
@@ -312,6 +227,10 @@ footer p{margin:12px 0 0}
 .points ul{margin:6px 0 0;padding-left:1.3em}
 .scroll .compare th[scope=row]{min-width:7.2em}
 .scroll .compare td{min-width:6.4em}
+.scroll .compare.tight th,.scroll .compare.tight td{min-width:0;padding:9px 7px}
+.voice{margin:14px 0 0;padding:14px 18px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.voice p{margin:0}
+.voice cite{display:block;margin-top:6px;font-size:13px;font-style:normal;color:var(--sub)}
 </style>
 </head>
 <body>
@@ -323,22 +242,22 @@ footer p{margin:12px 0 0}
 <main id="main" class="wrap">
 <nav aria-label="パンくずリスト"><ol class="crumbs"><li><a href="/">Texter</a></li><li aria-current="page">講義の文字起こしアプリ</li></ol></nav>
 <h1>大学の講義を録音して、文字起こしと要約ができるiPhoneアプリ</h1>
-<p class="lead">Texterは、講義や研修の録音を文字にして、要約と確認問題まで作れるiPhoneアプリです。iOS 26以降の対応する機種と言語なら、90分の講義も無料で文字にできます。設定で「この端末を優先」を選んで使ってください。</p>
+<p class="lead">Texterは、大学の講義や研修の録音を文字起こしして、要約と確認問題まで作れるiPhoneアプリです。iOS 26以降の対応する機種と言語なら、90分の講義も無料で文字にできます。設定で「この端末を優先」を選んで使ってください。</p>
 <p class="try"><a href="https://apps.apple.com/jp/app/id1482592304?pt=489812&amp;ct=app-lecture-top&amp;mt=8" target="_blank" rel="noopener noreferrer" data-cta="app-lecture-top" data-store="app_store">無料で試す（App Store）</a></p>
 <p class="meta">確認日 <time datetime="2026-12-24">2026-12-24</time>（Texter運営）</p>
-<section class="points" aria-labelledby="points-h"><h2 id="points-h">要点</h2><ul><li>講義の録音ファイルは、長さの上限なく無料で文字にできます（iOS 26以降の対応する機種と言語）</li><li>要約は、文字起こしのあとに自動で作られます（無料版は1日3回まで）</li><li>ノートに質問して、確認問題を作れます（無料版は1日3回まで）</li><li>授業中に録音しながら文字にするのは、無料では1回3分まで。長い講義は、録音してから取り込みます</li></ul></section>
+<section class="points" aria-labelledby="points-h"><h2 id="points-h">要点</h2><ul><li>講義の録音ファイルは、長さの上限なく無料で文字にできます（iOS 26以降の対応する機種と言語で、「この端末を優先」を選んだ場合）</li><li>要約は、文字起こしのあとに自動で作られます（無料版は1日3回まで）</li><li>ノートに質問して、確認問題を作れます（無料版は1日3回まで）</li><li>授業中に録音しながら文字にするのは、無料では1回3分まで。長い講義は、録音してから取り込みます</li></ul></section>
+<div class="hero-shots"><figure class="shot"><a href="/assets/guides/lecture-notes/note-summary.webp"><img src="/assets/guides/lecture-notes/note-summary.webp" alt="36分の講義を取り込んだノートの画面。題名の下に、要約が表示されている" width="600" height="1304" decoding="async"></a><figcaption>36分の講義から作られた要約</figcaption></figure><figure class="shot"><a href="/assets/guides/lecture-notes/chat-quiz.webp"><img src="/assets/guides/lecture-notes/chat-quiz.webp" alt="ノートに質問する画面。確認問題が3問、表示されている" width="600" height="1304" decoding="async"></a><figcaption>「テスト問題を作成」で返ってきた3問</figcaption></figure></div>
 <nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">目次</h2><ul><li><a href="#what">講義で使える機能と、無料の範囲</a></li><li><a href="#steps">90分の講義を文字にする手順</a></li><li><a href="#tested">講義の録音で試した結果</a></li><li><a href="#before">録音の前に確かめること</a></li><li><a href="#fit">向いている使い方、向いていない使い方</a></li><li><a href="#faq">よくある質問</a></li></ul></nav>
 <section class="sec" id="what" aria-labelledby="what-h"><h2 id="what-h">講義で使える機能と、無料の範囲</h2>
       <div class="scroll"><table class="compare"><thead><tr><th scope="col">したいこと</th><th scope="col">無料で使える範囲（iPhone版）</th></tr></thead><tbody><tr><th scope="row">録音した講義を文字にする</th><td>iOS 26以降の対応する機種と言語で「この端末を優先」を選ぶと、長さの上限なし。ほかのiPhoneでは、合わせて音声60分以上が目安</td></tr><tr><th scope="row">講義の要約を作る</th><td>1日3回まで。講義用のテンプレートもある</td></tr><tr><th scope="row">ノートに質問する、確認問題を作る</th><td>1日3回まで</td></tr><tr><th scope="row">講義の録画（mp4、mov、m4v）を文字にする</th><td>録音と同じ</td></tr><tr><th scope="row">板書や配布資料の写真を文字にする</th><td>1日5回まで</td></tr><tr><th scope="row">文字にした講義を翻訳する</th><td>クラウドの翻訳は、1回300字、1日1,000字まで</td></tr></tbody></table></div>
       <p>端末内で処理できないときは、自動でクラウドへ送る場合があります。要約、質問、翻訳には通信が必要です。</p></section>
 <section class="sec" id="steps" aria-labelledby="steps-h"><h2 id="steps-h">90分の講義を文字にする手順</h2>
-      <ol class="steps"><li><h3>講義を録音する</h3><p>標準の「ボイスメモ」か、<a href="/apple-watch-recording-app/">Apple Watch</a>で録音します。Texterの「ボイス」タブは、無料版では3分で録音も止まるので、長い講義には向きません。</p></li><li><h3>「この端末を優先」にして取り込む</h3><p>Texterの「設定」→「ファイルをインポート」→「ファイルの文字起こし方法」で「この端末を優先」を選びます。次に、ボイスメモの「…」→「共有」→「Texter」で録音を送ってください。最初の1回は、言語のデータをダウンロードするための通信が必要です。</p></li><li><h3>要約を読み、本文で確かめる</h3><p>まず要約で、講義がいくつの話題でできているかをつかみます。試験やレポートに使う数値と用語は、本文を検索して確かめてください。</p></li></ol>
+      <ol class="steps"><li><h3>講義を録音する</h3><p>標準の「ボイスメモ」で録音します。Texterの「ボイス」タブは、無料版では3分で録音も止まるので、長い講義には向きません。<a href="/apple-watch-recording-app/">Apple Watchで録音する場合</a>は、無料版は15分が目安です。90分を録るには、Apple Intelligenceに対応するiPhoneと、最初の準備が必要です。</p></li><li><h3>「この端末を優先」にして取り込む</h3><p>Texterの「設定」→「ファイルをインポート」→「ファイルの文字起こし方法」で「この端末を優先」を選びます。次に、ボイスメモの「…」→「共有」→「Texter」で録音を送ってください。最初の1回は、言語のデータをダウンロードするための通信が必要です。</p></li><li><h3>要約を読み、本文で確かめる</h3><p>まず要約で、講義がいくつの話題でできているかをつかみます。試験やレポートに使う数値と用語は、本文を検索して確かめてください。</p></li></ol>
       <p>復習ノートの作り方と記入例は、<a href="/guides/lecture-recording-review-notes/">講義の録音を文字にして復習するガイド</a>で紹介しています。</p></section><aside class="cta inline" aria-label="アプリで試す"><div class="row"><a class="btn btn-solid" href="https://apps.apple.com/jp/app/id1482592304?pt=489812&amp;ct=app-lecture-after-steps&amp;mt=8" target="_blank" rel="noopener noreferrer" data-cta="app-lecture-after-steps" data-store="app_store">iPhoneで無料から始める（App Store）</a></div></aside>
 <section class="sec" id="tested" aria-labelledby="tested-h"><h2 id="tested-h">講義の録音で試した結果</h2>
-      <dl class="facts"><dt>36分の講義</dt><dd>「クラウドで文字起こし」で、約9分で文字になりました。本文は12,697文字で、747文字の要約も自動でできています</dd><dt>30分の講義</dt><dd>「この端末を優先」と機内モードで、3回とも2分15秒以内に、最後まで文字になりました（iPhone 12 Pro）</dd><dt>90分の録音</dt><dd>同じ条件で、3回とも約6分で終わりました（iPhone 12 Pro。会議・説明会・講義をつないだ録音）</dd></dl>
-      <figure class="shot"><a href="/assets/guides/lecture-notes/note-summary.webp"><img src="/assets/guides/lecture-notes/note-summary.webp" alt="36分の講義を取り込んだノートの画面。題名の下に、要約が表示されている" width="600" height="1304" loading="lazy" decoding="async"></a><figcaption>36分の講義から作られた要約</figcaption></figure><figure class="shot"><a href="/assets/guides/lecture-notes/chat-quiz.webp"><img src="/assets/guides/lecture-notes/chat-quiz.webp" alt="ノートに質問する画面。確認問題が3問、表示されている" width="600" height="1304" loading="lazy" decoding="async"></a><figcaption>「テスト問題を作成」で返ってきた3問</figcaption></figure>
+      <dl class="facts"><dt>36分の講義（2026年11月）</dt><dd>「クラウドで文字起こし」で、約9分で文字になりました。本文は12,697文字で、747文字の要約も自動でできています。上の2枚は、このときの画面です</dd><dt>30分の講義（2026年12月）</dt><dd>「この端末を優先」と機内モードで、3回とも2分15秒以内に、最後まで文字になりました（iPhone 12 Pro）</dd><dt>90分の録音（2026年12月）</dt><dd>同じ条件で、3回とも約6分で終わりました（iPhone 12 Pro。会議・説明会・講義をつないだ録音）</dd></dl>
       <p>要約とチャットの数値を3か所、本文と照らしたところ、どれも本文に同じ内容がありました。一方で、専門用語には誤りがあります。「全球モデル」が「前級モデル」になるなど、文脈から誤りと考えられる語が7つ見つかりました。用語は、配布資料と照らして確かめてください。</p>
-      <p class="note">36分の講義は、公開されている<a href="/guides/lecture-recording-review-notes/#method">研修の動画（CC BY、公開元はCCCA）</a>の音声です。機内モードの結果は、<a href="/research/iphone-offline-transcription-test/">実測のページ</a>に全部の値を載せています。</p></section>
+      <p class="note">36分の講義は、公開されている<a href="/guides/lecture-recording-review-notes/#method">研修の動画（CC BY、公開元はCCCA）</a>の音声です。時間は、Macの中で動かすiPhone（シミュレーター）で、開発版を1回試した値です。機内モードの結果は、<a href="/research/iphone-offline-transcription-test/">実測のページ</a>に全部の値を載せています。この測定は無料プランの状態ではなく、Premiumの設定「無音を自動削除」をオンにしています。</p></section>
 <section class="sec" id="before" aria-labelledby="before-h"><h2 id="before-h">録音の前に確かめること</h2>
       <ul><li>講義を録音してよいか、文字にしてよいかを、講師と学校の決まりで確かめる</li><li>iPhoneの電池と空き容量を確かめる</li><li>講師の声が届きやすい席に、iPhoneを置く</li><li>通信のない教室で文字にする場合は、先に言語のデータをダウンロードしておく</li></ul>
       <p>試したのは、講師1人が話す、雑音の少ない録音です。教室の後ろで録った音声や、質疑が多い講義では、結果が変わる可能性があります。</p></section>

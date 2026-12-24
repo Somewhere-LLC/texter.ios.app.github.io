@@ -89,7 +89,7 @@
           "name": "オフラインの文字起こしは無料ですか？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "\u003cp>無料です。録音ファイルの長さに上限はありません。無料版では、処理の前に動画広告が表示される場合があります。\u003c/p>"
+            "text": "\u003cp>無料です。iOS 26以降の対応する機種と言語で「この端末を優先」を選べば、録音ファイルの長さに上限はありません。無料版では、処理の前に動画広告が表示される場合があります。\u003c/p>"
           }
         },
         {
@@ -106,91 +106,6 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "\u003cp>標準の「ボイスメモ」で録音してから、Texterに取り込んでください。\u003ca href=\"https://texter.work/apple-watch-recording-app/\">Apple Watch\u003c/a>だけで録音して、あとでiPhoneで文字にする方法もあります。\u003c/p>"
-          }
-        }
-      ]
-    },
-    {
-      "@type": "SoftwareApplication",
-      "@id": "https://texter.work/#app",
-      "name": "Texter",
-      "description": "録音やボイスメモ、動画を文字にして、要約と「やること」までまとめる文字起こしアプリです。iOS 26以降の対応iPhoneなら、録音ファイルは長さの上限なく無料です（「この端末を優先」を選んだ場合）。録音しながらなら、無料で1回3分・1日15分まで。iPhone、iPad、Android対応。",
-      "url": "https://texter.work/",
-      "applicationCategory": "BusinessApplication",
-      "applicationSubCategory": "AI文字起こし・議事録アプリ",
-      "operatingSystem": "iOS 16.0 or later, iPadOS, watchOS, macOS (Apple Silicon), Android",
-      "installUrl": "https://apps.apple.com/jp/app/id1482592304",
-      "offers": [
-        {
-          "@type": "Offer",
-          "name": "無料（iPhone版）",
-          "price": 0,
-          "priceCurrency": "JPY",
-          "eligibleRegion": "JP",
-          "url": "https://texter.work/offline-transcription-app/"
-        },
-        {
-          "@type": "Offer",
-          "name": "文字起こしチケット（1時間）（iPhone版）",
-          "price": 500,
-          "priceCurrency": "JPY",
-          "eligibleRegion": "JP",
-          "url": "https://texter.work/offline-transcription-app/"
-        },
-        {
-          "@type": "Offer",
-          "name": "Premium 月額（iPhone版）",
-          "price": 1800,
-          "priceCurrency": "JPY",
-          "eligibleRegion": "JP",
-          "url": "https://texter.work/offline-transcription-app/",
-          "priceSpecification": {
-            "@type": "UnitPriceSpecification",
-            "price": 1800,
-            "priceCurrency": "JPY",
-            "billingDuration": "P1M"
-          }
-        },
-        {
-          "@type": "Offer",
-          "name": "Premium 年額（iPhone版）",
-          "price": 8800,
-          "priceCurrency": "JPY",
-          "eligibleRegion": "JP",
-          "url": "https://texter.work/offline-transcription-app/",
-          "priceSpecification": {
-            "@type": "UnitPriceSpecification",
-            "price": 8800,
-            "priceCurrency": "JPY",
-            "billingDuration": "P1Y"
-          }
-        },
-        {
-          "@type": "Offer",
-          "name": "月10時間プラン（iPhone版）",
-          "price": 3000,
-          "priceCurrency": "JPY",
-          "eligibleRegion": "JP",
-          "url": "https://texter.work/offline-transcription-app/",
-          "priceSpecification": {
-            "@type": "UnitPriceSpecification",
-            "price": 3000,
-            "priceCurrency": "JPY",
-            "billingDuration": "P1M"
-          }
-        },
-        {
-          "@type": "Offer",
-          "name": "月20時間プラン（iPhone版）",
-          "price": 6000,
-          "priceCurrency": "JPY",
-          "eligibleRegion": "JP",
-          "url": "https://texter.work/offline-transcription-app/",
-          "priceSpecification": {
-            "@type": "UnitPriceSpecification",
-            "price": 6000,
-            "priceCurrency": "JPY",
-            "billingDuration": "P1M"
           }
         }
       ]
@@ -312,6 +227,10 @@ footer p{margin:12px 0 0}
 .points ul{margin:6px 0 0;padding-left:1.3em}
 .scroll .compare th[scope=row]{min-width:7.2em}
 .scroll .compare td{min-width:6.4em}
+.scroll .compare.tight th,.scroll .compare.tight td{min-width:0;padding:9px 7px}
+.voice{margin:14px 0 0;padding:14px 18px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.voice p{margin:0}
+.voice cite{display:block;margin-top:6px;font-size:13px;font-style:normal;color:var(--sub)}
 </style>
 </head>
 <body>
@@ -323,16 +242,16 @@ footer p{margin:12px 0 0}
 <main id="main" class="wrap">
 <nav aria-label="パンくずリスト"><ol class="crumbs"><li><a href="/">Texter</a></li><li aria-current="page">オフラインの文字起こしアプリ</li></ol></nav>
 <h1>オフラインで文字起こしできるiPhoneアプリ</h1>
-<p class="lead">Texterは、録音や動画のファイルを、通信なしで文字にできるiPhoneアプリです。iOS 26以降の対応する機種と言語で、設定を「この端末を優先」にして使います。機内モードにしたiPhone 12 Proでは、90分の録音が約6分で、最後まで文字になりました。</p>
+<p class="lead">Texterは、録音や動画のファイルを、オフライン（通信なし）で文字起こしできるiPhoneアプリです。iOS 26以降の対応する機種と言語で、設定を「この端末を優先」にして使います。機内モードにしたiPhone 12 Proでは、90分の録音が約6分で、最後まで文字になりました。</p>
 <p class="try"><a href="https://apps.apple.com/jp/app/id1482592304?pt=489812&amp;ct=app-offline-top&amp;mt=8" target="_blank" rel="noopener noreferrer" data-cta="app-offline-top" data-store="app_store">無料で試す（App Store）</a></p>
 <p class="meta">確認日 <time datetime="2026-12-24">2026-12-24</time>（Texter運営）</p>
-<section class="points" aria-labelledby="points-h"><h2 id="points-h">要点</h2><ul><li>録音ファイルの長さに上限はなく、無料で使えます</li><li>最初の1回は、言語のデータをダウンロードするための通信が必要です</li><li>初期設定はクラウドです。使う前に「この端末を優先」へ切り替えます</li><li>録音しながらの日本語の文字起こし、話者識別、要約には、通信が必要です</li></ul></section>
+<section class="points" aria-labelledby="points-h"><h2 id="points-h">要点</h2><ul><li>iOS 26以降の対応する機種と言語で「この端末を優先」を選ぶと、録音ファイルの長さに上限はなく、無料で使えます</li><li>最初の1回は、言語のデータをダウンロードするための通信が必要です</li><li>初期設定はクラウドです。使う前に「この端末を優先」へ切り替えます</li><li>録音しながらの日本語の文字起こし、話者識別、要約には、通信が必要です</li></ul></section>
 <nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">目次</h2><ul><li><a href="#can">オフラインでできること、できないこと</a></li><li><a href="#tested">機内モードで測った結果</a></li><li><a href="#steps">オフラインで使う手順</a></li><li><a href="#upload">音声を外へ出したくないとき</a></li><li><a href="#fit">向いている使い方、向いていない使い方</a></li><li><a href="#faq">よくある質問</a></li></ul></nav>
 <section class="sec" id="can" aria-labelledby="can-h"><h2 id="can-h">オフラインでできること、できないこと</h2>
       <div class="scroll"><table class="compare"><thead><tr><th scope="col">したいこと</th><th scope="col">通信なし</th><th scope="col">補足</th></tr></thead><tbody><tr><th scope="row">録音や動画のファイルを文字にする</th><td>できる</td><td>iOS 26以降の対応する機種と言語。「この端末を優先」を選ぶ</td></tr><tr><th scope="row">日本語を録音しながら文字にする</th><td>できない</td><td>英語、中国語、韓国語も同じ。音声をクラウドの音声認識へ送る</td></tr><tr><th scope="row">話した人ごとに分ける</th><td>できない</td><td>「クラウドで文字起こし」の機能</td></tr><tr><th scope="row">要約、「やること」、AIチャットを使う</th><td>できない</td><td>文字にした文章を、外部のAIサービスへ送る</td></tr><tr><th scope="row">翻訳画面で翻訳する</th><td>できない</td><td>文章を、外部の翻訳サービスへ送る</td></tr></tbody></table></div>
       <p>会議や講義をオフラインで文字にするときは、先に標準の「ボイスメモ」などで録音し、終わってから取り込んでください。</p></section>
 <section class="sec" id="tested" aria-labelledby="tested-h"><h2 id="tested-h">機内モードで測った結果</h2>
-      <p>2026年12月に、iPhone 12 Pro（iOS 26.6.1）を機内モードにし、Wi-Fiも切って測りました。日本語の録音を取り込み、結果を記録できた11回は、どれも最後まで文字になっています。</p>
+      <p>2026年12月に、iPhone 12 Pro（iOS 26.6.1）を機内モードにし、Wi-Fiも切って測りました。日本語の録音を取り込み、結果を記録できた11回は、どれも最後まで文字になっています。この測定は無料プランの状態ではなく、Premiumの設定「無音を自動削除」をオンにしています。</p>
       <div class="scroll"><table class="compare"><thead><tr><th scope="col">録音</th><th scope="col">最後まで文字になった回数</th><th scope="col">かかった時間（中央値）</th></tr></thead><tbody><tr><th scope="row">会議（30分）</th><td>2回中2回</td><td>1分29秒</td></tr><tr><th scope="row">説明会（30分）</th><td>3回中3回</td><td>1分29秒</td></tr><tr><th scope="row">講義（30分）</th><td>3回中3回</td><td>2分14秒</td></tr><tr><th scope="row">3つをつないだ録音（90分）</th><td>3回中3回</td><td>5分56秒</td></tr></tbody></table></div>
       <p>測り方と全部の値は、<a href="/research/iphone-offline-transcription-test/">機内モードのiPhoneで文字起こしはできるか</a>に載せています。ほかの機種と、90分より長い録音は測っていません。</p></section>
 <section class="sec" id="steps" aria-labelledby="steps-h"><h2 id="steps-h">オフラインで使う手順</h2>
@@ -350,7 +269,7 @@ footer p{margin:12px 0 0}
 <section class="sec" id="faq" aria-labelledby="faq-h"><h2 id="faq-h">よくある質問</h2><article id="airplane-mode"><h3>機内モードでも使えますか？</h3><p>使えます。言語のデータを先にダウンロードしておけば、録音ファイルを機内モードのまま文字にできます。iPhone 12 Proで30分と90分の録音を試し、結果を記録できた11回は、どれも最後まで文字になりました。</p></article>
 <article id="japanese"><h3>日本語でもオフラインで使えますか？</h3><p>録音ファイルの文字起こしなら使えます。機内モードの測定には、日本語の会議、説明会、講義の録音を使いました。日本語を録音しながら文字にする場合は、通信が必要です。</p></article>
 <article id="which-iphone"><h3>どのiPhoneで使えますか？</h3><p>iOS 26以降の、対応する機種と言語で使えます。機内モードで確かめた機種は、iPhone 12 Proです。設定に「この端末を優先」が表示されても、機種と言語によっては端末内で処理できません。短い録音を、機内モードで1つ試してください。</p></article>
-<article id="offline-free"><h3>オフラインの文字起こしは無料ですか？</h3><p>無料です。録音ファイルの長さに上限はありません。無料版では、処理の前に動画広告が表示される場合があります。</p></article>
+<article id="offline-free"><h3>オフラインの文字起こしは無料ですか？</h3><p>無料です。iOS 26以降の対応する機種と言語で「この端末を優先」を選べば、録音ファイルの長さに上限はありません。無料版では、処理の前に動画広告が表示される場合があります。</p></article>
 <article id="offline-accuracy"><h3>クラウドの文字起こしと、結果は同じですか？</h3><p>同じにはなりません。固有名詞や数字は、どちらの方法でも誤ることがあります。大事な録音は、通信できる場所で初期設定の「クラウドで文字起こし」も試し、結果を比べてください。</p></article>
 <article id="record-offline"><h3>通信のない場所では、どう録音すればいいですか？</h3><p>標準の「ボイスメモ」で録音してから、Texterに取り込んでください。<a href="/apple-watch-recording-app/">Apple Watch</a>だけで録音して、あとでiPhoneで文字にする方法もあります。</p></article></section>
 <section class="sec" id="others" aria-labelledby="others-h"><h2 id="others-h">ほかの使い方から探す</h2><ul><li><a href="/free-transcription-app/">無料で使える文字起こしアプリ</a></li><li><a href="/meeting-minutes-app/">会議の議事録アプリ</a></li><li><a href="/lecture-transcription-app/">講義の文字起こしアプリ</a></li><li><a href="/apple-watch-recording-app/">Apple Watchの録音アプリ</a></li><li><a href="/facts/">Texterの基本情報</a></li><li><a href="/interview/">取材・インタビューの文字起こし</a></li><li><a href="/subtitle/">動画の字幕づくり</a></li><li><a href="/hearing-support/">聴覚サポート</a></li></ul></section>
