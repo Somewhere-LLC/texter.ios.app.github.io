@@ -11,7 +11,7 @@ const ORG_ID = `${SITE}/#organization`;
 const SITE_ID = `${SITE}/#website`;
 // Same provider token as the app's public note pages. The campaign token ties an App Store install to the guide and link position.
 const APP_STORE_PT = facts.appStorePt;
-const CONDITIONS = '無料で始められます。iPhone版の無料版では、手元の録音を取り込むと、目安として音声60分以上を文字にできます（この枠は、毎月は戻りません）。その場で録音しながらの文字起こしは1回3分、1日15分まで、要約は1日3回までです。処理の前に広告が表示される場合があります。条件は<a href="/pricing/">料金と利用条件</a>で確認できます。';
+const CONDITIONS = '無料で始められます。iPhone版では、iOS 26以降の対応する機種と言語なら、録音や動画のファイルは長さの上限なく無料です。<a href="/faq/#import-service">設定で「この端末を優先」を選んでください</a>。端末内で処理できないときは、自動でクラウドへ送る場合があります。初期設定の「クラウドで文字起こし」は、無料では合わせて音声60分以上が目安です（この枠は、毎月は戻りません）。その場で録音しながらの文字起こしは1回3分、1日15分まで、要約は1日3回までです。処理の前に動画広告が表示される場合があります。条件は<a href="/pricing/">料金と利用条件</a>で確認できます。';
 // A small link under the lead, so a reader who is already convinced does not have to scroll to the first button.
 const topLink = (g, L = LANG.ja) => { if (`${g.store}-top`.length > 40) throw new Error(`campaign token too long: ${g.store}-top`); return `<p class="try"><a href="${L.appStore}?pt=${APP_STORE_PT}&amp;ct=${g.store}-top&amp;mt=8" target="_blank" rel="noopener noreferrer" data-cta="${g.store}-top" data-store="app_store">${esc(g.topLabel || L.tryLabel)}</a></p>`; };
 // Test conditions stay on the page, folded, so the body reads as a guide and not as a test report.
@@ -137,6 +137,7 @@ h1{margin:12px 0 0;color:var(--navy);font-size:clamp(2rem,5vw,2.6rem);line-heigh
 .cta{margin:56px 0 0;padding:28px 22px;background:var(--navy);color:#fff;border-radius:18px}
 .cta h2{margin:0;font-size:22px;line-height:1.4}
 .cta p{margin:8px 0 0;color:rgba(255,255,255,.85);font-size:15px}
+.cta p a{color:#fff}
 .cta .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .cta.inline{margin:32px 0 0;padding:20px 22px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;text-align:center;line-height:1.4;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px}

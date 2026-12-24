@@ -162,6 +162,7 @@ h1{margin:12px 0 0;color:var(--navy);font-size:clamp(2rem,5vw,2.6rem);line-heigh
 .cta{margin:56px 0 0;padding:28px 22px;background:var(--navy);color:#fff;border-radius:18px}
 .cta h2{margin:0;font-size:22px;line-height:1.4}
 .cta p{margin:8px 0 0;color:rgba(255,255,255,.85);font-size:15px}
+.cta p a{color:#fff}
 .cta .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .cta.inline{margin:32px 0 0;padding:20px 22px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;text-align:center;line-height:1.4;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px}
@@ -192,7 +193,7 @@ footer p{margin:12px 0 0}
 <p class="lead">ChatGPTの無料版の人と、6分を超える録音は、先にiPhoneで文字にして、その文章をChatGPTに貼ってください。iPhone 12以降（iOS 18以降）なら、まず標準の<a href="#voice-memo">「ボイスメモ」</a>を試してください。抜けが多いときや、もらった音声ファイルのときは、文字起こしアプリの<a href="#long">Texter</a>を使えます。無料の分が残っていれば、60分を超える録音も1件は文字にできます。合う方法は、<a href="#summary">この下の表</a>で選んでください。</p>
 <p>同じ録音（5分×3本）を文字にすると、10字以上のまとまった抜けは、ボイスメモが11か所、Texterが0か所でした。11か所のうち10か所は講義の録音です。比べる元の文章はTexterと同じ系統の認識で下書きしたので、Texterに有利な可能性があります（<a href="#redo">測り方</a>）。</p>
 <p class="try"><a href="https://apps.apple.com/jp/app/id1482592304?pt=489812&amp;ct=guide-chatgpt-audio-top&amp;mt=8" target="_blank" rel="noopener noreferrer" data-cta="guide-chatgpt-audio-top" data-store="app_store">6分を超える録音を無料で文字にする（App Store）</a></p>
-<p class="note">録音済みのファイルを取り込む場合、無料の分は合わせて音声60分ぶんほどです。毎月は戻りません。アプリで録音しながらの文字起こしは、無料では1回約3分までです。</p>
+<p class="note">iOS 26以降の対応iPhoneでは、設定で「この端末を優先」を選ぶと、録音ファイルを長さの上限なく無料で文字にできます。初期設定のクラウドでは、無料の分は合わせて音声60分ぶんほどで、毎月は戻りません。アプリで録音しながらの文字起こしは、無料では1回約3分までです。</p>
 <figure class="qr"><img src="/assets/guides/chatgpt-audio-transcription/app-store-qr.svg" alt="App StoreのTexterのページを開くQRコード" width="135" height="135" loading="lazy" decoding="async"><figcaption>iPhoneで読み取ると、アプリのページが開きます</figcaption></figure>
 <p class="meta">確認日 <time datetime="2026-12-23">2026-12-23</time></p>
 <nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">目次</h2><ul><li><a href="#summary">録音の長さと用途で選ぶ、4つの方法</a></li><li><a href="#enough">Texterが役立つ4つの場面と、測った結果</a></li><li><a href="#answers">ChatGPTで録音を文字起こし・要約するときの、3つの質問</a></li><li><a href="#attach-conditions">ChatGPTに音声を添付できる条件（2026年12月23日に確認）</a></li><li><a href="#attach">ChatGPTに音声ファイルを添付して文字起こしする手順</a></li><li><a href="#voice-memo">iPhoneのボイスメモをChatGPTで議事録にする</a></li><li><a href="#long">ボイスメモで足りない録音や、ほかの録音をTexterで文字にする</a></li><li><a href="#steps">Texterで文字にして、ChatGPTに渡す手順</a></li><li><a href="#prompt">ChatGPTで議事録や要約にするプロンプトと、仕上がりの見本</a></li><li><a href="#with-texter">端末の中で文字にする方法と、単語登録の効果</a></li><li><a href="#notes">録音を送る前に確かめること</a></li><li><a href="#faq">よくある質問</a></li><li><a href="#method">確認の範囲</a></li></ul></nav>
@@ -201,7 +202,7 @@ footer p{margin:12px 0 0}
       <table class="compare"><thead><tr><th scope="col" style="width:32%">当てはまる状況</th><th scope="col">合う方法と、必要なもの</th></tr></thead><tbody>
         <tr><th scope="row">1. ボイスメモの録音で、文字起こしを読むと内容が分かる</th><td><strong><a href="#voice-memo">文字起こしをコピーして、ChatGPTに貼る</a></strong><br><strong>必要なもの:</strong> iPhone 12以降（iOS 18以降）。ChatGPTは無料プランでよく、Texterは要らない<br><strong>注意:</strong> 抜けた発言は、読むだけでは気づきにくい。数か所を録音と聞き比べる</td></tr>
         <tr><th scope="row">2. 録音が6分以内（GPT-6の「即時」モードの上限）で、ChatGPTの有料プランを使っている</th><td><strong><a href="#attach">ChatGPTに音声を添付する</a></strong><br><strong>必要なもの:</strong> <a href="#attach-conditions">対象の有料プランと、対応するモデル</a>。Texterは要らない<br><strong>注意:</strong> プランによっては文字にならない。<a href="#sample">見本の音声</a>で試し、使えないときは3に進む</td></tr>
-        <tr><th scope="row">3. 1と2に当てはまらない（例: GPT-6の「即時」の上限の6分を超える録音で、ボイスメモでは間違いが多い。専門用語が多い。無料プランで、もらった音声ファイルを使いたい）</th><td><strong><a href="#long">Texterで文字にして、確かめた文章を貼る</a></strong><br><strong>必要なもの:</strong> Texter。無料で文字にできるのは、合わせて音声60分ぶんほど（録音によっては、もっと多い）。無料の分が残っていれば、60分を超える録音も1件は処理できる。ChatGPTは無料プランでよい<br><strong>注意:</strong> 使った分は、翌月も戻らない。初期設定では、音声をクラウドへ送る<br><strong>ほかの方法:</strong> ChatGPTのPlus、Pro、Business、Enterpriseの対象者は、GPT-6.3 Astraに添付できる場合もある（<a href="#attach-conditions">条件</a>。長さの上限は公式ヘルプに無く、試していない）</td></tr>
+        <tr><th scope="row">3. 1と2に当てはまらない（例: GPT-6の「即時」の上限の6分を超える録音で、ボイスメモでは間違いが多い。専門用語が多い。無料プランで、もらった音声ファイルを使いたい）</th><td><strong><a href="#long">Texterで文字にして、確かめた文章を貼る</a></strong><br><strong>必要なもの:</strong> Texter。iOS 26以降の対応iPhoneなら、<a href="#offline">「この端末を優先」</a>を選ぶと、長さの上限なく無料。初期設定のクラウドでは、合わせて音声60分ぶんほどが無料（録音によっては、もっと多い）で、無料の分が残っていれば、60分を超える録音も1件は処理できる。ChatGPTは無料プランでよい<br><strong>注意:</strong> クラウドの無料の分は、翌月も戻らない。初期設定では、音声をクラウドへ送る<br><strong>ほかの方法:</strong> ChatGPTのPlus、Pro、Business、Enterpriseの対象者は、GPT-6.3 Astraに添付できる場合もある（<a href="#attach-conditions">条件</a>。長さの上限は公式ヘルプに無く、試していない）</td></tr>
         <tr><th scope="row">4. 何回分もの会議について、ChatGPTにまとめて質問したい</th><td><strong>各回の文章を、1つのチャットに貼る</strong><br><strong>必要なもの:</strong> 1か3で文字にした、各回の文章。Premiumは要らない<br><strong>ほかの方法:</strong> 貼る手間を省く「Texter MCP」（Premiumが必要）の使い方と、つながる条件は、<a href="/guides/chatgpt-review-past-meetings/#conditions">ChatGPTで複数の会議の議事録を振り返る方法</a>で説明している</td></tr>
       </tbody></table></section><aside class="cta inline" aria-label="アプリで試す"><div class="row"><a class="btn btn-solid" href="https://apps.apple.com/jp/app/id1482592304?pt=489812&amp;ct=guide-chatgpt-audio-table&amp;mt=8" target="_blank" rel="noopener noreferrer" data-cta="guide-chatgpt-audio-table" data-store="app_store">6分を超える録音を無料で文字にする（App Store）</a></div></aside>
 <section class="sec" id="enough" aria-labelledby="enough-h"><h2 id="enough-h">Texterが役立つ4つの場面と、測った結果</h2>
@@ -271,9 +272,10 @@ footer p{margin:12px 0 0}
       <p>文字起こしアプリのTexter（iOS 16以降）では、m4a、mp3、wavなどの録音を文章にして、録音と一緒にノートに残せます。</p>
       <h3 id="free">無料で試せる範囲</h3>
       <ul>
-        <li><strong>量:</strong> 全部の録音を合わせて、音声60分ぶんほどが目安。処理の時間で数えるので、録音によっては、もっと多く文字にできる。使った分は、翌月も戻らない</li>
-        <li><strong>1件の長さ:</strong> 無料の分が残っていれば、60分を超える録音も1件は処理できる（1GBまで）。処理の前に、広告が出る場合がある</li>
-        <li><strong>使い切った後:</strong> 端末の中で文字にする「この端末を優先」は無料（iOS 26以降の対応するiPhone、<a href="#offline">選び方</a>）。クラウドで続けるなら、文字起こしチケット（1枚で音声1時間、1件2時間まで、自動更新なし）か、Premium（有料の定期購入）</li>
+        <li><strong>iOS 26以降の対応するiPhone:</strong> 端末の中で文字にする「この端末を優先」は、長さの上限なく無料（<a href="#offline">選び方</a>）。処理の前に、動画広告が出る場合がある</li>
+        <li><strong>初期設定のクラウド:</strong> 全部の録音を合わせて、音声60分ぶんほどが目安。処理の時間で数えるので、録音によっては、もっと多く文字にできる。使った分は、翌月も戻らない</li>
+        <li><strong>クラウドの1件の長さ:</strong> 無料の分が残っていれば、60分を超える録音も1件は処理できる（1GBまで）。処理の前に、広告が出る場合がある</li>
+        <li><strong>クラウドの分を使い切った後:</strong> 「この端末を優先」に変えれば、無料で続けられる。クラウドで続けるなら、文字起こしチケット（1枚で音声1時間、1件2時間まで、自動更新なし）か、Premium（有料の定期購入）</li>
       </ul>
       <p>値段と、2時間を超える録音の扱いは、<a href="/pricing/">料金と利用条件</a>で確かめてください。共有メニューにTexterが出るのは、アプリを入れた後です。</p></section><aside class="cta inline" aria-label="アプリで試す"><div class="row"><a class="btn btn-solid" href="https://apps.apple.com/jp/app/id1482592304?pt=489812&amp;ct=guide-chatgpt-audio-before-steps&amp;mt=8" target="_blank" rel="noopener noreferrer" data-cta="guide-chatgpt-audio-before-steps" data-store="app_store">6分を超える録音を無料で文字にする（App Store）</a></div></aside>
 <section class="sec" id="steps" aria-labelledby="steps-h"><h2 id="steps-h">Texterで文字にして、ChatGPTに渡す手順</h2>
@@ -328,7 +330,7 @@ footer p{margin:12px 0 0}
       <p>35語を登録し、台本を読み上げた録音などをクラウドで文字にしました（2026年12月22日、iPhone 17 Pro、有料プラン、各1回）。台本に出る17語は、正しく出た箇所が29か所中22から28に増えています。もともと正しく出ていた15語と、文章全体の誤りは、ほとんど変わりません。「光学」を登録した回では、登録していない「工学部」が「光学部」と出ました。1回ずつの比較なので、差のすべてが登録の効果とは限りません（<a href="/research/iphone-transcription-dictionary-test/">単語登録の測定</a>、<a href="#words-steps">登録する場所</a>）。</p>
       <h3 id="offline">電波の届かない場所で、長い録音を文字にしたいとき</h3>
       <p>「設定」→「ファイルをインポート」→「ファイルの文字起こし方法」で「この端末を優先」を選びます（iOS 26以降の対応するiPhone）。初回は言語のデータのダウンロードに通信が要るので、出かける前に短い音声を1つ文字にしておいてください。文章をChatGPTに渡すときは、通信が要ります。</p>
-      <p>iPhone 12 Pro（iOS 26.6.1、充電中、機内モードでWi-Fiもオフ）では、90分の録音が3回とも約6分で終わり、最後の約1分に出る言葉まで文字になりました。30分の録音も合わせた15回のうち4回は、測定の道具が止まったため、結果を記録できていません。文章の正確さと、無料プランでの動きは調べていません。通信できる状態では、端末で処理できないときに、音声が自動でクラウドへ送られる場合もあります（<a href="/research/iphone-offline-transcription-test/">オフライン文字起こしの測定</a>）。</p></section>
+      <p>iPhone 12 Pro（iOS 26.6.1、充電中、機内モードでWi-Fiもオフ）では、90分の録音が3回とも約6分で終わり、最後の約1分に出る言葉まで文字になりました。30分の録音も合わせた15回のうち4回は、測定の道具が止まったため、結果を記録できていません。文章の正確さは調べていません。この測定は、Premiumの状態で行いました。無料プランの状態でも、12月24日に同じ端末で1回試し、90分の録音が最後まで文字になっています（通信できる場所で、動画広告を出さない確認用のアプリを使いました）。通信できる状態では、端末で処理できないときに、音声が自動でクラウドへ送られる場合もあります（<a href="/research/iphone-offline-transcription-test/">オフライン文字起こしの測定</a>）。</p></section>
 <section class="sec" id="notes" aria-labelledby="notes-h"><h2 id="notes-h">録音を送る前に確かめること</h2>
       <p>録音することと、文字起こしやAIのサービスを使うことは、参加者に先に伝えて、了承を得てください。人から受け取った録音は、送ってくれた人にも確かめます。会社の録音は、外部のサービスに送ってよいかを社内の決まりで確かめてください。</p>
       <p>文字起こし、要約、質問のために送る、主なものは次のとおりです。アプリが利用状況の分析などに使う情報は、<a href="/privacy-policy/">プライバシーポリシー</a>を見てください。</p>
@@ -355,7 +357,7 @@ footer p{margin:12px 0 0}
         <li>数値: 公開済みの測定から引用しました。ボイスメモとの比較、単語登録、オフラインの測定は、2026年12月20日から22日に、配信版の2.11.88で行ったものです。講義の12,697字は、2026年11月12日に開発版2.11.68で得た値です。</li>
         <li>見本の打ち合わせ: 台本を合成音声で読み上げた、雑音の無い架空の会話です。実在の会社や人は登場しません。</li>
       </ul></details></section>
-<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">長い録音を、iPhoneで文字にする</h2><p>ボイスメモの録音をTexterに共有すると、文章と録音が1つのノートに残ります。録音を聞いて直した文章を、コピーしてChatGPTに渡してください。無料で始められます。iPhone版の無料版では、手元の録音を取り込むと、目安として音声60分以上を文字にできます（この枠は、毎月は戻りません）。その場で録音しながらの文字起こしは1回3分、1日15分まで、要約は1日3回までです。処理の前に広告が表示される場合があります。条件は<a href="/pricing/">料金と利用条件</a>で確認できます。</p><div class="row"><a class="btn btn-solid" href="https://apps.apple.com/jp/app/id1482592304?pt=489812&amp;ct=guide-chatgpt-audio-end&amp;mt=8" target="_blank" rel="noopener noreferrer" data-cta="guide-chatgpt-audio-end" data-store="app_store">6分を超える録音を無料で文字にする（App Store）</a></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">長い録音を、iPhoneで文字にする</h2><p>ボイスメモの録音をTexterに共有すると、文章と録音が1つのノートに残ります。録音を聞いて直した文章を、コピーしてChatGPTに渡してください。無料で始められます。iPhone版では、iOS 26以降の対応する機種と言語なら、録音や動画のファイルは長さの上限なく無料です。<a href="/faq/#import-service">設定で「この端末を優先」を選んでください</a>。端末内で処理できないときは、自動でクラウドへ送る場合があります。初期設定の「クラウドで文字起こし」は、無料では合わせて音声60分以上が目安です（この枠は、毎月は戻りません）。その場で録音しながらの文字起こしは1回3分、1日15分まで、要約は1日3回までです。処理の前に動画広告が表示される場合があります。条件は<a href="/pricing/">料金と利用条件</a>で確認できます。</p><div class="row"><a class="btn btn-solid" href="https://apps.apple.com/jp/app/id1482592304?pt=489812&amp;ct=guide-chatgpt-audio-end&amp;mt=8" target="_blank" rel="noopener noreferrer" data-cta="guide-chatgpt-audio-end" data-store="app_store">6分を超える録音を無料で文字にする（App Store）</a></div></section>
 </main>
 <footer><div class="wrap">
   <ul><li><a href="/">ホーム</a></li><li><a href="/guides/">活用ガイド</a></li><li><a href="/pricing/">料金と利用条件</a></li><li><a href="/faq/">よくある質問</a></li><li><a href="/terms-of-service/">利用規約</a></li><li><a href="/privacy-policy/">プライバシーポリシー</a></li><li><a href="/legal-notice/">特定商取引法に基づく表記</a></li></ul>

@@ -8,13 +8,13 @@ const ORDER = [
   { id: 'image', ja: '画像とPDF', en: 'Images and PDFs', items: ['ocr-how', 'ocr-accuracy'] },
   { id: 'ai', ja: '要約・タスク・AIチャット', en: 'Summaries, tasks, and AI chat', items: ['summary', 'action-items', 'ask-notes', 'chatgpt-minutes', 'ai-tools', 'topic-map', 'ai-title'] },
   { id: 'manage', ja: 'ノートの管理と共有', en: 'Managing and sharing notes', items: ['folders', 'export', 'share-choice', 'slack', 'reminder', 'display', 'subtitle-off'] },
-  { id: 'premium', ja: '料金・Premium・支払い', en: 'Pricing, Premium, and billing', items: ['price', 'free-limits', 'premium-what', 'platform-diff', 'charge', 'restore', 'billing', 'cancel', 'business'] },
+  { id: 'premium', ja: '料金・Premium・支払い', en: 'Pricing, Premium, and billing', items: ['price', 'free-limits', 'one-recording', 'premium-what', 'platform-diff', 'charge', 'restore', 'billing', 'cancel', 'business'] },
   { id: 'privacy', ja: 'プライバシー・データの扱い', en: 'Privacy and your data', items: ['storage', 'data-sent', 'ai-training'] },
   { id: 'support', ja: '困ったとき', en: 'Troubleshooting and contact', items: ['not-suited', 'voice-permission', 'contact'] },
 ];
 
-// Questions that exist only in Japanese, because the guide they link to has no English version.
-const JA_ONLY = new Set(['chatgpt-minutes']);
+// Questions that exist only in Japanese.
+const JA_ONLY = new Set(['chatgpt-minutes', 'one-recording']);
 
 const OVERRIDES = {
   ja: {
@@ -39,9 +39,9 @@ const OVERRIDES = {
     'import-limit': { q: '取り込みでエラーが出ます。上限に達したときはどうしますか？',
       a: '<p>ファイルの上限を超えている可能性があります。Premiumの1ファイルの上限は「クラウドで文字起こし」が1GB・2時間、「別の利用枠」が2GB・4時間です。「別の利用枠」は月ごとに更新され、上限はプランによって異なります。無料版の「クラウドで文字起こし」の上限は処理時間の累積で決まる仕組みです。ファイルを分割するか、軽い形式に変換してお試しください。無料版の枠を超えると、取り込みの上限画面にPremiumや文字起こしチケットの案内が出ます。チケットは初期設定のクラウド方式専用で、2時間までの音声に使えます。</p>' },
     'speaker-diarization': { q: '話者識別（誰が話したかの区別）はできますか？',
-      a: '<p>できます。録音ファイルの取り込みでは、無料でも音声60分まで使えます。Premiumでは60分の上限なしで使え、最大10人に対応する別の方式と、録音しながらの「話者識別（ベータ）」も選べます。話者数は、自動か人数で指定できます。無料では、翻訳つきの話者識別は使えません。</p>' },
+      a: '<p>できます。録音ファイルの取り込みでは、無料でも合計で音声60分まで使えます。Premiumでは60分の上限なしで使え、最大10人に対応する別の方式と、録音しながらの「話者識別（ベータ）」も選べます。話者数は、自動か人数で指定できます。無料では、翻訳つきの話者識別は使えません。</p>' },
     'speaker-diarization-free': { q: '無料でも話者識別は使えますか？',
-      a: '<p>使えます。録音ファイルの取り込みと、文字起こしのやり直しで「話者識別」を選ぶと、無料でも音声60分まで話者ごとに分けられます（無料のファイルの文字起こしと同じ枠です）。枠を使い切ったあとは、文字起こしチケットを買うか、Premiumで60分の上限なしで使えます。録音しながら分けたいときは、Premiumが必要です。混み合う日は、無料の話者識別をその日は受け付けないことがあります。翌日以降にお試しください。</p>' },
+      a: '<p>使えます。録音ファイルの取り込みと、文字起こしのやり直しで「話者識別」を選ぶと、無料でも合計で音声60分まで話者ごとに分けられます（「クラウドで文字起こし」と共通の枠です）。枠を使い切ったあとは、文字起こしチケットを買うか、Premiumで60分の上限なしで使えます。録音しながら分けたいときは、Premiumが必要です。混み合う日は、無料の話者識別をその日は受け付けないことがあります。翌日以降にお試しください。</p>' },
     languages: { q: '何語に対応していますか？',
       a: '<p>取り込み時の「クラウドで文字起こし」は99言語と言語の自動判定に対応しています。リアルタイム文字起こしの対応言語は、使う処理方法によって異なります。</p>' },
     'translate-how': { q: '話した内容を翻訳できますか？',
