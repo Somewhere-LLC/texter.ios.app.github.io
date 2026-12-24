@@ -115,6 +115,9 @@ function injectLp(lang) {
 }
 
 // JSON-LD can be read away from the page, so links inside answers must be absolute.
+// A store button right after one answer (`cta` in the FAQ data). It stays outside the answer, so the structured data has only the text.
+const answerCta = (q, t) => (q.cta ? `
+        <p class="try"><a class="btn btn-deep" href="${t.appStore}?pt=${facts.appStorePt}&amp;ct=${q.cta}&amp;mt=8" target="_blank" rel="noopener noreferrer" data-cta="${q.cta}">${esc(t.answerCtaLabel)}</a></p>` : '');
 const absolutize = (html, url) => html.replace(/href="([/#][^"]*)"/g, (_, href) => `href="${new URL(href, url).href}"`);
 
 function render(lang) {
@@ -165,7 +168,7 @@ function render(lang) {
       <h2 id="${s.id}-h">${esc(s.title)}</h2>
       ${s.items.map((q) => `<article class="qa" id="${q.id}">
         <h3>${esc(q.q)}</h3>
-        <div class="a">${/^<(p|ul|ol)\b/.test(q.a) ? q.a : `<p>${q.a}</p>`}</div>
+        <div class="a">${/^<(p|ul|ol)\b/.test(q.a) ? q.a : `<p>${q.a}</p>`}</div>${answerCta(q, t)}
       </article>`).join('\n      ')}
       <p class="back"><a href="#toc-h">${esc(t.backToToc)}</a></p>
     </section>`).join('\n');
@@ -265,6 +268,8 @@ h1{margin:12px 0 0;color:var(--navy);font-size:clamp(2rem,5vw,2.8rem);line-heigh
 .cta .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px}
 .btn-solid{background:#fff;color:var(--navy)}
+.btn-deep{background:var(--deep);color:#fff}
+.try{margin:16px 0 0}
 .btn-line{color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
 footer{margin-top:64px;padding:28px 0 40px;border-top:1px solid var(--line);font-size:13px;color:var(--sub)}
 footer ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 16px}

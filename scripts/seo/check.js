@@ -133,6 +133,9 @@ function checkFaq(file, lang, html, errors) {
   }
   if (lang === 'en' && html.includes('¥')) errors.push(`${file}: English page shows a yen price`);
   if (lang === 'en') return;
+  // The answer about the free plan is followed by one store button with its own campaign.
+  const freeArticle = html.match(/<article\b[^>]*\bid="free-limits"[^>]*>[\s\S]*?<\/article>/)?.[0] || '';
+  if (html.split('ct=faq-free&amp;').length !== 2 || !freeArticle.includes('ct=faq-free&amp;')) errors.push(`${file}#free-limits: expected one App Store button with ct=faq-free`);
   const steps = `/${voiceMemosGuide}#summary`;
   const importArticle = html.match(/<article\b[^>]*\bid="import"[^>]*>[\s\S]*?<\/article>/)?.[0] || '';
   const importQuestion = entries.find((entry) => entry.id === 'import')?.q;
@@ -156,6 +159,8 @@ function checkGuide(rel, html, errors) {
     if (!fs.existsSync(path.join(root, m[1]))) errors.push(`${rel}: missing asset ${m[1]}`);
   }
   if (html.includes('__VIDEO__')) errors.push(`${rel}: video placeholder left in the page`);
+  // A tag written into a plain-text field (such as topNote) is escaped, so readers see the markup itself.
+  if (/&lt;\/?(?:a|strong|br|p|ul|li)\b/.test(html)) errors.push(`${rel}: an HTML tag is shown as text`);
   if (rel === 'guides/index.html' && html.includes('端末の外へ音声を送らない設定')) {
     errors.push(`${rel}: description incorrectly promises that audio stays on the device`);
   }
@@ -192,7 +197,7 @@ function checkPricing(html, errors) {
   for (const [plan, price] of Object.entries(shown)) {
     if (!html.includes(yen(price))) errors.push(`pricing/index.html: ${plan} price ${yen(price)} not shown`);
   }
-  for (const method of ['クラウドで文字起こし', '別の利用枠']) {
+  for (const method of ['この端末を優先', 'クラウドで文字起こし', '別の利用枠']) {
     if (!html.includes(`<th scope="row">${method}</th>`)) errors.push(`pricing/index.html: missing plan row "${method}"`);
   }
 }
@@ -354,6 +359,8 @@ if (process.argv.includes('--self-test')) {
     ['LP App Store buttons share one campaign', 'index.html', (s) => s.replace('ct=lp-end&amp;', 'ct=lp-hero&amp;')],
     ['pricing page loses the button after the plan table', 'pricing/index.html', (s) => s.replace(/<aside class="cta inline"[\s\S]*?<\/aside>/, '')],
     ['FAQ App Store link loses its campaign', 'en/faq/index.html', (s) => s.replace('?pt=489812&amp;ct=faq-en&amp;mt=8"', '"')],
+    ['FAQ loses the button after the free limits', 'faq/index.html', (s) => s.replace(/<p class="try">[\s\S]*?<\/p>/, '')],
+    ['FAQ moves the button away from the free limits', 'faq/index.html', (s) => s.replace(/(<p class="try">[\s\S]*?<\/p>)([\s\S]*?<\/article>)/, '$2$1')],
     ['Smart App Banner loses its campaign', 'faq/index.html', (s) => s.replace(/, affiliate-data=[^"]*"/, '"')],
     ['LP store click tracking removed', 'index.html', (s) => s.replaceAll("'app_store_click'", "'x'")],
     ['FAQ store click tracking removed', 'faq/index.html', (s) => s.replaceAll("'app_store_click'", "'x'")],
@@ -378,7 +385,9 @@ if (process.argv.includes('--self-test')) {
     ['Voice Memos steps anchor is missing', 'guides/iphone-voice-memos-vs-texter/index.html', (s) => s.replace('id="summary"', 'id="renamed-summary"')],
     ['JSON-LD broken', 'en/faq/index.html', (s) => s.replace('"@type": "FAQPage"', '"@type": "FAQPage",,')],
     ['pricing page loses a plan price', 'pricing/index.html', (s) => s.replaceAll('¥500', '¥600')],
+    ['pricing page loses the on-device row', 'pricing/index.html', (s) => s.replace('<th scope="row">この端末を優先</th>', '<th scope="row">端末</th>')],
     ['pricing page loses a cloud method row', 'pricing/index.html', (s) => s.replaceAll('<th scope="row">別の利用枠</th>', '<th scope="row">クラウドで文字起こし</th>')],
+    ['guide shows a tag as text', 'guides/chatgpt-audio-transcription/index.html', (s) => s.replace('設定で「この端末を優先」を選ぶと', '設定で&lt;a href=&quot;#offline&quot;&gt;「この端末を優先」&lt;/a&gt;を選ぶと')],
     ['guide points at a missing asset', 'guides/ai-minutes/index.html', (s) => s.replaceAll('demo.mp4', 'gone.mp4')],
     ['speaker guide points at a missing image', 'guides/multi-speaker-meeting-minutes/index.html', (s) => s.replaceAll('speaker-labels.png', 'gone.png')],
     ['guide JSON-LD broken', 'guides/video-subtitles/index.html', (s) => s.replace('"@type": "Article"', '"@type": "Article",,')],

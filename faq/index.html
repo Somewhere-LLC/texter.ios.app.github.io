@@ -377,7 +377,7 @@
           "name": "無料で使えますか？料金はいくらですか？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "\u003cp>アプリのダウンロードと基本機能は無料です。無料版には、文字起こしの時間や各機能の利用回数に上限があります。条件の比較は\u003ca href=\"https://texter.work/pricing/\">料金と利用条件\u003c/a>をご覧ください。\u003c/p>\u003cp>上限を引き上げるTexter Premiumは、App Store（日本）で月額 ¥1,800、年額 ¥8,800 です。週額 ¥600 は解約時の案内でのみ表示されます。無料トライアルの有無と期間は、アプリ内の購入画面でご確認ください。\u003c/p>"
+            "text": "\u003cp>アプリのダウンロードと基本機能は無料です。iOS 26以降の対応iPhoneでは、設定で「この端末を優先」を選ぶと、録音ファイルを長さの上限なく無料で文字にできます。動画広告が表示される場合があります。クラウドの文字起こしや要約などには、時間や回数の上限があります。条件の比較は\u003ca href=\"https://texter.work/pricing/\">料金と利用条件\u003c/a>をご覧ください。\u003c/p>\u003cp>上限を引き上げるTexter Premiumは、App Store（日本）で月額 ¥1,800、年額 ¥8,800 です。週額 ¥600 は解約時の案内でのみ表示されます。無料トライアルの有無と期間は、アプリ内の購入画面でご確認ください。\u003c/p>"
           }
         },
         {
@@ -385,7 +385,15 @@
           "name": "無料版の主な上限を教えてください。",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "\u003cul>\u003cli>リアルタイム認識：1回3分、1日15分\u003c/li>\u003cli>クラウドで文字起こし（ファイルの取り込み）：処理時間の累積枠（音声でおよそ60分以上が目安）\u003c/li>\u003cli>話者識別（録音ファイル）：音声60分まで（ファイルの文字起こしと共通の枠）\u003c/li>\u003cli>要約：1日3回\u003c/li>\u003cli>AIチャット：1日3回\u003c/li>\u003cli>画像の文字起こし：1日5回\u003c/li>\u003cli>ワードクラウド：1日5回\u003c/li>\u003c/ul>\u003cp>録音しながらの話者識別はPremiumで利用できます。「別の利用枠」のクラウド文字起こしは、Premiumまたは対象の紹介特典が必要です。プランごとの比較は\u003ca href=\"https://texter.work/pricing/\">料金と利用条件\u003c/a>をご覧ください。上限は変わる場合があります。\u003c/p>"
+            "text": "\u003cul>\u003cli>この端末を優先（ファイルの取り込み。iOS 26以降の対応する端末と言語）：長さの上限なし。動画広告が表示される場合があります\u003c/li>\u003cli>クラウドで文字起こし（ファイルの取り込み。初期設定）：処理時間の累積枠（音声でおよそ60分以上が目安）\u003c/li>\u003cli>リアルタイム認識：1回3分、1日15分\u003c/li>\u003cli>話者識別（録音ファイル）：音声60分まで（ファイルの文字起こしと共通の枠）\u003c/li>\u003cli>要約：1日3回\u003c/li>\u003cli>AIチャット：1日3回\u003c/li>\u003cli>画像の文字起こし：1日5回\u003c/li>\u003cli>ワードクラウド：1日5回\u003c/li>\u003c/ul>\u003cp>録音しながらの話者識別はPremiumで利用できます。「別の利用枠」のクラウド文字起こしは、Premiumまたは対象の紹介特典が必要です。プランごとの比較は\u003ca href=\"https://texter.work/pricing/\">料金と利用条件\u003c/a>をご覧ください。上限は変わる場合があります。\u003c/p>"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "録音1本だけでも、月額の契約が要りますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "\u003cp>要りません。録音ファイル1本なら、無料版で文字にできます。\u003c/p>\u003cul>\u003cli>iOS 26以降の対応iPhone：設定で「この端末を優先」を選ぶと、長さの上限なく無料です。動画広告が表示される場合があります\u003c/li>\u003cli>それ以外のiPhone：初期設定の「クラウドで文字起こし」の無料枠（音声でおよそ60分以上が目安）を使います。枠が残っていれば、60分を超える録音も1件は処理できます\u003c/li>\u003c/ul>\u003cp>無料枠を使い切ったあとは、音声1時間ぶんずつ買える文字起こしチケットがあります。自動更新はありません。値段は\u003ca href=\"https://texter.work/pricing/\">料金と利用条件\u003c/a>をご覧ください。\u003c/p>"
           }
         },
         {
@@ -578,6 +586,8 @@ h1{margin:12px 0 0;color:var(--navy);font-size:clamp(2rem,5vw,2.8rem);line-heigh
 .cta .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px}
 .btn-solid{background:#fff;color:var(--navy)}
+.btn-deep{background:var(--deep);color:#fff}
+.try{margin:16px 0 0}
 .btn-line{color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
 footer{margin-top:64px;padding:28px 0 40px;border-top:1px solid var(--line);font-size:13px;color:var(--sub)}
 footer ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 16px}
@@ -798,11 +808,16 @@ footer p{margin:12px 0 0}
       <h2 id="premium-h">料金・Premium・支払い</h2>
       <article class="qa" id="price">
         <h3>無料で使えますか？料金はいくらですか？</h3>
-        <div class="a"><p>アプリのダウンロードと基本機能は無料です。無料版には、文字起こしの時間や各機能の利用回数に上限があります。条件の比較は<a href="/pricing/">料金と利用条件</a>をご覧ください。</p><p>上限を引き上げるTexter Premiumは、App Store（日本）で月額 ¥1,800、年額 ¥8,800 です。週額 ¥600 は解約時の案内でのみ表示されます。無料トライアルの有無と期間は、アプリ内の購入画面でご確認ください。</p></div>
+        <div class="a"><p>アプリのダウンロードと基本機能は無料です。iOS 26以降の対応iPhoneでは、設定で「この端末を優先」を選ぶと、録音ファイルを長さの上限なく無料で文字にできます。動画広告が表示される場合があります。クラウドの文字起こしや要約などには、時間や回数の上限があります。条件の比較は<a href="/pricing/">料金と利用条件</a>をご覧ください。</p><p>上限を引き上げるTexter Premiumは、App Store（日本）で月額 ¥1,800、年額 ¥8,800 です。週額 ¥600 は解約時の案内でのみ表示されます。無料トライアルの有無と期間は、アプリ内の購入画面でご確認ください。</p></div>
       </article>
       <article class="qa" id="free-limits">
         <h3>無料版の主な上限を教えてください。</h3>
-        <div class="a"><ul><li>リアルタイム認識：1回3分、1日15分</li><li>クラウドで文字起こし（ファイルの取り込み）：処理時間の累積枠（音声でおよそ60分以上が目安）</li><li>話者識別（録音ファイル）：音声60分まで（ファイルの文字起こしと共通の枠）</li><li>要約：1日3回</li><li>AIチャット：1日3回</li><li>画像の文字起こし：1日5回</li><li>ワードクラウド：1日5回</li></ul><p>録音しながらの話者識別はPremiumで利用できます。「別の利用枠」のクラウド文字起こしは、Premiumまたは対象の紹介特典が必要です。プランごとの比較は<a href="/pricing/">料金と利用条件</a>をご覧ください。上限は変わる場合があります。</p></div>
+        <div class="a"><ul><li>この端末を優先（ファイルの取り込み。iOS 26以降の対応する端末と言語）：長さの上限なし。動画広告が表示される場合があります</li><li>クラウドで文字起こし（ファイルの取り込み。初期設定）：処理時間の累積枠（音声でおよそ60分以上が目安）</li><li>リアルタイム認識：1回3分、1日15分</li><li>話者識別（録音ファイル）：音声60分まで（ファイルの文字起こしと共通の枠）</li><li>要約：1日3回</li><li>AIチャット：1日3回</li><li>画像の文字起こし：1日5回</li><li>ワードクラウド：1日5回</li></ul><p>録音しながらの話者識別はPremiumで利用できます。「別の利用枠」のクラウド文字起こしは、Premiumまたは対象の紹介特典が必要です。プランごとの比較は<a href="/pricing/">料金と利用条件</a>をご覧ください。上限は変わる場合があります。</p></div>
+        <p class="try"><a class="btn btn-deep" href="https://apps.apple.com/jp/app/id1482592304?pt=489812&amp;ct=faq-free&amp;mt=8" target="_blank" rel="noopener noreferrer" data-cta="faq-free">無料で試す（App Store）</a></p>
+      </article>
+      <article class="qa" id="one-recording">
+        <h3>録音1本だけでも、月額の契約が要りますか？</h3>
+        <div class="a"><p>要りません。録音ファイル1本なら、無料版で文字にできます。</p><ul><li>iOS 26以降の対応iPhone：設定で「この端末を優先」を選ぶと、長さの上限なく無料です。動画広告が表示される場合があります</li><li>それ以外のiPhone：初期設定の「クラウドで文字起こし」の無料枠（音声でおよそ60分以上が目安）を使います。枠が残っていれば、60分を超える録音も1件は処理できます</li></ul><p>無料枠を使い切ったあとは、音声1時間ぶんずつ買える文字起こしチケットがあります。自動更新はありません。値段は<a href="/pricing/">料金と利用条件</a>をご覧ください。</p></div>
       </article>
       <article class="qa" id="premium-what">
         <h3>Premiumでは何が変わりますか？</h3>

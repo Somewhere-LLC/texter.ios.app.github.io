@@ -168,12 +168,12 @@ const videoSubtitles = {
   slug: 'video-subtitles',
   group: 'video',
   card: '時刻つきの字幕ファイルを書き出して、YouTubeに読み込むまでの手順です。',
-  modified: '2026-12-01',
-  title: 'iPhoneの動画からSRT字幕を作る方法｜書き出し手順と完成例',
-  description: '15秒の動画から字幕ファイルのSRTを作った全手順です。実際のSRT、字幕付きの再生例、時刻のずれの実測、YouTubeに読み込んで自動字幕と比べた結果を載せています。',
+  modified: '2026-12-24',
+  title: 'iPhoneの動画からSRT字幕を作る方法｜書き出しは無料・手順と完成例',
+  description: '15秒の動画から字幕ファイルのSRTを作った全手順です。SRTの書き出しは無料です。実際のSRT、字幕付きの再生例、時刻のずれの実測、YouTubeに読み込んで自動字幕と比べた結果を載せています。',
   crumb: 'iPhoneの動画からSRT字幕を作る方法',
   h1: 'iPhoneの動画からSRT字幕を作る方法',
-  lead: '動画をTexterに取り込むと、時刻つきの字幕ファイル（SRT）を書き出せます。SRTは、YouTubeなどに読み込めて、文字を後から直せるテキストのファイルです。15秒の動画で実際に作ったSRTと、YouTubeに読み込んで自動字幕と比べた結果を紹介します。字幕を映像に入れた動画が欲しいときは、<a href="/guides/iphone-subtitled-video/">字幕付き動画のガイド</a>をご覧ください。',
+  lead: 'iPhoneの動画を文字にすると、時刻つきの字幕ファイル（SRT）を無料で書き出せます。Texterに動画を取り込み、共有メニューから書き出してください。SRTは、YouTubeなどに読み込めて、文字を後から直せるテキストのファイルです。15秒の動画で実際に作ったSRTと、YouTubeに読み込んで自動字幕と比べた結果を紹介します。字幕を映像に入れた動画が欲しいときは、<a href="/guides/iphone-subtitled-video/">字幕付き動画のガイド</a>をご覧ください。',
   video: {
     src: '/assets/guides/video-subtitles/demo.mp4', poster: '/assets/guides/video-subtitles/poster.webp', w: 540, h: 1308, duration: 'PT42S',
     name: '動画ファイルから字幕（SRT）を書き出す操作', description: '取り込んだ動画の文字起こしを確認し、字幕（SRT）ファイルを書き出す実際の操作画面です。',
@@ -529,15 +529,15 @@ const multiSpeakerMinutes = {
   topLabel: 'App Storeで見る',
   verified: '2026-11-02',
   published: '2026-11-02',
-  modified: '2026-12-01',
+  modified: '2026-12-24',
   metaLabel: '更新日',
-  metaDate: '2026-12-01',
+  metaDate: '2026-12-24',
   iosOnly: true,
-  title: '複数人の会議を話者ごとに文字起こしして議事録を作る方法｜Texter',
-  description: 'iPhoneのTexterで会議の音声を話者識別して文字起こしする手順。公開された5人の会議で話者の区別を議事録と照らし合わせた結果、話者名の一括変更、議事録に仕上げる方法を説明します。',
+  title: '複数人の会議を話者ごとに文字起こしして議事録を作る方法｜音声60分まで無料',
+  description: 'iPhoneで録音した会議を、音声60分まで無料で、話した人ごとに文字にする手順です。公開された5人の会議で話者の区別を議事録と照らし合わせた結果、話者名の一括変更、議事録に仕上げる方法を説明します。',
   crumb: '複数人の会議を話者ごとに議事録にする方法',
   h1: '複数人の会議を話者ごとに文字起こしして議事録を作る方法',
-  lead: '会議の録音ファイルに「話者識別」を使うと、発言に「スピーカー1」などのラベルが付きます。録音で誰の発言かを確かめたら、<a href="#rename">同じラベルの話者名を一括変更</a>できます。発言の重なりが少ない公開会議1件では、5人が5つのラベルに分かれました。<a href="#public-meeting">5人の公開会議で話者識別を試した結果</a>と<a href="#steps">話者ごとに文字起こしする手順</a>をご覧ください。話者識別は、録音ファイルの無料文字起こしと共通の枠で、音声60分まで使えます。枠を使い切ったあとは、チケットかPremiumで続けられます。',
+  lead: 'iPhoneで録音した会議は、音声60分まで無料で、話した人ごとに分けて文字にできます。「話者識別」をオンにして録音ファイルを取り込むと、発言ごとに「スピーカー1」などのラベルが付く仕組みです。録音で誰の発言かを確かめたら、<a href="#rename">同じラベルの話者名を一括変更</a>できます。発言の重なりが少ない公開会議1件では、5人が5つのラベルに分かれました。<a href="#public-meeting">5人の公開会議で話者識別を試した結果</a>と<a href="#steps">話者ごとに文字起こしする手順</a>をご覧ください。無料の枠は、録音ファイルの文字起こしと共通です。使い切ったあとは、チケットかPremiumで続けられます。',
   video: {
     src: '/assets/guides/multi-speaker-minutes/demo.mp4', poster: '/assets/guides/multi-speaker-minutes/poster.webp', w: 540, h: 1174, duration: 'PT39S',
     name: '会議音声の取り込みと話者名の一括変更', description: '会議の音声ファイルをSimulatorで取り込み、話者別の文字起こしを開いて、同じ話者の発言をまとめて改名する操作です。待ち時間を省いています。',
@@ -619,7 +619,7 @@ const voiceMemosVsTexter = {
   lead: 'iPhoneのボイスメモで録音を選び、「…」から「文字起こしを表示」または「文字起こしをコピー」を選びます。話者を分けたいときや議事録に整えたいときは、<a href="#import">録音をTexterに取り込む手順</a>へ進めます。',
   image: '/img/ogp.png',
   store: 'guide-voice-memos',
-  conditions: '無料版のファイル文字起こしには、処理時間で数える累積枠があります。利用できる範囲は<a href="/pricing/#free-minutes">無料枠の条件</a>をご覧ください。',
+  conditions: 'iOS 26以降の対応iPhoneでは、設定で「この端末を優先」を選ぶと、録音ファイルを長さの上限なく無料で文字にできます。初期設定の「クラウドで文字起こし」の無料枠は、処理時間で数える累積制です。処理の前に動画広告が表示される場合があります。詳しくは<a href="/pricing/#free-minutes">無料枠の条件</a>をご覧ください。',
   sections: [
     { id: 'summary', title: '録音後に文字起こしを表示・コピーする', html: `
       <ol>
@@ -649,7 +649,7 @@ const voiceMemosVsTexter = {
         <tr><th scope="row">担当と期限つきの「やること」を取り出す</th><td>Appleの資料に記載がない</td><td>「やること」の抽出がある</td></tr>
         <tr><th scope="row">複数の録音をまたいで質問する</th><td>Appleの資料に記載がない</td><td>「思い出す」でできる。無料版は1日3回まで</td></tr>
         <tr><th scope="row">別のアプリを使いながら録音する</th><td>できる。ほかのアプリでオーディオの再生が始まると録音は止まる</td><td>小窓を出して、別のアプリを使いながら文字起こしを続けられる。ほかのアプリで音声を再生したときの動きは、確かめていない</td></tr>
-        <tr><th scope="row">費用</th><td>OS標準のアプリ</td><td>無料で始められる。ファイルの文字起こしは処理時間で数える累積枠。詳しくは<a href="/pricing/#free-minutes">料金と無料枠</a></td></tr>
+        <tr><th scope="row">費用</th><td>OS標準のアプリ</td><td>無料で始められる。録音ファイルは、iOS 26以降の対応iPhoneで「この端末を優先」を選ぶと、長さの上限なく無料。初期設定のクラウドの無料枠は、処理時間で数える累積制。詳しくは<a href="/pricing/#free-minutes">料金と無料枠</a></td></tr>
         <tr><th scope="row">音声の送り先</th><td>文字起こしをどこで処理するかは、読んだ2ページに記載がない</td><td>初期設定の「クラウドで文字起こし」は、音声をクラウドへ送る。iOS 26以降では「この端末を優先」も選べる</td></tr>
         <tr><th scope="row">ほかの端末で同じ録音を使う</th><td>iCloudでボイスメモをオンにすると、同じApple Accountの端末に表示される</td><td>Premiumのクラウド同期で、テキストと要約を同期する。録音そのものは同期しない。一部のPremiumでは同期を使えない場合がある</td></tr>
       </tbody></table></div>
@@ -1137,23 +1137,41 @@ const interviewWriting = {
 
 const lectureNotes = {
   slug: 'lecture-recording-review-notes',
-  modified: '2026-11-24',
+  modified: '2026-12-24',
+  metaLabel: '更新日',
+  metaDate: '2026-12-24',
   group: 'interview',
-  card: '36分の講義を、要約と確認問題で復習した例です。',
+  card: '90分の講義を無料で文字にする設定と、36分の講義を要約と確認問題で復習した例です。',
   verified: '2026-11-12',
   published: '2026-11-12',
   iosOnly: true,
-  title: '講義の録音を文字起こしして復習ノートにする方法｜36分の講義で試した結果',
-  description: '36分の公開講義をTexterで文字起こしし、要約と確認問題を作った結果です。かかった時間、アプリが作った要約の全文、本文と照らして確かめた箇所、見つけた誤認識を載せています。',
-  crumb: '講義の録音から復習ノートを作る方法',
-  h1: '講義の録音を文字起こしして復習ノートにする方法',
-  lead: '講義の録音を取り込むと、文字起こしと要約ができます。要約を読んで全体をつかみ、本文で確かめ、確認問題で理解を試す流れを、36分の公開講義で実際に試しました。',
+  title: '大学の講義の録音を無料で文字起こしする方法（iPhone）｜復習ノートの作り方と実例',
+  description: 'iOS 26以降の対応iPhoneなら、90分の講義の録音も無料で文字にできます。無料で使う設定の手順と、36分の公開講義を文字起こしして、要約と確認問題で復習した例（かかった時間、要約の全文、見つけた誤認識）を載せています。',
+  crumb: '講義の録音を無料で文字起こしする方法',
+  h1: '大学の講義の録音を、無料で文字起こしする方法（iPhone）',
+  lead: 'iOS 26以降の対応iPhoneなら、90分の講義の録音も無料で文字にできます。Texterの設定で<a href="#free">「この端末を優先」を選んでください</a>。文字にした後は、要約で全体をつかみ、本文で確かめ、確認問題で理解を試せます。この復習の流れは、36分の公開講義で実際に試しました。',
   image: '/img/ogp.png',
   store: 'guide-lecture-notes',
   sections: [
     { id: 'summary', title: '結論', html: `
-      <p>36分の講義は約9分で文字になり、要約も自動でできました。要約は講義の流れを5つの項目にまとめていて、復習の入口として使えました。数値や用語は、本文に戻って確かめる必要があります。専門用語と固有名詞には、誤認識がありました。</p>
+      <p>90分の講義は、「この端末を優先」を選ぶと無料で文字にできます。長さの上限はありません（iOS 26以降の対応iPhone）。無料プランの状態で90分の録音を取り込み、最後まで文字になることを確かめました（<a href="#method">確認の条件</a>）。</p>
+      <p>復習の流れは、初期設定の「クラウドで文字起こし」で試した結果です。36分の講義は約9分で文字になり、要約も自動でできました。要約は講義の流れを5つの項目にまとめていて、復習の入口として使えました。数値や用語は、本文に戻って確かめる必要があります。専門用語と固有名詞には、誤認識がありました。</p>
       <p>録音してよいかは、授業や講演ごとに決まりがあります。始める前に、講師や学校の決まりを確認してください。</p>` },
+    { id: 'free', title: '90分の講義を無料で文字にする手順', html: `
+      <p>初期設定の「クラウドで文字起こし」は、無料では音声60分以上が目安で、使った分は翌月も戻りません。講義を毎週録音するなら、端末内で処理する「この端末を優先」に変えてください。こちらは、無料でも長さの上限がありません。</p>
+      <ol class="steps">
+        <li><h3>iOSの版を確かめる</h3><p>「この端末を優先」が表示されるのは、iOS 26以降です。対応する機種と音声の言語で使えます。</p></li>
+        <li><h3>「この端末を優先」を選ぶ</h3><p>Texterの${fileTranscriptionSettings}を開き、「この端末を優先」を選びます。初回は言語のデータをダウンロードするので、通信できる場所で、短い音声を1つ文字にしておいてください。</p></li>
+        <li><h3>講義の録音を取り込む</h3><p>「設定」→「ファイルをインポート」→「音声ファイルをインポート」で、録音を選びます。動画広告が表示された場合は、視聴後に文字起こしが始まります。終わるまで画面を開いたままにし、ロックしないでください。</p></li>
+      </ol>
+      <p>2つの方法の違いは、次の表のとおりです。</p>
+      <div class="scroll"><table class="compare"><thead><tr><th scope="col">比べる点</th><th scope="col">この端末を優先</th><th scope="col">クラウドで文字起こし（初期設定）</th></tr></thead><tbody>
+        <tr><th scope="row">無料で使える長さ</th><td>上限なし</td><td>音声60分以上が目安。使った分は、毎月は戻らない</td></tr>
+        <tr><th scope="row">使えるiPhone</th><td>iOS 26以降の対応する機種</td><td>iOS 16以降</td></tr>
+        <tr><th scope="row">音声の送り先</th><td>まず端末内で処理する。処理できないときは、自動でクラウドへ送る場合がある</td><td>クラウドの音声認識</td></tr>
+        <tr><th scope="row">話者識別</th><td>使えない</td><td>無料では音声60分まで使える</td></tr>
+        <tr><th scope="row">かかる時間の例</th><td>90分の録音で約6分（iPhone 12 Pro。<a href="/research/iphone-offline-transcription-test/">機内モードでの実測</a>）</td><td>36分の講義で約9分（下の実例）</td></tr>
+      </tbody></table></div>` },
     { id: 'result', cta: 'after-result', title: '36分の講義で試した結果', html: `
       <dl class="facts">
         <dt>音声</dt><dd>36分19秒。講師1人が話す、研修の講義です</dd>
@@ -1234,7 +1252,7 @@ CMIP5などの全球モデルは世界全体を計算するため、日本海側
       <ul>
         <li>録音と、録音の文字起こしを認めるかは、授業や講演ごとに異なります。講師、学校、主催者の決まりを先に確認してください</li>
         <li>既定の方式では、文字起こしのために音声を外部の音声認識サービスへ送ります。要約とチャットも、処理のために文字を外部へ送ります。<a href="/faq/#data-sent">データの扱い</a>を確認してください</li>
-        <li>無料版のファイルの文字起こしには上限があります。枠は処理時間で数える累積制です。条件は<a href="/pricing/">料金と利用条件</a>にあります</li>
+        <li>「クラウドで文字起こし」の無料枠は、処理時間で数える累積制です。「この端末を優先」には、この上限がありません。条件は<a href="/pricing/">料金と利用条件</a>にあります</li>
         <li>今回は、講師1人が話す、雑音の少ない録音です。教室の後ろで録った音声や、質疑が多い講義では、結果が変わる可能性があります</li>
       </ul>` },
     { id: 'next', title: '関連するガイド', html: `<p>過去のノートをまとめて探すには<a href="/guides/iphone-search-past-recordings/">録音を質問して探すガイド</a>、インタビューを研究の記録にするには<a href="/guides/research-interview-transcription/">研究インタビューのガイド</a>、会議の録音には<a href="/guides/ai-minutes/">議事録のガイド</a>をご覧ください。</p>` },
@@ -1245,6 +1263,7 @@ CMIP5などの全球モデルは世界全体を計算するため、日本海側
         <dt>環境</dt><dd>iPhone 17 ProのSimulator（iOS 26.5）で動かした開発版のTexter。文字起こし、題名、要約、チャットの回答はバージョン2.11.68で作り、画面と手順はバージョン2.11.73で確かめ直しました。画面写真は2.11.73のものです。無料の状態で、文字起こしの方式は既定のままです。製品版では、画面や結果が異なる場合があります。今回の環境では広告が出ませんでした。製品版の無料版では、取り込みの前に動画広告が出る場合があります。</dd>
         <dt>音声</dt><dd>「講義1：気候変動予測の背景【令和２年度 気候変動適応研修（中級コース）】」（<a href="https://www.youtube.com/watch?v=CWKzoUU6-IU" target="_blank" rel="noopener noreferrer">YouTube</a>、公開元のチャンネルはCCCA）。YouTube上で「<a href="https://support.google.com/youtube/answer/2797468?hl=ja" target="_blank" rel="noopener noreferrer">クリエイティブ・コモンズ 表示（CC BY）</a>」のライセンスが表示されています（2026-11-12に確認）。音声だけを取り出し、加工せずに取り込みました。</dd>
         <dt>掲載した文</dt><dd>要約、本文の抜粋、確認問題は、Texter運営がアプリで処理して得た出力です。公開元が作成・確認したものではありません。本文の全文は載せていません。</dd>
+        <dt>無料での90分の確認</dt><dd>2026-12-24に、iPhone 12 Pro（iOS 26.6.1）で1回。無料プランの状態で「この端末を優先」を選び、官公庁が公開している動画の音声をつないだ90分の録音を取り込みました。最後の約1分に出てくる語句まで、文字になっています。配信版と同じバージョン2.11.88の、確認用のアプリを使いました。動画広告は表示していません。</dd>
         <dt>確かめていないこと</dt><dd>音声と本文の聞き比べ、誤りの割合、ほかの講義や端末での速さ</dd>
       </dl>` },
   ],
@@ -1364,7 +1383,7 @@ const interviewTopics = {
 
 const talkShowNotes = {
   slug: 'podcast-transcription-show-notes',
-  modified: '2026-11-13',
+  modified: '2026-12-24',
   group: 'interview',
   card: '約21分の対談を8つの話題に整理して、概要欄の下書きにします。',
   verified: '2026-11-12',
@@ -1450,7 +1469,7 @@ const talkShowNotes = {
         <li>内容まとめの「発言の引用」は、話し言葉を整えた文になる場合があります。発言として紹介するときは、音声を聞いて確かめてください</li>
         <li>文字起こしの全文を記事として載せるときは、誤認識を直してから公開してください。全文を載せることで検索からの流入が増えるかは、このページでは確かめていません</li>
         <li>無料版の要約は、1日3回までです。同じ日に何本も処理すると、自動の要約が作られない場合があります</li>
-        <li>無料版のファイルの文字起こしには、処理時間で数える累積の枠があります。目安は、音声でおよそ60分以上です。1時間前後の回が無料版でどこまで文字になるかは、今回は確かめていません。条件は<a href="/pricing/">料金と利用条件</a>にあります</li>
+        <li>初期設定の「クラウドで文字起こし」の無料枠は、処理時間で数える累積制です。目安は、音声でおよそ60分以上です。1時間前後の回がこの方式でどこまで文字になるかは、今回は確かめていません。iOS 26以降の対応iPhoneなら、「この端末を優先」を選ぶと、長さの上限なく無料で文字にできます。条件は<a href="/pricing/">料金と利用条件</a>にあります</li>
         <li>既定の方式は、文字起こしのために音声を、内容まとめのために文字を、外部のサービスへ送る方式です。ゲストが出演する回は、録音と処理について先に伝えてください。<a href="/faq/#data-sent">データの扱い</a></li>
         <li>ほかの人の番組を文字にして公開するときは、番組の利用条件を確認してください</li>
       </ul>` },
@@ -1571,13 +1590,13 @@ const aiToolsMcp = {
   card: 'ChatGPTやClaudeに、Texterの文字起こしを読ませて質問する手順です（Premium）。',
   verified: '2026-11-26',
   published: '2026-11-13',
-  modified: '2026-11-26',
+  modified: '2026-12-24',
   iosOnly: true,
-  title: 'ChatGPTやClaudeにTexterの文字起こしを読ませる方法｜Texter MCPの使い方',
-  description: 'Texterで文字起こしした会議や講義のノートを、ChatGPT、Claude、MuseなどのAIツールから検索して読む方法です。接続の手順、読ませるノートの選び方、解除の方法を、実際の画面で説明します。',
+  title: '会議の文字起こしをChatGPTから検索して読む方法｜貼り付け不要',
+  description: 'iPhoneで録音した会議や講義の文字起こしを、貼り付けずに、ChatGPT、Claude、MuseなどのAIツールから検索して読む方法です。Texter MCP（Premium）の接続の手順、読めるようにするノートの決め方、解除の方法を、実際の画面で説明します。',
   crumb: 'Texter MCPの使い方',
-  h1: 'ChatGPTやClaudeから、Texterの文字起こしを読む方法',
-  lead: '会議や講義の文字起こしを、コピーして貼り付けずに、ChatGPT、Claude、Museなどに読ませて質問できます。この機能がTexter MCPです。読ませるノートは、自分で選びます。接続の手順と、実際に返った答えを紹介します。',
+  h1: '会議の文字起こしを、ChatGPTやClaudeから検索して読む方法',
+  lead: 'iPhoneで録音した会議を、貼り付けずに、ChatGPTやClaudeから検索して読めます。使うのは、Premiumの「Texter MCP」という機能です。どのノートを読めるようにするかは、自分で決められます。接続の手順と、実際に返った答えを紹介します。',
   image: '/img/ogp.png',
   store: 'guide-ai-tools-mcp',
   topLabel: 'Texterを入手する（App Store）',
@@ -1726,6 +1745,7 @@ codex mcp login texter</pre>
   ctaLabel: 'Texterを入手する',
   ctaBody: 'Texterは、録音の文字起こしや要約ができるiPhoneのアプリです。',
   en: {
+    modified: '2026-11-26',
     title: 'How to let ChatGPT or Claude read your Texter transcripts | Texter MCP',
     description: 'Search and read the meeting and lecture notes you transcribed in Texter from AI tools such as ChatGPT, Claude, and Muse. Setup steps, how to choose which notes can be read, and how to disconnect.',
     crumb: 'Using Texter MCP',
@@ -1894,7 +1914,7 @@ const chatgptAudio = {
   image: '/img/ogp.png',
   store: 'guide-chatgpt-audio',
   topProof: '同じ録音（5分×3本）を文字にすると、10字以上のまとまった抜けは、ボイスメモが11か所、Texterが0か所でした。11か所のうち10か所は講義の録音です。比べる元の文章はTexterと同じ系統の認識で下書きしたので、Texterに有利な可能性があります（<a href="#redo">測り方</a>）。',
-  topNote: '録音済みのファイルを取り込む場合、無料の分は合わせて音声60分ぶんほどです。毎月は戻りません。アプリで録音しながらの文字起こしは、無料では1回約3分までです。',
+  topNote: 'iOS 26以降の対応iPhoneでは、設定で「この端末を優先」を選ぶと、録音ファイルを長さの上限なく無料で文字にできます。初期設定のクラウドでは、無料の分は合わせて音声60分ぶんほどで、毎月は戻りません。アプリで録音しながらの文字起こしは、無料では1回約3分までです。',
   // The code holds the App Store link with ct=guide-chatgpt-audio-qr. Make it again if the link changes.
   topQr: { src: '/assets/guides/chatgpt-audio-transcription/app-store-qr.svg', alt: 'App StoreのTexterのページを開くQRコード', text: 'iPhoneで読み取ると、アプリのページが開きます' },
   topLabel: '6分を超える録音を無料で文字にする（App Store）',
@@ -1904,7 +1924,7 @@ const chatgptAudio = {
       <table class="compare"><thead><tr><th scope="col" style="width:32%">当てはまる状況</th><th scope="col">合う方法と、必要なもの</th></tr></thead><tbody>
         <tr><th scope="row">1. ボイスメモの録音で、文字起こしを読むと内容が分かる</th><td><strong><a href="#voice-memo">文字起こしをコピーして、ChatGPTに貼る</a></strong><br><strong>必要なもの:</strong> iPhone 12以降（iOS 18以降）。ChatGPTは無料プランでよく、Texterは要らない<br><strong>注意:</strong> 抜けた発言は、読むだけでは気づきにくい。数か所を録音と聞き比べる</td></tr>
         <tr><th scope="row">2. 録音が6分以内（GPT-6の「即時」モードの上限）で、ChatGPTの有料プランを使っている</th><td><strong><a href="#attach">ChatGPTに音声を添付する</a></strong><br><strong>必要なもの:</strong> <a href="#attach-conditions">対象の有料プランと、対応するモデル</a>。Texterは要らない<br><strong>注意:</strong> プランによっては文字にならない。<a href="#sample">見本の音声</a>で試し、使えないときは3に進む</td></tr>
-        <tr><th scope="row">3. 1と2に当てはまらない（例: GPT-6の「即時」の上限の6分を超える録音で、ボイスメモでは間違いが多い。専門用語が多い。無料プランで、もらった音声ファイルを使いたい）</th><td><strong><a href="#long">Texterで文字にして、確かめた文章を貼る</a></strong><br><strong>必要なもの:</strong> Texter。無料で文字にできるのは、合わせて音声60分ぶんほど（録音によっては、もっと多い）。無料の分が残っていれば、60分を超える録音も1件は処理できる。ChatGPTは無料プランでよい<br><strong>注意:</strong> 使った分は、翌月も戻らない。初期設定では、音声をクラウドへ送る<br><strong>ほかの方法:</strong> ChatGPTのPlus、Pro、Business、Enterpriseの対象者は、GPT-6.3 Astraに添付できる場合もある（<a href="#attach-conditions">条件</a>。長さの上限は公式ヘルプに無く、試していない）</td></tr>
+        <tr><th scope="row">3. 1と2に当てはまらない（例: GPT-6の「即時」の上限の6分を超える録音で、ボイスメモでは間違いが多い。専門用語が多い。無料プランで、もらった音声ファイルを使いたい）</th><td><strong><a href="#long">Texterで文字にして、確かめた文章を貼る</a></strong><br><strong>必要なもの:</strong> Texter。iOS 26以降の対応iPhoneなら、<a href="#offline">「この端末を優先」</a>を選ぶと、長さの上限なく無料。初期設定のクラウドでは、合わせて音声60分ぶんほどが無料（録音によっては、もっと多い）で、無料の分が残っていれば、60分を超える録音も1件は処理できる。ChatGPTは無料プランでよい<br><strong>注意:</strong> クラウドの無料の分は、翌月も戻らない。初期設定では、音声をクラウドへ送る<br><strong>ほかの方法:</strong> ChatGPTのPlus、Pro、Business、Enterpriseの対象者は、GPT-6.3 Astraに添付できる場合もある（<a href="#attach-conditions">条件</a>。長さの上限は公式ヘルプに無く、試していない）</td></tr>
         <tr><th scope="row">4. 何回分もの会議について、ChatGPTにまとめて質問したい</th><td><strong>各回の文章を、1つのチャットに貼る</strong><br><strong>必要なもの:</strong> 1か3で文字にした、各回の文章。Premiumは要らない<br><strong>ほかの方法:</strong> 貼る手間を省く「Texter MCP」（Premiumが必要）の使い方と、つながる条件は、<a href="/guides/chatgpt-review-past-meetings/#conditions">ChatGPTで複数の会議の議事録を振り返る方法</a>で説明している</td></tr>
       </tbody></table>` },
     { id: 'enough', title: 'Texterが役立つ4つの場面と、測った結果', html: `
@@ -1974,9 +1994,10 @@ const chatgptAudio = {
       <p>文字起こしアプリのTexter（iOS 16以降）では、m4a、mp3、wavなどの録音を文章にして、録音と一緒にノートに残せます。</p>
       <h3 id="free">無料で試せる範囲</h3>
       <ul>
-        <li><strong>量:</strong> 全部の録音を合わせて、音声60分ぶんほどが目安。処理の時間で数えるので、録音によっては、もっと多く文字にできる。使った分は、翌月も戻らない</li>
-        <li><strong>1件の長さ:</strong> 無料の分が残っていれば、60分を超える録音も1件は処理できる（1GBまで）。処理の前に、広告が出る場合がある</li>
-        <li><strong>使い切った後:</strong> 端末の中で文字にする「この端末を優先」は無料（iOS 26以降の対応するiPhone、<a href="#offline">選び方</a>）。クラウドで続けるなら、文字起こしチケット（1枚で音声1時間、1件2時間まで、自動更新なし）か、Premium（有料の定期購入）</li>
+        <li><strong>iOS 26以降の対応するiPhone:</strong> 端末の中で文字にする「この端末を優先」は、長さの上限なく無料（<a href="#offline">選び方</a>）。処理の前に、動画広告が出る場合がある</li>
+        <li><strong>初期設定のクラウド:</strong> 全部の録音を合わせて、音声60分ぶんほどが目安。処理の時間で数えるので、録音によっては、もっと多く文字にできる。使った分は、翌月も戻らない</li>
+        <li><strong>クラウドの1件の長さ:</strong> 無料の分が残っていれば、60分を超える録音も1件は処理できる（1GBまで）。処理の前に、広告が出る場合がある</li>
+        <li><strong>クラウドの分を使い切った後:</strong> 「この端末を優先」に変えれば、無料で続けられる。クラウドで続けるなら、文字起こしチケット（1枚で音声1時間、1件2時間まで、自動更新なし）か、Premium（有料の定期購入）</li>
       </ul>
       <p>値段と、2時間を超える録音の扱いは、<a href="/pricing/">料金と利用条件</a>で確かめてください。共有メニューにTexterが出るのは、アプリを入れた後です。</p>` },
     { id: 'steps', title: 'Texterで文字にして、ChatGPTに渡す手順', html: `
@@ -2031,7 +2052,7 @@ const chatgptAudio = {
       <p>35語を登録し、台本を読み上げた録音などをクラウドで文字にしました（2026年12月22日、iPhone 17 Pro、有料プラン、各1回）。台本に出る17語は、正しく出た箇所が29か所中22から28に増えています。もともと正しく出ていた15語と、文章全体の誤りは、ほとんど変わりません。「光学」を登録した回では、登録していない「工学部」が「光学部」と出ました。1回ずつの比較なので、差のすべてが登録の効果とは限りません（<a href="/research/iphone-transcription-dictionary-test/">単語登録の測定</a>、<a href="#words-steps">登録する場所</a>）。</p>
       <h3 id="offline">電波の届かない場所で、長い録音を文字にしたいとき</h3>
       <p>「設定」→「ファイルをインポート」→「ファイルの文字起こし方法」で「この端末を優先」を選びます（iOS 26以降の対応するiPhone）。初回は言語のデータのダウンロードに通信が要るので、出かける前に短い音声を1つ文字にしておいてください。文章をChatGPTに渡すときは、通信が要ります。</p>
-      <p>iPhone 12 Pro（iOS 26.6.1、充電中、機内モードでWi-Fiもオフ）では、90分の録音が3回とも約6分で終わり、最後の約1分に出る言葉まで文字になりました。30分の録音も合わせた15回のうち4回は、測定の道具が止まったため、結果を記録できていません。文章の正確さと、無料プランでの動きは調べていません。通信できる状態では、端末で処理できないときに、音声が自動でクラウドへ送られる場合もあります（<a href="/research/iphone-offline-transcription-test/">オフライン文字起こしの測定</a>）。</p>` },
+      <p>iPhone 12 Pro（iOS 26.6.1、充電中、機内モードでWi-Fiもオフ）では、90分の録音が3回とも約6分で終わり、最後の約1分に出る言葉まで文字になりました。30分の録音も合わせた15回のうち4回は、測定の道具が止まったため、結果を記録できていません。文章の正確さは調べていません。この測定は、Premiumの状態で行いました。無料プランの状態でも、12月24日に同じ端末で1回試し、90分の録音が最後まで文字になっています（通信できる場所で、動画広告を出さない確認用のアプリを使いました）。通信できる状態では、端末で処理できないときに、音声が自動でクラウドへ送られる場合もあります（<a href="/research/iphone-offline-transcription-test/">オフライン文字起こしの測定</a>）。</p>` },
     { id: 'notes', title: '録音を送る前に確かめること', html: `
       <p>録音することと、文字起こしやAIのサービスを使うことは、参加者に先に伝えて、了承を得てください。人から受け取った録音は、送ってくれた人にも確かめます。会社の録音は、外部のサービスに送ってよいかを社内の決まりで確かめてください。</p>
       <p>文字起こし、要約、質問のために送る、主なものは次のとおりです。アプリが利用状況の分析などに使う情報は、<a href="/privacy-policy/">プライバシーポリシー</a>を見てください。</p>
@@ -2102,7 +2123,7 @@ const chatgptMeetings = {
 <li>これから作るノートを自動で読めるようにする設定は、オフのままにする</li>
 <li>振り返りが終わったら、会議のノートも読めないようにする</li>
 </ol>
-<p>ノートを1件ずつ読めないようにするときは、ノートのメニューから「Texter MCP で読めないようにする」を選びます。画面つきの手順は、<a href="/guides/ai-tools-mcp/">ChatGPTやClaudeにTexterの文字起こしを読ませる方法</a>を見てください。</p>
+<p>ノートを1件ずつ読めないようにするときは、ノートのメニューから「Texter MCP で読めないようにする」を選びます。画面つきの手順は、<a href="/guides/ai-tools-mcp/">会議の文字起こしをChatGPTから検索して読む方法</a>を見てください。</p>
 <p>ノートを読めないようにする設定は、反映まで時間がかかる場合があります。設定の反映が完了してからChatGPTに質問してください。</p>` },
     { id: 'setup', title: '試した会議の記録', html: `
 <p>試したのは、架空の会員アプリのリニューアルの定例会議です。11月4日、11日、18日、25日の4回で、司会と担当の4人が話し、11月18日は営業の担当も加わります。実在の会社や人の録音は使っていません。音声は合成の声で作り、1回は約1分です。</p>
@@ -2278,7 +2299,7 @@ const chatgptMeetings = {
 </ul>
 <p>送る内容と保存の扱いは、<a href="/privacy-policy/">プライバシーポリシー</a>の「外部のAIツールとの連携（Texter MCP）について」に書いています。</p>` },
     { id: 'connect', title: 'ChatGPTにつなぐ手順', html: `
-<p>ChatGPTにTexterを追加して、ノートを読めるようにする手順は、<a href="/guides/ai-tools-mcp/#tool-chatgpt">ChatGPTやClaudeにTexterの文字起こしを読ませる方法</a>で、画面つきで説明しています。流れは次の3つです。</p>
+<p>ChatGPTにTexterを追加して、ノートを読めるようにする手順は、<a href="/guides/ai-tools-mcp/#tool-chatgpt">会議の文字起こしをChatGPTから検索して読む方法</a>で、画面つきで説明しています。流れは次の3つです。</p>
 <ol>
 <li>ChatGPTのプラグインの一覧からTexterを追加し、Texterの許可の画面でサインインする</li>
 <li>Texterで、振り返りたい会議のノートだけを読めるようにする。ほかのノートは読めないようにする</li>

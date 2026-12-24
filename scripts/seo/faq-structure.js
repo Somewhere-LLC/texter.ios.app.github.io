@@ -8,13 +8,13 @@ const ORDER = [
   { id: 'image', ja: '画像とPDF', en: 'Images and PDFs', items: ['ocr-how', 'ocr-accuracy'] },
   { id: 'ai', ja: '要約・タスク・AIチャット', en: 'Summaries, tasks, and AI chat', items: ['summary', 'action-items', 'ask-notes', 'chatgpt-minutes', 'ai-tools', 'topic-map', 'ai-title'] },
   { id: 'manage', ja: 'ノートの管理と共有', en: 'Managing and sharing notes', items: ['folders', 'export', 'share-choice', 'slack', 'reminder', 'display', 'subtitle-off'] },
-  { id: 'premium', ja: '料金・Premium・支払い', en: 'Pricing, Premium, and billing', items: ['price', 'free-limits', 'premium-what', 'platform-diff', 'charge', 'restore', 'billing', 'cancel', 'business'] },
+  { id: 'premium', ja: '料金・Premium・支払い', en: 'Pricing, Premium, and billing', items: ['price', 'free-limits', 'one-recording', 'premium-what', 'platform-diff', 'charge', 'restore', 'billing', 'cancel', 'business'] },
   { id: 'privacy', ja: 'プライバシー・データの扱い', en: 'Privacy and your data', items: ['storage', 'data-sent', 'ai-training'] },
   { id: 'support', ja: '困ったとき', en: 'Troubleshooting and contact', items: ['not-suited', 'voice-permission', 'contact'] },
 ];
 
-// Questions that exist only in Japanese, because the guide they link to has no English version.
-const JA_ONLY = new Set(['chatgpt-minutes']);
+// Questions that exist only in Japanese.
+const JA_ONLY = new Set(['chatgpt-minutes', 'one-recording']);
 
 const OVERRIDES = {
   ja: {

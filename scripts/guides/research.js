@@ -240,6 +240,7 @@ ${cmpExamples.map((e) => `        <tr><th scope="row">${e.said}（${e.src}）</t
       </tbody></table></div>` : '';
 const vmAll = pct(CMP_TOTAL.vm.main, CMP_TOTAL.ref);
 const txAll = pct(CMP_TOTAL.tx.main, CMP_TOTAL.ref);
+const vmPer100 = Math.round(CMP_TOTAL.vm.main / CMP_TOTAL.ref * 100);
 
 const voiceMemosCompare = {
   slug: 'iphone-voice-memos-vs-texter-accuracy',
@@ -250,13 +251,13 @@ const voiceMemosCompare = {
   metaLabel: '公開日',
   metaDate: '2026-12-21',
   iosOnly: true,
-  title: 'iPhoneのボイスメモとTexterの文字起こしを比べた結果｜同じ録音を5分×3本で採点',
-  description: 'iPhone 17 Proのボイスメモで録った5分×3本を、ボイスメモとTexterで文字にして比べました。誤りの率、抜けの箇所、誤りの例と、正解の作り方、測った条件、全部の値（CSV）を載せています。',
-  crumb: 'ボイスメモとTexterの文字起こしの比較',
+  title: 'iPhoneのボイスメモの文字起こしはどのくらい正確？日本語の会議・説明会・講義で測った結果',
+  description: `iPhone 17 Proのボイスメモで日本語の会議・説明会・講義を5分ずつ録音し、文字起こしの誤りを数えました。3本の合計で、100文字あたり約${vmPer100}文字の誤りです。抜けた箇所、誤りの例、同じ録音をTexterで文字にした結果、測った条件、全部の値（CSV）を載せています。`,
+  crumb: 'ボイスメモの文字起こしの正確さの実測',
   group: 'record',
-  card: '同じ録音を2つのアプリで文字にして、誤りの数、抜けた箇所、誤りの例を比べた5分×3本の実測です。',
-  h1: 'iPhoneのボイスメモとTexterの文字起こしを比べた結果',
-  lead: `2026年12月、iPhone 17 Pro（iOS 27.0）のボイスメモで、会議・説明会・講義の音声を5分ずつ録音しました。同じ録音を共有からTexterへ送り、両方の文字起こしを正解と比べています。文字の誤りの率は、3本の合計でボイスメモ${vmAll}、Texter${txAll}でした。正解の文は、主にTexterと同じ系統の音声認識の結果を下書きにして、一部を人が聞いて確かめたものです。そのため、Texterの誤りが少なめに出ている可能性があります。`,
+  card: '日本語の会議・説明会・講義をボイスメモで5分ずつ録音し、誤りの数、抜けた箇所、誤りの例を測り、Texterと比べた実測です。',
+  h1: 'iPhoneのボイスメモの文字起こしは、どのくらい正確か',
+  lead: `iPhone 17 Proのボイスメモは、日本語の録音15分で、100文字あたり約${vmPer100}文字を誤りました（${vmAll}）。2026年12月に、会議・説明会・講義の音声を5分ずつ録音して測った結果です（iOS 27.0）。同じ録音を共有からTexterへ送って文字にすると、誤りの率は${txAll}でした。正解の文は、主にTexterと同じ系統の音声認識の結果を下書きにして、一部を人が聞いて確かめたものです。そのため、Texterの誤りが少なめに出ている可能性があります。`,
   image: '/img/ogp.png',
   store: 'research-voice-memos',
   dataset: {
@@ -269,7 +270,8 @@ const voiceMemosCompare = {
   checkTables: [{ id: 'trials', cols: [0, 1, 2, 3, 4, 7] }, { id: 'breakdown', cols: [0, 1, 11, 12, 13, 14, 15, 16, 17] }],
   sections: [
     { id: 'summary', title: '結論', html: `
-      <p>この測定では、Texterの誤りがボイスメモより少なくなりました。3本の合計で、ボイスメモは正解${num(CMP_TOTAL.ref)}字に対して${num(CMP_TOTAL.vm.main)}字（${vmAll}）、Texterは${num(CMP_TOTAL.tx.main)}字（${txAll}）の誤りでした。3本とも、Texterの方が誤りが少なくなっています。</p>
+      <p>iPhone 17 Proのボイスメモは、3本の合計で、正解${num(CMP_TOTAL.ref)}字に対して${num(CMP_TOTAL.vm.main)}字（${vmAll}）を誤りました。録音によって差があり、会議は${pct(CMP.meeting.vm.main, CMP.meeting.ref)}、説明会は${pct(CMP.briefing.vm.main, CMP.briefing.ref)}、講義は${pct(CMP.lecture.vm.main, CMP.lecture.ref)}です。講義では、文がまとまって抜けた箇所が誤りの大半でした。</p>
+      <p>同じ録音をTexterで文字にすると、誤りは${num(CMP_TOTAL.tx.main)}字（${txAll}）で、3本とも、ボイスメモより少なくなりました。</p>
       <p>Texterには、ボイスメモの録音を共有から送り、「クラウドで文字起こし」で文字にしました。この方法は、音声を処理のために外部へ送ります。音声ごとに1つの録音を作り、同じ録音を両方のアプリで文字にしています。測ったのは1台の端末、1つの部屋、各音声1回です。どの録音でも同じ差になるとは限りません。正解の文の作り方から、Texterの誤りが少なめに出ている可能性もあります（<a href="#how">測り方</a>）。</p>` },
     { id: 'results', title: '測定の結果', html: `${cmpTable}
       <p class="note">この値は、独立に作った正解による精度の評価ではありません。主にTexterの「クラウドで文字起こし」と同じ系統の認識の結果を下書きにした参照文と比べた値です。参照文の作り方は「測り方」に書いています。</p>
