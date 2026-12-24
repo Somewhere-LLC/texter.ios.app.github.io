@@ -23,11 +23,11 @@ module.exports = {
   // JPY, from the App Store listing (checked 2026-12-24). Shown on /pricing/ and the pages of scripts/guides/apps.js.
   jaPlans: { ticket: 500, semiannual: 5400, tenHours: 3000, twentyHours: 6000, chargeRealtime: 2000, chargeAmazon: 2000, chargeTranslate: 1300 },
   // App Store reviews on the home page and /facts/. Each is an excerpt, word for word (compared with the App Store on 2026-12-24).
-  // （前略） and （後略） mark what is left out. Reviewer names stay off the site.
+  // （後略） marks where an excerpt stops. Reviewer names stay off the site.
   reviews: [
-    { about: 'ライターの方', posted: '2021年12月', text: 'ライターです。ここまで、性能が良いとは期待以上でした！これまで全て手打ちしていたときに比べて随分助かります。早速一年で契約しました。（後略）' },
-    { about: 'ご家族との会話・聴覚サポート', posted: '2021年3月', text: '補聴器をつけても、聞き取る事が難しい母に画面を見せて理解してもらえるので、とても助かっております。' },
-    { about: '画像の文字起こし', posted: '2020年12月', text: '（前略）OCRが他のスキャナーアプリなどと比較しても速くて正確です。よほど元のPDFの文字がかすれているなどない限りは、ほぼ100%の精度で読み取ってくれます。（後略）' },
+    { about: 'ライターの方', posted: '2021年12月', text: 'ライターです。ここまで、性能が良いとは期待以上でした！これまで全て手打ちしていたときに比べて随分助かります。早速一年で契約しました。（後略）', en: 'I\'m a writer. It performs far better than I expected. Compared with typing everything by hand, it\'s a huge help. I signed up for a year right away.' },
+    { about: 'ご家族との会話・聴覚サポート', posted: '2021年3月', text: '補聴器をつけても、聞き取る事が難しい母に画面を見せて理解してもらえるので、とても助かっております。', en: 'My mother struggles to hear even with hearing aids. I show her the screen and she follows along. It helps us so much.' },
+    { about: '画像の文字起こし', posted: '2020年12月', text: '主に教材用にPDFから英文を文字起こしするのに利用していますが、OCRが他のスキャナーアプリなどと比較しても速くて正確です。よほど元のPDFの文字がかすれているなどない限りは、ほぼ100%の精度で読み取ってくれます。（後略）', en: 'I mainly use it to pull English text out of PDFs for teaching materials, and the OCR is fast and accurate, even compared with other scanner apps. Unless the text in the original PDF is badly faded, it reads almost 100% correctly.' },
   ],
   // JPY, from the Google Play catalog for Japan. Shown on /pricing/ only.
   androidJapan: { checked: '2026-11-26', monthly: 1800, semiannual: 5400, yearly: 8800, ticket: 500, chargeRealtime: 1800, chargeTranslate: 1200 },

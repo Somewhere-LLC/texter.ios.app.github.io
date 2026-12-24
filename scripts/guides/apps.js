@@ -21,7 +21,7 @@ const APPLE_IPHONE = '<a href="https://support.apple.com/ja-jp/guide/iphone/iph0
 const APPLE_WATCH = '<a href="https://support.apple.com/ja-jp/guide/watch/apd441786282/watchos" target="_blank" rel="noopener noreferrer">Apple Watchのボイスメモ</a>';
 const METHOD = '「設定」→「ファイルをインポート」→「ファイルの文字起こし方法」';
 const KEEP_OPEN = '終わるまで画面を開いたままにし、ロックしないでください。';
-const EXTRA_DATA = '機種によっては、追加のデータを取得するか尋ねる画面が出ます。取得には、Wi-Fiと空き容量が必要です。';
+const EXTRA_DATA = '機種によっては、「追加モデル」（日本語の音声用、約400MB）を取得するか尋ねる画面が出ます。「取得する」を選ぶと、標準のモデルで文字にできないときも、iPhoneの中で続けられます。Wi-Fiにつなぎ、アプリを開いたまま取得してください。';
 // "Supported" cannot be listed by model, so tell readers how to find out for themselves.
 const CAN_I_USE = ['my-iphone', '自分のiPhoneで「この端末を優先」が使えるか、どう確かめますか？', '<p>iOS 26以降のiPhoneで「この端末を優先」を選び、通信できる場所で短い録音を1つ文字にします。次に機内モードにして、もう1つ文字にしてください。文字になれば、そのiPhoneの中で処理できています。Texterが確かめた機種は、iPhone 12 Proです。</p>'];
 const OFFLINE_PAGE = 'research/iphone-offline-transcription-test';
@@ -40,7 +40,7 @@ const offlineResults = table(['録音', '最後まで文字になった回数', 
 const speakers = (cap) => shot('/assets/guides/multi-speaker-minutes/public-renamed.webp', '本文の話者見出しが、湯山参事官と総合政策担当に変わった画面', cap);
 const SPEAKERS = speakers('話した人ごとに分かれた会議の本文。ラベルの名前は、あとから付けます');
 const TASKS = shot('/assets/guides/ai-minutes/11-public-tasks.webp', '課題の欄とやることの欄。やることには、担当としてこども家庭庁が表示されている', '会議から取り出された「課題」と「やること」');
-const SUMMARY = shot('/assets/guides/lecture-notes/note-summary.webp', '36分の講義を取り込んだノートの画面。題名の下に、要約が表示されている', '36分の講義から作られた要約');
+const SUMMARY = shot('/assets/guides/lecture-notes/note-summary.webp', '36分の講義を取り込んだノートの画面。題名の下に、要約が表示されている', '36分の講義から作られた要約（<a href="/guides/lecture-recording-review-notes/#method">録音の出典</a>）');
 const QUIZ = shot('/assets/guides/lecture-notes/chat-quiz.webp', 'ノートに質問する画面。確認問題が3問、表示されている', '「テスト問題を作成」で返ってきた3問');
 
 const free = {
@@ -60,7 +60,7 @@ const free = {
     '処理の前に、動画広告が表示される場合があります。端末内で処理できないときは、自動でクラウドへ送る場合があります',
     'その場で録音しながらの文字起こしは、無料では1回3分、1日15分まで',
   ],
-  hero: SUMMARY + speakers('話した人ごとに分かれた会議の本文。「クラウドで文字起こし」の機能で、無料では合計で音声60分まで'),
+  hero: SUMMARY + speakers('話した人ごとに分かれた会議の本文。「クラウドで文字起こし」の機能で、無料では合計で音声60分まで（<a href="/guides/multi-speaker-meeting-minutes/#public-meeting">録音の出典</a>）'),
   ctaTitle: '手元の長い録音を、1本文字にしてみる',
   sections: [
     { id: 'limits', title: '無料で使える範囲', html: `
@@ -92,7 +92,7 @@ const free = {
       <p>できることの違いは<a href="/guides/iphone-voice-memos-vs-texter/">ボイスメモの文字起こしのガイド</a>に、同じ録音で誤りの数を比べた結果は<a href="/research/iphone-voice-memos-vs-texter-accuracy/">正確さの実測</a>に、測り方と一緒に載せています。</p>` },
     { id: 'more', title: '無料の範囲で足りないとき', html: `
       ${list([
-        `クラウドの枠を使い切り、あと1本だけ文字にしたい場合は、文字起こしチケットを買えます。音声1時間ぶんで${yen(ticket)}、自動更新はありません`,
+        `クラウドの枠を使い切り、あと1本だけ文字にしたい場合は、文字起こしチケットを買えます。音声1時間ぶんで${yen(ticket)}、自動更新はありません。使えるのは1本2時間までの音声で、90分なら2枚です`,
         `録音しながら長く文字にしたい場合は、Premiumがあります。月額${yen(monthly)}で1か月に5時間、年額${yen(yearly)}で1か月に10時間まで使えます（自動更新）`,
       ])}
       <p>料金は、日本のApp Storeのものです。プランごとの上限は、<a href="/pricing/">料金と利用条件</a>で比べられます。</p>` },
@@ -106,7 +106,7 @@ const free = {
     ['really-free', '本当に、長さの上限なく無料ですか？', '<p>録音済みのファイルを、「この端末を優先」で文字にする場合は、長さの上限がありません。iOS 26以降の対応する機種と言語で使えます。無料版では、処理の前に動画広告が表示される場合があります。端末内で処理できず、自動でクラウドへ送った場合は、クラウドの無料枠からの差し引きです。最後まで文字になることを確かめた長さは、90分です。</p>'],
     CAN_I_USE,
     ['sign-up', '会員登録やサインインは要りますか？', '<p>要りません。録音の取り込み、文字起こし、要約は、AppleやGoogleのアカウントでサインインせずに使えます。Premiumのクラウド同期など、一部の機能ではサインインが必要です。</p>'],
-    ['older-iphone', 'iOS 26にしていないiPhoneでも、無料で使えますか？', `<p>使えます。iOS 16以降のiPhoneでは「クラウドで文字起こし」を使い、合わせて音声60分以上が無料の目安です。使った分は積み重なり、毎月は戻りません。使い切ったあとは、1時間ぶん${yen(ticket)}のチケットで続けられます。</p>`],
+    ['older-iphone', 'iOS 26にしていないiPhoneでも、無料で使えますか？', `<p>使えます。iOS 16以降のiPhoneでは「クラウドで文字起こし」を使い、合わせて音声60分以上が無料の目安です。使った分は積み重なり、毎月は戻りません。使い切ったあとは、1時間ぶん${yen(ticket)}のチケットで続けられます（1本2時間まで）。</p>`],
     ['audio-sent', '音声は、どこかへ送られますか？', '<p>「この端末を優先」では、まずiPhoneの中で処理します。端末内で処理できないときは、自動でクラウドへ送る場合があります。初期設定の「クラウドで文字起こし」は、音声を外部の音声認識へ送る方法です。要約を作るときは、文字にした文章を外部のAIサービスへ送ります。</p>'],
     ['live-free', '会議を録音しながら、無料で文字にできますか？', '<p>1回3分、1日15分までできます。長い会議は、標準のボイスメモなどで録音し、終わってから取り込んでください。</p>'],
     ['android-free', 'Androidでも無料で使えますか？', '<p>Android版にも無料の枠がありますが、量と条件が違います。このページの「この端末を優先」は、iPhone版の説明です。詳しくは<a href="/pricing/#android">Android版の料金とiPhoneとの違い</a>をご覧ください。</p>'],
@@ -146,7 +146,7 @@ const lecture = {
     { id: 'steps', title: '90分の講義を文字にする手順', cta: 'after-steps', html: `
       ${steps([
         ['講義を録音する', '<p>標準の「ボイスメモ」で録音します。Texterの「ボイス」タブは、無料版では3分で録音も止まるので、長い講義には向きません。<a href="/apple-watch-recording-app/">Apple Watchで録音する場合</a>は、無料版は15分が目安です。無料版で90分を録るには、iOS 26以降でApple Intelligenceに対応するiPhoneと、最初の準備が必要です。</p>'],
-        ['「この端末を優先」にして取り込む', `<p>Texterの${METHOD}で「この端末を優先」を選びます。次に、ボイスメモの「…」→「共有」→「Texter」で録音を送り、Texterを開きます。${KEEP_OPEN}</p><p>最初の1回は、言語のデータをダウンロードするための通信が必要です。${EXTRA_DATA}</p>`],
+        ['「この端末を優先」にして取り込む', `<p>Texterの${METHOD}で「この端末を優先」を選びます。次に、ボイスメモの「…」→「共有」→「Texter」で録音を送り、Texterを開きます。「ファイル」アプリにある録画は、「設定」→「ファイルをインポート」から選んでください。${KEEP_OPEN}</p><p>最初の1回は、言語のデータをダウンロードするための通信が必要です。${EXTRA_DATA}</p>`],
         ['要約を読み、本文で確かめる', '<p>まず要約で、講義がいくつの話題でできているかをつかみます。試験やレポートに使う数値と用語は、本文を検索して確かめてください。</p>'],
       ])}
       <p>復習ノートの作り方と記入例は、<a href="/guides/lecture-recording-review-notes/">講義の録音を文字にして復習するガイド</a>で紹介しています。</p>` },
@@ -207,7 +207,7 @@ const meeting = {
   sections: [
     { id: 'what', title: '会議で使える機能と、無料の範囲', html: `
       ${table(['したいこと', '無料で使える範囲（iPhone版）'], [
-        ['録音した会議を文字にする', '初期設定の「クラウドで文字起こし」は、合わせて音声60分以上が目安。iOS 26以降の対応する機種と言語で「この端末を優先」を選ぶと、長さの上限なし'],
+        ['録音した会議を文字にする', '初期設定の「クラウドで文字起こし」は、合わせて音声60分以上が目安。iOS 26以降の対応する機種と言語で「この端末を優先」を選ぶと、長さの上限なし。どちらも、処理の前に動画広告が表示される場合がある'],
         ['話した人ごとに分ける', '合計で音声60分まで（クラウドの枠と共通）'],
         ['要約を作る', '1日3回まで'],
         ['「やること」を取り出す', '要約を作ると、作業と担当と期限が並ぶ'],
@@ -226,7 +226,7 @@ const meeting = {
     { id: 'steps', title: '録音から議事録までの手順', cta: 'after-steps', html: `
       ${steps([
         ['会議を録音する', '<p>参加者に録音することを伝え、標準の「ボイスメモ」などで録音します。Web会議は、録画や録音をファイルとして保存してください。</p>'],
-        ['「話者識別」をオンにして取り込む', `<p>Texterの${METHOD}で「クラウドで文字起こし」を選び、同じ画面の「話者識別」をオンにします。次に、ボイスメモの「…」→「共有」→「Texter」で録音を送り、Texterを開いてください。</p>`],
+        ['「話者識別」をオンにして取り込む', `<p>Texterの${METHOD}で「クラウドで文字起こし」を選び、同じ画面の「話者識別」をオンにします。次に、ボイスメモの「…」→「共有」→「Texter」で録音を送り、Texterを開いてください。「ファイル」アプリにある録画は、「設定」→「ファイルをインポート」から選べます。</p>`],
         ['名前を付け、担当と数字を確かめる', '<p>本文の「スピーカー1」などのラベルをタップすると、同じ人の名前をまとめて変えられます。要約と「やること」は、録音と照らしてから議事録に写します。</p>'],
       ])}
       <p>画面つきの手順は、<a href="/guides/ai-minutes/">ボイスメモから議事録を作る方法</a>と<a href="/guides/multi-speaker-meeting-minutes/">複数人の会議を話者ごとに議事録にする方法</a>をご覧ください。</p>` },
@@ -250,7 +250,7 @@ const meeting = {
     ['how-many', '何人まで分けられますか？', '<p>人数は、自動で決めるか、数を指定します。試した公開会議では、5人が5つに分かれました。Premiumの「別の利用枠」は、最大10人に対応しています。</p>'],
     ['as-is', '作られた議事録は、そのまま使えますか？', '<p>そのまま提出せず、下書きとして使ってください。固有名詞や担当者を誤る場合があります。試した会議でも、要約には人が直す箇所が5つありました。</p>'],
     ['meeting-data', '会議の音声は、外部へ送られますか？', '<p>「クラウドで文字起こし」と話者識別では、音声を外部の音声認識へ送ります。要約と「やること」では、文字にした文章を外部のAIサービスへ送ります。会社の決まりを確かめてからお使いください。扱いは<a href="/faq/#data-sent">データの送り先</a>で説明しています。</p>'],
-    ['long-meeting', '2時間を超える会議も文字にできますか？', '<p>文字にするだけなら、iOS 26以降の対応する機種と言語で「この端末を優先」を選べば、長さの上限はありません。最後まで文字になることを確かめた長さは、90分です。端末内で処理できないときは、自動でクラウドへ送る場合があります。</p><p>話した人ごとに分ける場合は、Premiumの「別の利用枠」を使ってください。1ファイル4時間までで、1か月に使える時間はプランで変わります。</p>'],
+    ['long-meeting', '2時間を超える会議も文字にできますか？', '<p>文字にするだけなら、iOS 26以降の対応する機種と言語で「この端末を優先」を選べば、長さの上限はありません。最後まで文字になることを確かめた長さは、90分です。端末内で処理できないときは、自動でクラウドへ送る場合があります。</p><p>話した人ごとに分ける場合は、Premiumの「別の利用枠」を使ってください。1ファイル4時間までで、1か月に使える時間は、月額が3時間、年額が5時間です（<a href="/pricing/">料金と利用条件</a>）。</p>'],
   ],
 };
 
@@ -432,7 +432,7 @@ const factsPage = {
     { id: 'price', title: '料金（iPhone版、日本のApp Store）', html: `
       ${table(['プラン', '料金', '録音しながら', 'ファイル（クラウド）'], [
         ['無料', yen(0), '1回3分、1日15分', '合わせて音声60分以上が目安'],
-        ['文字起こしチケット', `${yen(ticket)}（自動更新なし）`, '無料と同じ', '1枚で音声1時間'],
+        ['文字起こしチケット', `${yen(ticket)}（自動更新なし）`, '無料と同じ', '1枚で音声1時間（1本2時間まで）'],
         ['月額', `${yen(monthly)}/月`, '1か月に5時間', '月の枠なし（1ファイル1GB、2時間まで）'],
         ['年額', `${yen(yearly)}/年`, '1か月に10時間', '月額と同じ'],
         ['10時間プラン', `${yen(tenHours)}/月`, '1か月に10時間', '月額と同じ'],
@@ -448,7 +448,7 @@ const factsPage = {
         'Apple Watchだけでの録音、ロック画面のウィジェットからの録音',
         'SRTの字幕ファイルと、字幕付き動画の書き出し',
         '翻訳、画像とPDFの文字起こし、音声入力キーボード',
-        'テキスト、PDF、Markdownでの書き出し',
+        'ノートの書き出し（テキスト、PDF）と、「内容まとめ」の書き出し（Markdown、HTMLなど）',
         'ChatGPTやClaudeなどから、ノートを検索して読む機能（<a href="/guides/ai-tools-mcp/">Texter MCP</a>。Premiumで、条件があります）',
       ])}` },
     { id: 'not-for', title: 'できないこと、向いていない使い方（iPhone版）', html: `
@@ -482,8 +482,8 @@ const factsPage = {
       ${facts.reviews.map(quote).join('')}` },
     { id: 'links', title: '公式のリンク', html: `
       ${list([
-        `App Store（iPhone・iPad・Apple Watch・Mac）は、<a href="__STORE_LINK__" target="_blank" rel="noopener noreferrer" data-cta="app-facts-links" data-store="app_store">Texterのページ</a>`,
-        `Google Play（Android）は、<a href="${facts.googlePlay}" target="_blank" rel="noopener noreferrer" data-cta="app-facts-links" data-store="google_play">Texterのページ</a>`,
+        `iPhone・iPad・Apple Watch・Macは、<a href="__STORE_LINK__" target="_blank" rel="noopener noreferrer" data-cta="app-facts-links" data-store="app_store">App StoreのTexterのページ</a>`,
+        `Androidは、<a href="${facts.googlePlay}" target="_blank" rel="noopener noreferrer" data-cta="app-facts-links" data-store="google_play">Google PlayのTexterのページ</a>`,
         '<a href="/guides/">活用ガイドの一覧</a>、<a href="/faq/">よくある質問</a>、<a href="/terms-of-service/">利用規約</a>、<a href="/legal-notice/">特定商取引法に基づく表記</a>',
       ])}` },
   ],
