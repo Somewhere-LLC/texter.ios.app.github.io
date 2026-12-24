@@ -350,7 +350,7 @@ const LIMITS = [
   ['free live transcription, one recording', /1回(\d+)分(?=まで|、|で)/g, '3', PRICING, PLAN_HOURS],
   ['free live transcription, one day', /(?<!キーボード )1日(\d+)分/g, '15', PRICING, PLAN_HOURS],
   ['free voice keyboard, one day', /キーボード 1日(\d+)分/g, '3', PRICING, '音声入力キーボードは、1日3分'],
-  ['free cloud and speaker-label quota', /音声(\d+)分/g, '60', PRICING, '合計で音声60分まで'],
+  ['free cloud and speaker-label quota', /音声(\d+)分(?=まで|以上)/g, '60', PRICING, '合計で音声60分まで'],
   ['free summaries and AI chat, one day', /(?<!画像の文字起こし |写真を文字にする )1日(\d+)回/g, '3', PRICING, '要約 3回/日'],
   ['free image transcription, one day', /(?:画像の文字起こし|写真を文字にする) 1日(\d+)回/g, '5', PRICING, '画像の文字起こし 5回/日'],
   ['free cloud translation, one entry', /1回([\d,]+)字/g, '300', PRICING, '1入力300字'],
@@ -362,12 +362,12 @@ const LIMITS = [
   ['separate quota of the monthly plan', /月額が(\d+)時間/g, '3', PRICING, EXTRA_HOURS],
   ['separate quota of the yearly plan', /年額が(\d+)時間/g, '5', PRICING, EXTRA_HOURS],
   ['separate quota, one file', /(?<!チケット[^。]*)1ファイル(\d+)時間/g, '4', PRICING, '1本4時間まで'],
-  ['ticket, how much audio', /1枚で音声(\d+)時間|(?<=音声|、)(\d+)時間ぶん/g, '1', PRICING, '1枚で音声1時間'],
-  ['ticket, one file', /1本(\d+)時間まで/g, '2', PRICING, '120分を超える音声はチケットでは処理できません'],
+  ['ticket, how much audio', /1枚で音声(\d+)時間|(\d+)時間ぶん(?:で)? ?¥/g, '1', PRICING, '1枚で音声1時間'],
+  ['ticket, one file', /(?<!別の利用枠[^。]*)1本(\d+)時間まで/g, '2', PRICING, '120分を超える音声はチケットでは処理できません'],
   ['cloud transcription, file size', /1ファイル(\d+)GB/g, '1', PRICING, 'クラウドで文字起こし 1GB'],
   ['cloud transcription, file length', /1GB、(\d+)時間/g, '2', PRICING, '1GB、2時間 1GB、2時間'],
   ['speakers in the separate quota', /最大(\d+)人/g, '10', PRICING, '最大10人'],
-  ['free Watch recording in the cloud', /およそ(\d+)分/g, '18', WATCH_GUIDE, '無料版はおよそ18分'],
+  ['free Watch recording in the cloud', /無料版はおよそ(\d+)分|1件およそ(\d+)分/g, '18', WATCH_GUIDE, '無料版はおよそ18分'],
   ['free Watch recording', /無料版は(\d+)分|(?<!\d)(\d+)分が目安/g, '15', WATCH_GUIDE, '無料版は15分'],
   ['Premium Watch recording', /Premium[はで](\d+)時間|(\d+)時間が目安/g, '2', WATCH_GUIDE, 'Premiumは2時間'],
   ['iOS version for on-device transcription', /iOS (\d+)以降(?:の、?対応|で、?Apple Intelligence|のiPhoneで「この端末を優先)/g, '26', PRICING, 'iOS 26以降の対応する端末と音声の言語なら'],
@@ -386,8 +386,8 @@ const PLAN_PRICES = [
   ['ticket', /チケット(?:（[^）]{0,12}?)? ?(¥[\d,]+)/g, ticket],
   ['ticket', /1時間ぶん(?:で)? ?(¥[\d,]+)/g, ticket],
 ];
-// Claims the app cannot keep: audio may go to the cloud when the iPhone cannot process it.
-const NEVER = /端末(内|の中)だけで|(端末の外|外部|外|クラウド|サーバー|インターネット)(へ|に)は?、?(一切|絶対に|決して)?(出|出し|送り|送信し|アップロードし)ません|外部(へ|に)は?送らない|完全に?(無料|オフライン)/;
+// Claims the app cannot keep: audio may go to the cloud when the iPhone cannot process it. While the iPhone is offline (その間は) nothing is sent.
+const NEVER = /端末(内|の中)だけで|(?<!その間は[^。]*)(端末の外|外部|外|クラウド|サーバー|インターネット)(へ|に)は?、?(一切|絶対に|決して)?(出|出し|送り|送信し|アップロードし|送られ|送信され|アップロードされ)ません|外部(へ|に)は?送らない|完全に?(無料|オフライン)/;
 // The day a page was checked is shown to readers: a real day, written the same way everywhere, and not in the future (Japan time).
 const today = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
 const validDay = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d) && !Number.isNaN(Date.parse(d)) && new Date(d).toISOString().slice(0, 10) === d && d <= today();
@@ -433,6 +433,7 @@ function checkApp(a, html, files, errors) {
   if (!validDay(a.checked) || !html.includes(`<time datetime="${a.checked}">${a.checked}</time>`)) errors.push(`${file}: "${a.checked}" is not a valid day of checking`);
   for (const [source] of a.evidence) if (!files[`${source}/index.html`]) errors.push(`${file}: takes numbers from /${source}/, which does not exist`);
   for (const [source, values] of a.evidence.filter(([source]) => files[`${source}/index.html`])) for (const v of values) for (const [name, body] of [[file, page], [`${source}/index.html`, text(files[`${source}/index.html`])]]) if (!body.includes(v)) errors.push(`${name}: does not say "${v}", which /${a.slug}/ takes from /${source}/`);
+  if (!main.includes('広告')) errors.push(`${file}: does not say that the free version may show ads`);
   if (NEVER.test(page)) errors.push(`${file}: a claim the app cannot keep: ${page.match(NEVER)[0]}`);
   if (html.includes('かかった時間（中央値）')) for (const [label, done, time] of offlineRows) if (!offlineTest.includes(`${label.match(/（\d+分）/)[0]} ${done} ${time}`) || !main.includes(`${label} ${done} ${time}`)) errors.push(`${file}: ${label} differs from the offline test page`);
   // The visible questions and answers and the structured data must be the same.
@@ -587,10 +588,12 @@ if (process.argv.includes('--self-test')) {
     ['app page ticket file limit is wrong', 'free-transcription-app/index.html', (s) => s.replaceAll('1本2時間まで', '1本4時間まで')],
     ['app page separate quota is wrong', 'meeting-minutes-app/index.html', (s) => s.replaceAll('月額が3時間', '月額が5時間')],
     ['app page checked day differs', 'facts/index.html', (s) => s.replace(/<time datetime="[\d-]+">[\d-]+</, '<time datetime="2026/12/24">2026/12/24<')],
-    ['a sentence about a ticket file or a long lecture', 'lecture-transcription-app/index.html', (s) => s.replace('</main>', '<p>1回90分の講義。チケットは1ファイル2時間まで。月額の「別の利用枠」は1か月に3時間、年額は1か月に5時間です。</p></main>'), true],
+    ['a sentence about a ticket file or a long lecture', 'lecture-transcription-app/index.html', (s) => s.replace('</main>', '<p>1回90分の講義。音声90分のファイルは、チケット2枚です。およそ6分で文字になりました。音声2時間ぶんなら、チケット2枚です。「別の利用枠」は、1本4時間までです。チケットは1ファイル2時間まで。月額の「別の利用枠」は1か月に3時間、年額は1か月に5時間です。</p></main>'), true],
     ['source page changes a number an app page repeats', 'guides/multi-speaker-meeting-minutes/index.html', (s) => s.replaceAll('15分44秒', '15分40秒')],
     ['app page promises that audio never leaves the iPhone', 'free-transcription-app/index.html', (s) => s.replace('まずiPhoneの中で処理します', '端末内だけで処理します')],
     ['app page promises not to send audio', 'offline-transcription-app/index.html', (s) => s.replace('</main>', '<p>音声はクラウドへ送りません。</p></main>')],
+    ['app page promises that audio is not sent', 'offline-transcription-app/index.html', (s) => s.replace('</main>', '<p>音声は外部へ送信されません。</p></main>')],
+    ['app page hides the ads', 'free-transcription-app/index.html', (s) => s.replaceAll('広告', '案内')],
     ['app page promises not to send audio outside', 'offline-transcription-app/index.html', (s) => s.replace('</main>', '<p>音声は外部に送信しません。</p></main>')],
     ['app page Watch table is wrong', 'apple-watch-recording-app/index.html', (s) => s.replace('2時間が目安', '3時間が目安')],
     ['app page iOS version is wrong', 'offline-transcription-app/index.html', (s) => s.replace('iOS 26以降の対応する機種', 'iOS 25以降の対応する機種')],

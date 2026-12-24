@@ -21,7 +21,7 @@ const APPLE_IPHONE = '<a href="https://support.apple.com/ja-jp/guide/iphone/iph0
 const APPLE_WATCH = '<a href="https://support.apple.com/ja-jp/guide/watch/apd441786282/watchos" target="_blank" rel="noopener noreferrer">Apple Watchのボイスメモ</a>';
 const METHOD = '「設定」→「ファイルをインポート」→「ファイルの文字起こし方法」';
 const KEEP_OPEN = '終わるまで画面を開いたままにし、ロックしないでください。';
-const EXTRA_DATA = '機種によっては、「追加モデル」（日本語の音声用、約400MB）を取得するか尋ねる画面が出ます。「取得する」を選ぶと、標準のモデルで文字にできないときも、iPhoneの中で続けられます。Wi-Fiにつなぎ、アプリを開いたまま取得してください。';
+const EXTRA_DATA = '機種によっては、「追加モデル」（日本語の音声用、約400MB）を取得するか尋ねる画面が出ます。アプリの中で音声ファイルを1つ選んで取り込むとき、標準のモデルで文字にできなければ、代わりに使うモデルです。ボイスメモからの共有や動画には使われません。取得にはWi-Fiが必要で、あとから同じ設定の画面でもできます。';
 // "Supported" cannot be listed by model, so tell readers how to find out for themselves.
 const CAN_I_USE = ['my-iphone', '自分のiPhoneで「この端末を優先」が使えるか、どう確かめますか？', '<p>iOS 26以降のiPhoneで「この端末を優先」を選び、通信できる場所で短い録音を1つ文字にします。次に機内モードにして、もう1つ文字にしてください。文字になれば、そのiPhoneの中で処理できています。Texterが確かめた機種は、iPhone 12 Proです。</p>'];
 const OFFLINE_PAGE = 'research/iphone-offline-transcription-test';
@@ -40,7 +40,7 @@ const offlineResults = table(['録音', '最後まで文字になった回数', 
 const speakers = (cap) => shot('/assets/guides/multi-speaker-minutes/public-renamed.webp', '本文の話者見出しが、湯山参事官と総合政策担当に変わった画面', cap);
 const SPEAKERS = speakers('話した人ごとに分かれた会議の本文。ラベルの名前は、あとから付けます');
 const TASKS = shot('/assets/guides/ai-minutes/11-public-tasks.webp', '課題の欄とやることの欄。やることには、担当としてこども家庭庁が表示されている', '会議から取り出された「課題」と「やること」');
-const SUMMARY = shot('/assets/guides/lecture-notes/note-summary.webp', '36分の講義を取り込んだノートの画面。題名の下に、要約が表示されている', '36分の講義から作られた要約（<a href="/guides/lecture-recording-review-notes/#method">録音の出典</a>）');
+const SUMMARY = shot('/assets/guides/lecture-notes/note-summary.webp', '36分の講義を取り込んだノートの画面。題名の下に、要約が表示されている', '36分の講義から作られた要約（<a href="/guides/lecture-recording-review-notes/#method">講義の出典</a>）');
 const QUIZ = shot('/assets/guides/lecture-notes/chat-quiz.webp', 'ノートに質問する画面。確認問題が3問、表示されている', '「テスト問題を作成」で返ってきた3問');
 
 const free = {
@@ -60,7 +60,7 @@ const free = {
     '処理の前に、動画広告が表示される場合があります。端末内で処理できないときは、自動でクラウドへ送る場合があります',
     'その場で録音しながらの文字起こしは、無料では1回3分、1日15分まで',
   ],
-  hero: SUMMARY + speakers('話した人ごとに分かれた会議の本文。「クラウドで文字起こし」の機能で、無料では合計で音声60分まで（<a href="/guides/multi-speaker-meeting-minutes/#public-meeting">録音の出典</a>）'),
+  hero: SUMMARY + speakers('話した人ごとに分かれた会議の本文。「クラウドで文字起こし」の機能で、無料では合計で音声60分まで（<a href="/guides/multi-speaker-meeting-minutes/#public-meeting">会議の出典</a>）'),
   ctaTitle: '手元の長い録音を、1本文字にしてみる',
   sections: [
     { id: 'limits', title: '無料で使える範囲', html: `
