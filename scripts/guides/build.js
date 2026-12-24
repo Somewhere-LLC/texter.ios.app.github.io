@@ -51,6 +51,12 @@ const TRACK = `<script>
   });
 })();
 </script>`;
+// Pages with their own share image (scripts/ogp/render.js draws them). Every other page uses img/ogp.png.
+const OG_IMAGES = {
+  'ai-minutes': '/img/ogp-ai-minutes.png',
+  'iphone-offline-transcription-test': '/img/ogp-offline-test.png',
+  'iphone-voice-memos-vs-texter-accuracy': '/img/ogp-voice-memos-test.png',
+};
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const jsonForScript = (obj) => JSON.stringify(obj, null, 2).replace(/</g, '\\u003c');
 
@@ -144,7 +150,7 @@ footer p{margin:12px 0 0}
 @media (max-width:560px){.nav ul a{padding:8px 5px;font-size:13px}.shot{width:calc(50% - 8px);margin-right:6px}.shot.wide{width:100%;max-width:320px;margin-right:0}.steps>li{padding:16px}.facts{grid-template-columns:1fr}.facts dd{margin-bottom:8px}.compare{font-size:14px}.compare th,.compare td{padding:10px}}
 `;
 
-const shell = ({ title, description, url, ld, body, ogType, L = LANG.ja, robots = 'index, follow', alternates = '', scripts = '', styles = '' }) => `<!DOCTYPE html>
+const shell = ({ title, description, url, ld, body, ogType, L = LANG.ja, robots = 'index, follow', alternates = '', scripts = '', styles = '', ogImage = '/img/ogp.png' }) => `<!DOCTYPE html>
 <html lang="${L.lang}">
 <head>
 <meta charset="utf-8">
@@ -168,13 +174,13 @@ const shell = ({ title, description, url, ld, body, ogType, L = LANG.ja, robots 
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:site_name" content="Texter">
 <meta property="og:locale" content="${L.locale}">
-<meta property="og:image" content="${SITE}/img/ogp.png">
+<meta property="og:image" content="${SITE}${ogImage}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
-<meta name="twitter:image" content="${SITE}/img/ogp.png">
+<meta name="twitter:image" content="${SITE}${ogImage}">
 <meta name="apple-itunes-app" content="app-id=${facts.appStoreId}">
 <link rel="icon" href="/assets/favicon/favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png?v=2">
@@ -245,7 +251,7 @@ function renderGuide(g0, lang = 'ja') {
         inLanguage: L.lang,
         datePublished: g.published || VERIFIED,
         dateModified: g.modified || verified,
-        image: `${SITE}${v ? v.poster : g.image}`,
+        image: `${SITE}${v ? v.poster : OG_IMAGES[g.slug] || g.image}`,
         isPartOf: { '@id': SITE_ID },
         about: { '@id': `${SITE}/#app` },
         publisher: { '@id': ORG_ID },
@@ -286,7 +292,7 @@ ${topLink(g, L)}${g.topNote ? `\n<p class="note">${esc(g.topNote)}</p>` : ''}${g
 <nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">${L.tocLabel}</h2><ul>${g.sections.map((s) => `<li><a href="#${s.id}">${esc(s.title)}</a></li>`).join('')}</ul></nav>
 ${sections}${g.slug === 'iphone-search-past-recordings' ? '\n<aside class="toc" aria-label="取材での活用"><h2>取材音声を、次の原稿に生かす</h2><p>取材の文字起こしから過去の発言の確認まで。<a href="/interview/">取材向けの使い方・操作デモ・料金</a>をご覧ください。</p></aside>' : ''}${['video-subtitles', 'iphone-subtitled-video'].includes(g.slug) ? '\n<aside class="toc" aria-label="動画づくりでの活用"><h2>動画に字幕を付けたい方へ</h2><p>SRTと字幕付き動画の使い分け、実際の出力、料金の選び方は、<a href="/subtitle/">動画の字幕づくりのページ</a>にまとめています。</p></aside>' : ''}
 <section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">${esc(g.ctaTitle)}</h2><p>${esc(g.ctaBody)}${g.conditions || CONDITIONS}</p><div class="row">${appStoreLink(g, 'end', L)}${g.iosOnly ? '' : `<a class="btn btn-line" href="${facts.googlePlay}" target="_blank" rel="noopener noreferrer" data-cta="${g.store}-end" data-store="google_play">Google Playで見る</a>`}</div></section>`;
-  return shell({ title: g.title, description: g.description, url, ld, body, ogType: 'article', L, alternates, styles: g.topQr ? QR_STYLE : '' });
+  return shell({ title: g.title, description: g.description, url, ld, body, ogType: 'article', L, alternates, styles: g.topQr ? QR_STYLE : '', ogImage: OG_IMAGES[g.slug] });
 }
 
 function renderIndex() {
@@ -378,6 +384,7 @@ ${sections}
 }
 
 function generate() {
+  for (const [slug, image] of Object.entries(OG_IMAGES)) if (![...guides, ...research].some((g) => g.slug === slug) || !require('fs').existsSync(require('path').join(__dirname, '..', '..', image))) throw new Error(`share image needs an existing guide and file: ${slug}`);
   const out = { 'guides/index.html': renderIndex(), 'pricing/index.html': renderPricing() };
   for (const g of guides) {
     out[`guides/${g.slug}/index.html`] = renderGuide(g);
