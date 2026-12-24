@@ -1,0 +1,31 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Azeret+Mono:wght@500&display=block" rel="stylesheet">
+<style>
+/* Share image for one guide. render.js fills in .kind, h1 and .sub. */
+html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:linear-gradient(180deg,#EDF4FF 0%,#B9D2FA 100%)}
+body{position:relative;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:#17255A;-webkit-font-smoothing:antialiased;font-feature-settings:"palt" 1}
+.grid{position:absolute;inset:0;background-image:repeating-linear-gradient(to right,rgba(23,37,90,.07) 0 1px,transparent 1px 100px);background-position:72px 0}
+.wrap{position:absolute;inset:0;padding:56px 72px;box-sizing:border-box}
+.brand{display:flex;align-items:center;gap:18px}
+.icon{width:72px;height:72px;border-radius:17px;box-shadow:0 14px 34px rgba(23,37,90,.18);display:block}
+.word{font-weight:700;font-size:34px;letter-spacing:-.5px}
+.kind{margin-left:auto;font-weight:700;font-size:22px;color:#5460D6;border:1.5px solid #5460D6;border-radius:8px;padding:6px 14px}
+h1{margin:44px 0 0;font-size:66px;line-height:1.2;font-weight:900;letter-spacing:-2px;white-space:pre-line}
+.sub{margin:20px 0 0;font-size:26px;line-height:1.5;color:#444;font-weight:500;white-space:pre-line}
+.tl{position:absolute;left:72px;right:72px;bottom:36px;height:64px}
+.bars{position:absolute;inset:0;display:flex;align-items:center;gap:10px}
+.bars i{display:block;flex:1;border-radius:4px;background:#6482FA;opacity:.45}
+.bars i.on{opacity:1;background:#5460D6}
+</style></head><body>
+<div class="grid"></div>
+<div class="wrap">
+  <div class="brand"><img class="icon" src="appicon.png" alt=""><span class="word">Texter</span><span class="kind"></span></div>
+  <h1></h1>
+  <p class="sub"></p>
+</div>
+<div class="tl">
+  <div class="bars">
+    <i style="height:38px"></i><i style="height:22px"></i><i style="height:30px"></i><i style="height:26px"></i><i style="height:18px"></i><i style="height:44px"></i><i style="height:24px"></i><i style="height:32px"></i><i style="height:28px"></i><i style="height:20px"></i><i style="height:60px"></i><i style="height:26px"></i><i style="height:34px"></i><i style="height:22px"></i><i style="height:40px"></i><i style="height:18px"></i><i style="height:30px"></i><i class="on" style="height:46px"></i><i style="height:24px"></i><i style="height:36px"></i><i style="height:28px"></i><i style="height:20px"></i><i style="height:32px"></i>
+  </div>
+</div>
+</body></html>
