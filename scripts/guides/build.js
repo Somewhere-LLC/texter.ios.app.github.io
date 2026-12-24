@@ -5,6 +5,7 @@ for (const g of guides) if (!g.card || !groups.some((gr) => gr.id === g.group)) 
 for (const c of index.extraCards) if (!groups.some((gr) => gr.id === c.group) || !require('fs').existsSync(require('path').join(__dirname, '..', '..', c.href, 'index.html'))) throw new Error(`extra card needs an existing group and page: ${c.href}`);
 const pricing = require('./pricing');
 const { research } = require('./research');
+const { CHECKED: APPS_CHECKED, apps, handWritten } = require('./apps');
 
 const SITE = facts.site;
 const ORG_ID = `${SITE}/#organization`;
@@ -21,7 +22,7 @@ const LANG = {
   ja: {
     lang: 'ja', locale: 'ja_JP', skip: '本文へ移動', navLabel: 'メイン', crumbLabel: 'パンくずリスト', tocLabel: '目次', home: '/', metaLabel: '検証日', guidesName: '活用ガイド', storeLabel: 'App Store', appStore: facts.appStore.ja, inlineAria: 'アプリで試す', tryLabel: '無料で試す（App Store）',
     nav: [['/guides/', '活用ガイド', 'opt'], ['/pricing/', '料金'], ['/faq/', 'よくある質問']],
-    footer: [['/', 'ホーム'], ['/guides/', '活用ガイド'], ['/pricing/', '料金と利用条件'], ['/faq/', 'よくある質問'], ['/terms-of-service/', '利用規約'], ['/privacy-policy/', 'プライバシーポリシー'], ['/legal-notice/', '特定商取引法に基づく表記']],
+    footer: [['/', 'ホーム'], ['/facts/', 'Texterの基本情報'], ['/guides/', '活用ガイド'], ['/pricing/', '料金と利用条件'], ['/faq/', 'よくある質問'], ['/terms-of-service/', '利用規約'], ['/privacy-policy/', 'プライバシーポリシー'], ['/legal-notice/', '特定商取引法に基づく表記']],
   },
   en: {
     lang: 'en', locale: 'en_US', skip: 'Skip to content', navLabel: 'Main', crumbLabel: 'Breadcrumb', tocLabel: 'Contents', home: '/en/', metaLabel: 'Last verified', guidesName: '', storeLabel: 'App Store', appStore: facts.appStore.en, inlineAria: 'Try the app', tryLabel: 'Try for free (App Store)',
@@ -151,7 +152,7 @@ footer p{margin:12px 0 0}
 @media (max-width:560px){.nav ul a{padding:8px 5px;font-size:13px}.shot{width:calc(50% - 8px);margin-right:6px}.shot.wide{width:100%;max-width:320px;margin-right:0}.steps>li{padding:16px}.facts{grid-template-columns:1fr}.facts dd{margin-bottom:8px}.compare{font-size:14px}.compare th,.compare td{padding:10px}}
 `;
 
-const shell = ({ title, description, url, ld, body, ogType, L = LANG.ja, robots = 'index, follow', alternates = '', scripts = '', styles = '', ogImage = '/img/ogp.png' }) => `<!DOCTYPE html>
+const shell = ({ title, description, url, ld, body, ogType, L = LANG.ja, robots = 'index, follow', alternates = '', scripts = '', styles = '', ogImage = '/img/ogp.png', banner = '' }) => `<!DOCTYPE html>
 <html lang="${L.lang}">
 <head>
 <meta charset="utf-8">
@@ -182,7 +183,7 @@ const shell = ({ title, description, url, ld, body, ogType, L = LANG.ja, robots 
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
 <meta name="twitter:image" content="${SITE}${ogImage}">
-<meta name="apple-itunes-app" content="app-id=${facts.appStoreId}">
+<meta name="apple-itunes-app" content="app-id=${facts.appStoreId}${banner ? `, affiliate-data=pt=${APP_STORE_PT}&amp;ct=${banner}` : ''}">
 <link rel="icon" href="/assets/favicon/favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png?v=2">
 <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png?v=2">
@@ -319,6 +320,7 @@ function renderIndex() {
   const body = `${crumbs(items)}
 <h1>${esc(index.h1)}</h1>
 <p class="lead">${esc(index.lead)}</p>
+<aside class="toc" aria-label="使い方から選ぶ"><h2>アプリを選んでいる方へ</h2><ul>${apps.map((a) => `<li><a href="/${a.slug}/">${esc(a.crumb)}</a></li>`).join('')}</ul></aside>
 <aside class="toc" aria-label="取材での活用"><h2>取材・インタビューに使いたい方へ</h2><p><a href="/interview/">文字起こしから引用確認までの使い方</a>を、取材版の操作デモと料金の選び方で紹介しています。</p></aside>
 <aside class="toc" aria-label="動画づくりでの活用"><h2>動画に字幕を付けたい方へ</h2><p><a href="/subtitle/">SRTと字幕付き動画の作り方</a>を、実際の出力と料金の選び方で紹介しています。</p></aside>
 ${groups.map((gr) => `<section class="sec" aria-labelledby="${gr.id}-h"><h2 id="${gr.id}-h">${esc(gr.title)}</h2><div class="cards">${[...guides, ...research].filter((g) => g.group === gr.id).map((g) => `<a class="card" href="/${g.base || 'guides'}/${g.slug}/"><strong>${esc(g.h1)}</strong><span>${esc(g.card)}</span></a>`).join('')}${index.extraCards.filter((c) => c.group === gr.id).map((c) => `<a class="card" href="${c.href}"><strong>${esc(c.title)}</strong><span>${esc(c.card)}</span></a>`).join('')}</div></section>`).join('\n')}
@@ -384,6 +386,79 @@ ${sections}
     scripts: '<script src="/assets/site-journey.js"></script>\n' });
 }
 
+// Use-case pages for readers who are choosing an app, and /facts/. The visible Q&A and the FAQPage JSON-LD come from the same entries.
+const APP_STYLE = `<style>
+.points{margin:20px 0 0;padding:16px 20px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:14px}
+.points h2{margin:0;font-size:15px;color:var(--navy)}
+.points ul{margin:6px 0 0;padding-left:1.3em}
+.scroll .compare th[scope=row]{min-width:7.2em}
+.scroll .compare td{min-width:6.4em}
+</style>
+`;
+const appUrl = (a) => `${SITE}/${a.slug}/`;
+const appStoreHref = (ct) => { if (ct.length > 40) throw new Error(`campaign token too long: ${ct}`); return `${facts.appStore.ja}?pt=${APP_STORE_PT}&amp;ct=${ct}&amp;mt=8`; };
+const softwareNode = (url) => ({
+  '@type': 'SoftwareApplication',
+  '@id': `${SITE}/#app`,
+  name: 'Texter',
+  description: facts.ja.description,
+  url: `${SITE}/`,
+  applicationCategory: 'BusinessApplication',
+  applicationSubCategory: facts.ja.category,
+  operatingSystem: facts.operatingSystem,
+  installUrl: facts.appStore.ja,
+  offers: pricing.offers.map((o) => ({
+    '@type': 'Offer', name: `${o.name}（iPhone版）`, price: o.price, priceCurrency: 'JPY', eligibleRegion: 'JP', url,
+    ...(o.period ? { priceSpecification: { '@type': 'UnitPriceSpecification', price: o.price, priceCurrency: 'JPY', billingDuration: o.period } } : {}),
+  })),
+});
+
+function renderApp(a) {
+  const url = appUrl(a);
+  const items = [{ name: 'Texter', href: '/' }, { name: a.crumb }];
+  const ids = [...a.sections.map((s) => s.id), ...a.faq.map(([id]) => id), 'faq', 'others', 'points-h', 'toc-h', 'cta-h', 'main'];
+  const dup = ids.find((id, i) => ids.indexOf(id) !== i);
+  if (dup) throw new Error(`duplicate id in ${a.slug}: ${dup}`);
+  const plain = (html) => html.replace(/href="\//g, `href="${SITE}/`);
+  const ld = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': a.faq.length ? ['WebPage', 'FAQPage'] : 'WebPage',
+        '@id': `${url}#webpage`,
+        url,
+        name: a.title,
+        description: a.description,
+        inLanguage: 'ja',
+        datePublished: a.published || APPS_CHECKED,
+        dateModified: a.modified || APPS_CHECKED,
+        isPartOf: { '@id': SITE_ID },
+        about: { '@id': `${SITE}/#app` },
+        publisher: { '@id': ORG_ID },
+        ...(a.faq.length ? { mainEntity: a.faq.map(([, q, html]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: plain(html) } })) } : {}),
+      },
+      softwareNode(url),
+      crumbLd(url, items),
+    ],
+  };
+  const g = { store: a.store, ctaLabel: a.ctaLabel || 'iPhoneで無料から始める' };
+  const sections = a.sections.map((s) => `<section class="sec" id="${s.id}" aria-labelledby="${s.id}-h"><h2 id="${s.id}-h">${esc(s.title)}</h2>${s.html.replace('__STORE_LINK__', () => appStoreHref(`${a.store}-links`))}</section>${s.cta ? inlineCta(g, s.cta) : ''}`).join('\n');
+  const qa = a.faq.length ? `\n<section class="sec" id="faq" aria-labelledby="faq-h"><h2 id="faq-h">よくある質問</h2>${a.faq.map(([id, q, html]) => `<article id="${id}"><h3>${esc(q)}</h3>${html}</article>`).join('\n')}</section>` : '';
+  const others = [...apps.filter((b) => b.slug !== a.slug).map((b) => ({ href: `/${b.slug}/`, label: b.crumb })), ...handWritten];
+  const toc = [...a.sections, ...(a.faq.length ? [{ id: 'faq', title: 'よくある質問' }] : [])];
+  const body = `${crumbs(items)}
+<h1>${esc(a.h1)}</h1>
+<p class="lead">${esc(a.lead)}</p>
+<p class="try"><a href="${appStoreHref(`${a.store}-top`)}" target="_blank" rel="noopener noreferrer" data-cta="${a.store}-top" data-store="app_store">無料で試す（App Store）</a></p>
+<p class="meta">確認日 <time datetime="${a.modified || APPS_CHECKED}">${a.modified || APPS_CHECKED}</time>（Texter運営）</p>
+<section class="points" aria-labelledby="points-h"><h2 id="points-h">要点</h2><ul>${a.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></section>
+<nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">目次</h2><ul>${toc.map((s) => `<li><a href="#${s.id}">${esc(s.title)}</a></li>`).join('')}</ul></nav>
+${sections}${qa}
+<section class="sec" id="others" aria-labelledby="others-h"><h2 id="others-h">ほかの使い方から探す</h2><ul>${others.map((o) => `<li><a href="${o.href}">${esc(o.label)}</a></li>`).join('')}</ul></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">${esc(a.ctaTitle)}</h2><p>${CONDITIONS}</p><div class="row">${appStoreLink(g, 'end')}</div></section>`;
+  return shell({ title: a.title, description: a.description, url, ld, body, ogType: 'website', styles: APP_STYLE, banner: `${a.store}-banner` });
+}
+
 function generate() {
   for (const [slug, image] of Object.entries(OG_IMAGES)) if (![...guides, ...research].some((g) => g.slug === slug) || !require('fs').existsSync(require('path').join(__dirname, '..', '..', image))) throw new Error(`share image needs an existing guide and file: ${slug}`);
   const out = { 'guides/index.html': renderIndex(), 'pricing/index.html': renderPricing() };
@@ -395,7 +470,8 @@ function generate() {
     out[`research/${r.slug}/index.html`] = renderGuide(r);
     if (r.csv) out[`research/${r.slug}/results.csv`] = r.csv;
   }
+  for (const a of apps) out[`${a.slug}/index.html`] = renderApp(a);
   return out;
 }
 
-module.exports = { generate, guides, research };
+module.exports = { generate, guides, research, apps };

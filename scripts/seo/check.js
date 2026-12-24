@@ -7,6 +7,7 @@ const facts = require('./app-facts');
 const data = require('./faq-data');
 const { guides } = require('../guides/data');
 const { research } = require('../guides/research');
+const { apps } = require('../guides/apps');
 const { generate } = require('./build');
 
 const root = path.resolve(__dirname, '..', '..');
@@ -221,7 +222,9 @@ function checkSite(files, errors) {
     const rel = m[1] === '' ? 'index.html' : `${m[1]}index.html`;
     if (!fs.existsSync(path.join(root, rel))) errors.push(`sitemap: ${m[1] || '/'} has no ${rel}`);
   }
-  for (const p of ['faq/', 'en/faq/', 'guides/', ...guides.map((g) => `guides/${g.slug}/`), ...guides.filter((g) => g.en).map((g) => `en/guides/${g.slug}/`), ...research.map((r) => `research/${r.slug}/`), 'pricing/', 'interview/', 'subtitle/', 'hearing-support/']) if (!sitemap.includes(`https://texter.work/${p}<`)) errors.push(`sitemap: missing ${p}`);
+  for (const p of ['faq/', 'en/faq/', 'guides/', ...guides.map((g) => `guides/${g.slug}/`), ...guides.filter((g) => g.en).map((g) => `en/guides/${g.slug}/`), ...research.map((r) => `research/${r.slug}/`), 'pricing/', 'interview/', 'subtitle/', 'hearing-support/', ...apps.map((a) => `${a.slug}/`)]) if (!sitemap.includes(`https://texter.work/${p}<`)) errors.push(`sitemap: missing ${p}`);
+  // Readers and crawlers reach these pages from the home page and from the guide index.
+  for (const a of apps) for (const rel of ['index.html', 'guides/index.html']) if (!files[rel].includes(`href="/${a.slug}/"`)) errors.push(`${rel}: does not link /${a.slug}/`);
   // Any Disallow, for any user agent (including AI crawlers such as OAI-SearchBot), hides pages from search.
   if (/^[ \t]*Disallow:[ \t]*\S/im.test(files['robots.txt'])) errors.push('robots.txt: has a Disallow rule');
   const alternates = {};
@@ -248,7 +251,7 @@ function checkSite(files, errors) {
       checkResearch(rel, html, files, errors);
       continue; // Research pages exist in Japanese only.
     }
-    if (rel.startsWith('guides/') || rel.startsWith('pricing/') || rel.startsWith('subtitle/') || rel.startsWith('hearing-support/')) {
+    if (rel.startsWith('guides/') || rel.startsWith('pricing/') || rel.startsWith('subtitle/') || rel.startsWith('hearing-support/') || apps.some((a) => rel === `${a.slug}/index.html`)) {
       checkGuide(rel, html, errors);
       continue; // Guides exist in Japanese only, so they have no hreflang pairs.
     }
@@ -306,7 +309,8 @@ function checkLocalLinks(file, html, errors) {
     const url = decode(match[1]);
     if (/^(https?:|data:|mailto:|tel:)/.test(url)) continue;
     const [pathname, hash] = url.split('#');
-    const target = pathname ? path.resolve(root, path.dirname(file), pathname.split('?')[0]) : path.join(root, file);
+    const from = pathname.startsWith('/') ? '.' : path.dirname(file);
+    const target = pathname ? path.resolve(root, from, pathname.split('?')[0].replace(/^\//, '')) : path.join(root, file);
     const resolved = pathname.endsWith('/') || (pathname && !path.extname(target)) ? path.join(target, 'index.html') : target;
     if (!fs.existsSync(resolved)) { errors.push(`${file}: missing ${url}`); continue; }
     if (hash && !read(path.relative(root, resolved)).includes(`id="${hash}"`)) errors.push(`${file}: missing anchor ${url}`);
@@ -335,6 +339,31 @@ function checkUseCasePage(file, name, html, errors) {
   if (shown !== read('assets/guides/video-subtitles/sample.srt').replace(/\r/g, '').trim()) errors.push(`${file}: the SRT on the page differs from the exported file`);
 }
 
+// The pages for readers who are choosing an app, and /facts/ (scripts/guides/apps.js).
+function checkApp(a, html, errors) {
+  const file = `${a.slug}/index.html`;
+  const graph = nodes(jsonLd(html, file, errors));
+  const webpage = graph.find((node) => [].concat(node['@type']).includes('WebPage'));
+  if (!webpage || webpage.isPartOf?.['@id'] !== `${facts.site}/#website`) errors.push(`${file}: WebPage must reference the existing WebSite`);
+  const title = decode((html.match(/<title>([^<]*)<\/title>/) || [])[1] || '');
+  if (webpage && webpage.name !== title) errors.push(`${file}: WebPage.name differs from <title>`);
+  if (!html.includes(`affiliate-data=pt=${facts.appStorePt}&amp;ct=${a.store}-banner`)) errors.push(`${file}: Smart App Banner without campaign (affiliate-data)`);
+  for (const m of html.matchAll(/href="(https:\/\/apps\.apple\.com[^"]*)"/g)) if (!new RegExp(`[?]pt=\\d+&amp;ct=${a.store}-[a-z0-9-]+&amp;mt=8$`).test(m[1])) errors.push(`${file}: App Store link without campaign (pt/ct): ${m[1]}`);
+  for (const pos of ['top', 'end']) if (html.split(`ct=${a.store}-${pos}&amp;`).length !== 2) errors.push(`${file}: expected one App Store button with ct=${a.store}-${pos}`);
+  // The first lines are what readers and AI search quote, so "no limit" needs its condition right there and not only at the end of the page.
+  const opening = text((html.match(/<p class="lead">[\s\S]*?<\/section>/) || [])[0] || '');
+  if (!opening) errors.push(`${file}: no lead and key points`);
+  if (/(長さ|時間)(の|に)上限/.test(opening) && !opening.includes('iOS 26以降')) errors.push(`${file}: the opening says "no limit" without the iOS version`);
+  if (!text(html).includes('端末内で処理できないときは、自動でクラウドへ送る場合があります')) errors.push(`${file}: missing the automatic upload`);
+  // The visible questions and answers and the structured data must be the same.
+  const shown = [...((html.match(/<section class="sec" id="faq"[\s\S]*?<\/section>/) || [''])[0]).matchAll(/<article id="[^"]+"><h3>([\s\S]*?)<\/h3>([\s\S]*?)<\/article>/g)].map((m) => [text(m[1]).trim(), text(m[2]).trim()]);
+  const listed = (webpage?.mainEntity || []).map((q) => [q.name, text(q.acceptedAnswer.text).trim()]);
+  if (JSON.stringify(shown) !== JSON.stringify(listed)) errors.push(`${file}: the questions differ between the page and the structured data`);
+  const known = new Set([...Object.values(facts.prices), ...Object.values(facts.jaPlans)].map(yen).concat(['¥0']));
+  for (const m of text(html).matchAll(/¥[\d,]+/g)) if (!known.has(m[0])) errors.push(`${file}: price ${m[0]} is not in app-facts`);
+  checkLocalLinks(file, html, errors);
+}
+
 function run(files, { stale = true } = {}) {
   const errors = [];
   if (stale) for (const [rel, content] of Object.entries(generate())) {
@@ -349,11 +378,12 @@ function run(files, { stale = true } = {}) {
   checkJaInterview(files['interview/index.html'], errors);
   checkUseCasePage('subtitle/index.html', 'subtitle', files['subtitle/index.html'], errors);
   checkUseCasePage('hearing-support/index.html', 'hearing', files['hearing-support/index.html'], errors);
+  for (const a of apps) checkApp(a, files[`${a.slug}/index.html`], errors);
   checkSite(files, errors);
   return errors;
 }
 
-const files = Object.fromEntries(['index.html', 'en/index.html', 'faq/index.html', 'en/faq/index.html', 'guides/index.html', ...guides.map((g) => `guides/${g.slug}/index.html`), ...guides.filter((g) => g.en).map((g) => `en/guides/${g.slug}/index.html`), ...research.flatMap((r) => [`research/${r.slug}/index.html`, ...(r.csv ? [`research/${r.slug}/results.csv`] : [])]), 'pricing/index.html', 'interview/index.html', 'en/interview/index.html', 'subtitle/index.html', 'hearing-support/index.html', 'sitemap.xml', 'robots.txt'].map((f) => [f, read(f)]));
+const files = Object.fromEntries(['index.html', 'en/index.html', 'faq/index.html', 'en/faq/index.html', 'guides/index.html', ...guides.map((g) => `guides/${g.slug}/index.html`), ...guides.filter((g) => g.en).map((g) => `en/guides/${g.slug}/index.html`), ...research.flatMap((r) => [`research/${r.slug}/index.html`, ...(r.csv ? [`research/${r.slug}/results.csv`] : [])]), 'pricing/index.html', 'interview/index.html', 'en/interview/index.html', 'subtitle/index.html', 'hearing-support/index.html', ...apps.map((a) => `${a.slug}/index.html`), 'sitemap.xml', 'robots.txt'].map((f) => [f, read(f)]));
 const errors = run(files);
 errors.forEach((e) => console.error('NG', e));
 if (errors.length) process.exit(1);
@@ -449,6 +479,18 @@ if (process.argv.includes('--self-test')) {
     ['hearing page mail link is accepted', 'hearing-support/index.html', (s) => s.replace('mailto:support@texter.work?subject=', 'mailto:support@texter.work?x=1&subject='), true],
     ['hearing Google Play link loses its campaign', 'hearing-support/index.html', (s) => s.replace('utm_campaign%3Dhearing', 'utm_campaign%3Dx')],
     ['sitemap drops the hearing page', 'sitemap.xml', (s) => s.replace('https://texter.work/hearing-support/<', 'https://texter.work/hearing/<')],
+    ['app page opening drops the iOS version', 'free-transcription-app/index.html', (s) => s.replace(/<p class="lead">[\s\S]*?<\/section>/, (m) => m.replaceAll('iOS 26以降', ''))],
+    ['app page hides the automatic upload', 'offline-transcription-app/index.html', (s) => s.replaceAll('自動でクラウドへ送る場合があります', '文字にできない場合があります')],
+    ['app page App Store link loses its campaign', 'meeting-minutes-app/index.html', (s) => s.replace('?pt=489812&amp;ct=app-meeting-end&amp;mt=8"', '"')],
+    ['app page question edited only in HTML', 'lecture-transcription-app/index.html', (s) => s.replace('<h3>英語の講義も文字にできますか？</h3>', '<h3>別の質問</h3>')],
+    ['app page answer edited only in the structured data', 'apple-watch-recording-app/index.html', (s) => s.replace('"text": "\\u003cp>', '"text": "\\u003cp>追記。')],
+    ['app page price changed', 'facts/index.html', (s) => s.replaceAll('¥1,800', '¥1,700')],
+    ['app page links to a missing anchor', 'meeting-minutes-app/index.html', (s) => s.replace('href="/faq/#data-sent"', 'href="/faq/#missing"')],
+    ['app page title differs from the structured data', 'offline-transcription-app/index.html', (s) => s.replace('<title>', '<title>別の題名')],
+    ['app page banner loses its campaign', 'facts/index.html', (s) => s.replace(/, affiliate-data=[^"]*"/, '"')],
+    ['sitemap drops an app page', 'sitemap.xml', (s) => s.replace('https://texter.work/lecture-transcription-app/<', 'https://texter.work/lecture/<')],
+    ['home page drops the link to an app page', 'index.html', (s) => s.replace('href="/free-transcription-app/"', 'href="/pricing/"')],
+    ['guide index drops the link to an app page', 'guides/index.html', (s) => s.replace('href="/facts/">Texterの基本情報</a></li></ul></aside>', 'href="/faq/">x</a></li></ul></aside>').replaceAll('href="/facts/"', 'href="/faq/"')],
     ['yen price back on the English LP', 'en/index.html', (s) => s.replace('</body>', '<p>¥600</p></body>')],
     ['yen price back in the English FAQ', 'en/faq/index.html', (s) => s.replace('comes in weekly, monthly, and yearly plans.', 'is ¥1,800 per month.')],
     ['generated page edited by hand', 'en/faq/index.html', (s) => s.replace('</footer>', '<p>hand edit</p></footer>')],
