@@ -2,6 +2,7 @@
 const facts = require('../seo/app-facts');
 const { VERIFIED, guides, index, groups } = require('./data');
 for (const g of guides) if (!g.card || !groups.some((gr) => gr.id === g.group)) throw new Error(`guide needs card and group: ${g.slug}`);
+for (const c of index.extraCards) if (!groups.some((gr) => gr.id === c.group) || !require('fs').existsSync(require('path').join(__dirname, '..', '..', c.href, 'index.html'))) throw new Error(`extra card needs an existing group and page: ${c.href}`);
 const pricing = require('./pricing');
 const { research } = require('./research');
 
@@ -313,7 +314,7 @@ function renderIndex() {
 <p class="lead">${esc(index.lead)}</p>
 <aside class="toc" aria-label="取材での活用"><h2>取材・インタビューに使いたい方へ</h2><p><a href="/interview/">文字起こしから引用確認までの使い方</a>を、取材版の操作デモと料金の選び方で紹介しています。</p></aside>
 <aside class="toc" aria-label="動画づくりでの活用"><h2>動画に字幕を付けたい方へ</h2><p><a href="/subtitle/">SRTと字幕付き動画の作り方</a>を、実際の出力と料金の選び方で紹介しています。</p></aside>
-${groups.map((gr) => `<section class="sec" aria-labelledby="${gr.id}-h"><h2 id="${gr.id}-h">${esc(gr.title)}</h2><div class="cards">${[...guides, ...research].filter((g) => g.group === gr.id).map((g) => `<a class="card" href="/${g.base || 'guides'}/${g.slug}/"><strong>${esc(g.h1)}</strong><span>${esc(g.card)}</span></a>`).join('')}</div></section>`).join('\n')}
+${groups.map((gr) => `<section class="sec" aria-labelledby="${gr.id}-h"><h2 id="${gr.id}-h">${esc(gr.title)}</h2><div class="cards">${[...guides, ...research].filter((g) => g.group === gr.id).map((g) => `<a class="card" href="/${g.base || 'guides'}/${g.slug}/"><strong>${esc(g.h1)}</strong><span>${esc(g.card)}</span></a>`).join('')}${index.extraCards.filter((c) => c.group === gr.id).map((c) => `<a class="card" href="${c.href}"><strong>${esc(c.title)}</strong><span>${esc(c.card)}</span></a>`).join('')}</div></section>`).join('\n')}
 <section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">手元の録音を1本、文字にしてみる</h2><p>${CONDITIONS}</p><div class="row"><a class="btn btn-solid" href="${facts.appStore.ja}?pt=${APP_STORE_PT}&amp;ct=guides-index-end&amp;mt=8" target="_blank" rel="noopener noreferrer" data-cta="guides-index-end" data-store="app_store">App Storeで見る</a><a class="btn btn-line" href="${facts.googlePlay}" target="_blank" rel="noopener noreferrer" data-cta="guides-index-end" data-store="google_play">Google Playで見る</a></div></section>`;
   return shell({ title: index.title, description: index.description, url, ld, body, ogType: 'website' });
 }
