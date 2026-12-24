@@ -319,6 +319,9 @@ ${groups.map((gr) => `<section class="sec" aria-labelledby="${gr.id}-h"><h2 id="
   return shell({ title: index.title, description: index.description, url, ld, body, ogType: 'website' });
 }
 
+const pricingStore = (pos, label, cls) => `<a${cls ? ` class="${cls}"` : ''} href="${facts.appStore.ja}?pt=${APP_STORE_PT}&amp;ct=pricing-${pos}&amp;mt=8" target="_blank" rel="noopener noreferrer" data-cta="pricing-${pos}" data-store="app_store">${label}</a>`;
+const PRICING_INTERVIEW = '<aside class="toc" aria-label="取材での活用"><h2>取材に使うなら</h2><p>手元の音声を1本文字にする方法と、話者識別や内容の整理まで使う場合の選び方は、<a href="/interview/#pricing">取材向けの料金案内</a>でも確認できます。</p></aside>';
+
 function renderPricing() {
   const url = `${SITE}/pricing/`;
   const p = pricing.page;
@@ -358,14 +361,14 @@ function renderPricing() {
       crumbLd(url, items),
     ],
   };
-  const sections = pricing.sections.map((s) => `<section class="sec" id="${s.id}" aria-labelledby="${s.id}-h"><h2 id="${s.id}-h">${esc(s.title)}</h2>${s.html}</section>`).join('\n');
+  const sections = pricing.sections.map((s) => `<section class="sec" id="${s.id}" aria-labelledby="${s.id}-h"><h2 id="${s.id}-h">${esc(s.title)}</h2>${s.html.replace('__PLANS_CTA__', () => `<aside class="cta inline" aria-label="アプリで試す"><p>ダウンロードは無料です。手元の録音を、無料枠の範囲で試せます。</p><div class="row">${pricingStore('after-plans', 'iPhoneで無料から始める', 'btn btn-solid')}</div></aside>`)}</section>${s.after === 'interview' ? `\n${PRICING_INTERVIEW}` : ''}`).join('\n');
   const qa = pricing.questions.map((q) => `<article id="${q.id}"><h3>${esc(q.q)}</h3>${q.a}</article>`).join('\n');
   const toc = [{ id: 'answers', title: 'よくある疑問' }, ...pricing.sections].map((s) => `<li><a href="#${s.id}">${esc(s.title)}</a></li>`).join('');
   const body = `${crumbs(items)}
 <h1>${esc(p.h1)}</h1>
 <p class="lead">${esc(p.lead)}</p>
+<p class="try">${pricingStore('top', '無料で試す（App Store）')}</p>
 <p class="meta">確認日 <time datetime="${pricing.CHECKED}">${pricing.CHECKED}</time>（Texter運営）</p>
-<aside class="toc" aria-label="取材での活用"><h2>取材に使うなら</h2><p>手元の音声を1本文字にする方法と、話者識別や内容の整理まで使う場合の選び方は、<a href="/interview/#pricing">取材向けの料金案内</a>でも確認できます。</p></aside>
 <nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">目次</h2><ul>${toc}</ul></nav>
 <section class="sec" id="answers" aria-labelledby="answers-h"><h2 id="answers-h">よくある疑問</h2>${qa}</section>
 ${sections}

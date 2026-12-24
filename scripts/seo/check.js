@@ -41,6 +41,8 @@ function checkLp(file, lang, html, errors) {
   if (!/<meta name="apple-itunes-app" content="app-id=\d+, affiliate-data=pt=\d+&amp;ct=[a-z0-9-]+">/.test(html)) errors.push(`${file}: Smart App Banner without campaign (affiliate-data)`);
   // App Store links carry the campaign (pt/ct) so App Store Connect can split downloads by page.
   for (const m of html.matchAll(/href="(https:\/\/apps\.apple\.com[^"]*)"/g)) if (!/[?]pt=\d+&amp;ct=[a-z0-9-]+&amp;mt=8$/.test(m[1])) errors.push(`${file}: App Store link without campaign (pt/ct): ${m[1]}`);
+  // The campaign names the button. GA4 keeps its own location names: nav = lp-page, menu = lp-sheet, hero = lp-top, pricing = lp-pricing, end = lp-start.
+  if (lang === 'ja') for (const pos of ['nav', 'menu', 'hero', 'pricing', 'end']) if (html.split(`ct=lp-${pos}&amp;`).length !== 2) errors.push(`${file}: expected one App Store button with ct=lp-${pos}`);
   if (!html.includes("'app_store_click'")) errors.push(`${file}: store clicks are not sent to GA4 (app_store_click)`);
   const separateMethod = lang === 'ja' ? '「別の利用枠」のクラウド文字起こし' : 'Cloud transcription with Separate Allowance';
   const separatePlanItem = (html.match(/<li\b[^>]*>[\s\S]*?<\/li>/g) || []).find((item) => item.includes('id="awsHours"')) || '';
@@ -184,6 +186,8 @@ function checkResearch(rel, html, files, errors) {
 }
 
 function checkPricing(html, errors) {
+  // Each store button has its own campaign, so a dropped button or placeholder must fail.
+  for (const ct of ['pricing-top', 'pricing-after-plans', 'pricing-end']) if (html.split(`ct=${ct}&amp;`).length !== 2) errors.push(`pricing/index.html: expected one App Store button with ct=${ct}`);
   const shown = { ...facts.jaPlans, monthly: facts.prices.monthly, yearly: facts.prices.yearly };
   for (const [plan, price] of Object.entries(shown)) {
     if (!html.includes(yen(price))) errors.push(`pricing/index.html: ${plan} price ${yen(price)} not shown`);
@@ -346,7 +350,9 @@ if (process.argv.includes('--self-test')) {
   const firstQ = data.ja.sections[0].items[0].q;
   const mutations = [
     ['LP price changed', 'index.html', (s) => s.replaceAll('¥1,800', '¥2,000')],
-    ['LP App Store link loses its campaign', 'index.html', (s) => s.replace('?pt=489812&amp;ct=lp&amp;mt=8"', '"')],
+    ['LP App Store link loses its campaign', 'index.html', (s) => s.replace('?pt=489812&amp;ct=lp-hero&amp;mt=8"', '"')],
+    ['LP App Store buttons share one campaign', 'index.html', (s) => s.replace('ct=lp-end&amp;', 'ct=lp-hero&amp;')],
+    ['pricing page loses the button after the plan table', 'pricing/index.html', (s) => s.replace(/<aside class="cta inline"[\s\S]*?<\/aside>/, '')],
     ['FAQ App Store link loses its campaign', 'en/faq/index.html', (s) => s.replace('?pt=489812&amp;ct=faq-en&amp;mt=8"', '"')],
     ['Smart App Banner loses its campaign', 'faq/index.html', (s) => s.replace(/, affiliate-data=[^"]*"/, '"')],
     ['LP store click tracking removed', 'index.html', (s) => s.replaceAll("'app_store_click'", "'x'")],
