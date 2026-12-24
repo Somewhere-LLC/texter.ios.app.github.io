@@ -15,7 +15,7 @@ const list = (items) => `<ul>${items.map((i) => `<li>${i}</li>`).join('')}</ul>`
 const steps = (items) => `<ol class="steps">${items.map(([h, p]) => `<li><h3>${h}</h3>${p}</li>`).join('')}</ol>`;
 const dl = (rows) => `<dl class="facts">${rows.map(([t, d]) => `<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl>`;
 // App Store reviews already shown on the home page, word for word; check.js compares the two.
-const quote = (body, name) => `<blockquote class="voice"><p>${body}</p><cite>${name}</cite></blockquote>`;
+const quote = (body, about) => `<blockquote class="voice"><p>${body}</p><cite>${about}</cite></blockquote>`;
 // Shown near the top of a page, so the pictures load right away.
 const shot = (src, alt, cap) => `<figure class="shot"><a href="${src}"><img src="${src}" alt="${alt}" width="600" height="1304" decoding="async"></a><figcaption>${cap}</figcaption></figure>`;
 
@@ -454,10 +454,10 @@ const factsPage = {
         '<a href="/guides/multi-speaker-meeting-minutes/#public-meeting">5人の公開会議での話者識別</a>。発言の重なりが少ない録画1件で、5人が5つのラベルに分かれました（2026年11月）',
       ])}` },
     { id: 'voices', title: 'App Storeのレビューから', html: `
-      <p>App Storeに寄せられたレビューを、原文のまま載せています。</p>
-      ${quote('ライターです。ここまで性能が良いとは期待以上でした！これまで全て手打ちしていたときに比べて随分助かります。早速一年で契約しました。', 'ともころう 様')}
-      ${quote('補聴器をつけても聞き取る事が難しい母に画面を見せて理解してもらえるので、とても助かっております。', 'ののはるちゃん 様')}
-      ${quote('OCRが他のスキャナーアプリなどと比較しても速くて正確です。ほぼ100%の精度で読み取ってくれます。', 'yuta-mom 様')}` },
+      <p>App Storeの星5つのレビューから3件を選び、原文のまま載せています。すべてのレビューは、App Storeの製品ページで読めます。</p>
+      ${quote('ライターです。ここまで性能が良いとは期待以上でした！これまで全て手打ちしていたときに比べて随分助かります。早速一年で契約しました。', 'ライターの方')}
+      ${quote('補聴器をつけても聞き取る事が難しい母に画面を見せて理解してもらえるので、とても助かっております。', 'ご家族との会話・聴覚サポート')}
+      ${quote('OCRが他のスキャナーアプリなどと比較しても速くて正確です。ほぼ100%の精度で読み取ってくれます。', '画像の文字起こし')}` },
     { id: 'links', title: '公式のリンク', html: `
       ${list([
         `App Store（iPhone・iPad・Apple Watch・Mac）は、<a href="__STORE_LINK__" target="_blank" rel="noopener noreferrer" data-cta="app-facts-links" data-store="app_store">Texterのページ</a>`,
