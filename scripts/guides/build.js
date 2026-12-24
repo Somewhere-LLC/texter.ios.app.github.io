@@ -271,8 +271,8 @@ function renderGuide(g0, lang = 'ja') {
   const sections = g.sections.map((s) => `<section class="sec" id="${s.id}" aria-labelledby="${s.id}-h"><h2 id="${s.id}-h">${esc(s.title)}</h2>${sectionBody(s, player)}</section>${s.cta ? inlineCta(g, s.cta, L) : ''}`).join('\n');
   const body = `${crumbs(items, L)}
 <h1>${esc(g.h1)}</h1>
-<p class="lead">${g.lead}</p>
-${topLink(g, L)}
+<p class="lead">${g.lead}</p>${g.topProof ? `\n<p>${g.topProof}</p>` : ''}
+${topLink(g, L)}${g.topNote ? `\n<p class="note">${esc(g.topNote)}</p>` : ''}
 <p class="meta">${esc(g.metaLabel || L.metaLabel)} <time datetime="${g.metaDate || verified}">${g.metaDate || verified}</time></p>
 <nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">${L.tocLabel}</h2><ul>${g.sections.map((s) => `<li><a href="#${s.id}">${esc(s.title)}</a></li>`).join('')}</ul></nav>
 ${sections}${g.slug === 'iphone-search-past-recordings' ? '\n<aside class="toc" aria-label="取材での活用"><h2>取材音声を、次の原稿に生かす</h2><p>取材の文字起こしから過去の発言の確認まで。<a href="/interview/">取材向けの使い方・操作デモ・料金</a>をご覧ください。</p></aside>' : ''}${['video-subtitles', 'iphone-subtitled-video'].includes(g.slug) ? '\n<aside class="toc" aria-label="動画づくりでの活用"><h2>動画に字幕を付けたい方へ</h2><p>SRTと字幕付き動画の使い分け、実際の出力、料金の選び方は、<a href="/subtitle/">動画の字幕づくりのページ</a>にまとめています。</p></aside>' : ''}
