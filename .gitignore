@@ -21,3 +21,6 @@ Thumbs.db
 
 # Dependencies
 node_modules/
+
+# Build output (the site is published from the repository root)
+/dist/

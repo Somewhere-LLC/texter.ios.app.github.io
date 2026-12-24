@@ -1,6 +1,0 @@
-# robots.txt for texter.work
-User-agent: *
-Allow: /
-
-# Sitemap
-Sitemap: https://texter.work/sitemap.xml
