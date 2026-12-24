@@ -102,7 +102,7 @@ const ja = {
 };
 
 const en = {
-  updated: '2026-12-01',
+  updated: '2026-12-24',
   path: '/en/faq/',
   home: '/en/',
   htmlLang: 'en',
@@ -172,7 +172,7 @@ const en = {
         { id: 'action-items', q: 'Can Texter pull out action items from a meeting?',
           a: '<p>Yes. AI finds the to-dos in the transcript, along with who owns each one and when it is due. Each task can become a reminder in one tap, and Texter notifies you at the time you set.</p>' },
         { id: 'ask-notes', q: 'Can I ask questions about my past recordings?',
-          a: '<p>Yes. With AI chat, ask your notes things like “What deadline did we agree on?” The free plan allows 3 questions a day, and Premium has no daily limit.</p>' },
+          a: '<p>Yes. With AI chat, ask your notes things like “What deadline did we agree on?” The free plan allows 3 questions a day, and Premium removes that limit.</p>' },
         { id: 'export', q: 'Which export formats are available?',
           a: '<ul><li>Notes: text, PDF, SRT subtitle file, video with captions</li><li>Summaries: Markdown, text, HTML, PDF</li></ul><p>You can also post transcripts to Slack by setting up a Slack webhook.</p>' },
         { id: 'ai-tools', q: 'Can ChatGPT or Claude read my Texter notes?',
