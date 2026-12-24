@@ -216,6 +216,7 @@ const QR_STYLE = `<style>
 </style>
 `;
 const topQr = (g) => `\n<figure class="qr"><img src="${g.topQr.src}" alt="${esc(g.topQr.alt)}" width="135" height="135" loading="lazy" decoding="async"><figcaption>${esc(g.topQr.text)}</figcaption></figure>`;
+
 function renderGuide(g0, lang = 'ja') {
   const L = LANG[lang];
   const g = lang === 'en' ? { ...g0, ...g0.en } : g0;
