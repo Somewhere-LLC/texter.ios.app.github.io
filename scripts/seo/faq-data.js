@@ -5,7 +5,7 @@
 const howto = require('./faq-howto-data');
 const { arrange } = require('./faq-structure');
 const ja = {
-  updated: '2026-12-24',
+  updated: '2026-12-25',
   path: '/faq/',
   home: '/',
   htmlLang: 'ja',
@@ -15,7 +15,7 @@ const ja = {
   title: 'よくある質問 | Texter - AI文字起こし・議事録アプリ',
   description: 'Texterの対応端末・料金・対応言語・話者識別・Apple Watch録音・ファイル取り込み・データの扱いなど、よくある質問への回答をまとめています。',
   h1: 'よくある質問',
-  intro: 'Texter（AI文字起こし・議事録アプリ）について、よくいただく質問への回答です。機能の説明に続けて、画面ごとの操作手順も載せています。手順はiPhone版のものです。',
+  intro: 'Texter（AI文字起こし・議事録アプリ）について、よくいただく質問への回答です。機能の説明に続けて、画面ごとの操作手順も載せています。手順はiPhone版のものです。探している答えが見つからないときは、<a href="https://chatgpt.com/b/texter" target="_blank" rel="noopener noreferrer">ChatGPTの中のTexterのAI案内係</a>にも質問できます。',
   updatedLabel: '最終更新',
   tocTitle: '目次',
   backToToc: '目次へ戻る',
