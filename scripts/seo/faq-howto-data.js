@@ -95,7 +95,7 @@ const ja = [
       { id: 'delete-note', q: 'アプリを削除するとノートはどうなりますか？',
         a: '<p>アプリを削除すると、端末内のノートも消えます。必要なノートは、先に書き出してください。</p>' },
       { id: 'contact', q: '問い合わせはどこからできますか？',
-        a: '<p>「設定」→「ヘルプとサポート」→「お問い合わせ」から送信してください。機能名、再現手順、端末とOSのバージョンを添えると、確認が早くなります。メールは<a href="mailto:support@texter.work">support@texter.work</a>です。</p>' },
+        a: '<p>「設定」→「ヘルプとサポート」→「お問い合わせ」から送信してください。機能名、再現手順、端末とOSのバージョンを添えると、確認が早くなります。メールは<a href="mailto:support@texter.work">support@texter.work</a>です。</p><p>料金や使い方をすぐに知りたいときは、<a href="https://chatgpt.com/b/texter" target="_blank" rel="noopener noreferrer">ChatGPTの中のTexterのAI案内係</a>にも質問できます。ChatGPTへのサインインを求められることがあります。答えるのはAIなので、間違うこともあります。録音の内容や個人情報は入力せず、契約や不具合の相談は上の方法で送ってください。</p>' },
     ],
   },
 ];
