@@ -5,7 +5,7 @@
 const howto = require('./faq-howto-data');
 const { arrange } = require('./faq-structure');
 const ja = {
-  updated: '2026-12-25',
+  updated: '2026-12-28',
   path: '/faq/',
   home: '/',
   htmlLang: 'ja',
