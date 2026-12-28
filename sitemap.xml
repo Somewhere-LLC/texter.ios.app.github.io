@@ -36,7 +36,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://texter.work/en/faq/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://texter.work/faq/"/>
   </url>
-  <url><loc>https://texter.work/pricing/</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://texter.work/pricing/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://texter.work/hearing-support/</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://texter.work/free-transcription-app/</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://texter.work/meeting-minutes-app/</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -57,7 +57,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://texter.work/en/interview/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://texter.work/interview/"/>
   </url>
-  <url><loc>https://texter.work/guides/</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://texter.work/guides/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://texter.work/guides/interview-topic-map/</loc><lastmod>2026-11-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://texter.work/guides/podcast-transcription-show-notes/</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://texter.work/guides/lecture-recording-review-notes/</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -66,7 +66,8 @@
   <url><loc>https://texter.work/guides/ai-minutes/</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://texter.work/guides/iphone-meeting-action-items-reminder/</loc><lastmod>2026-11-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://texter.work/guides/multi-speaker-meeting-minutes/</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://texter.work/guides/iphone-side-button-recording/</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://texter.work/guides/iphone-side-button-recording/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://texter.work/guides/iphone-voice-input-shortcuts/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://texter.work/guides/apple-watch-recording-transcription/</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://texter.work/guides/iphone-pip-transcription/</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://texter.work/guides/iphone-subtitled-video/</loc><lastmod>2026-11-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -85,7 +86,7 @@
   <url><loc>https://texter.work/en/privacy-policy/</loc><lastmod>2026-12-28</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://texter.work/en/terms-of-service/</loc><lastmod>2026-09-28</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url>
-    <loc>https://texter.work/guides/ai-tools-mcp/</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
+    <loc>https://texter.work/guides/ai-tools-mcp/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ja" href="https://texter.work/guides/ai-tools-mcp/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://texter.work/en/guides/ai-tools-mcp/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://texter.work/guides/ai-tools-mcp/"/>

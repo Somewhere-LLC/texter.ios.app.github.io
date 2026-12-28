@@ -298,7 +298,8 @@ const sideButton = {
         <li><strong>サイドボタンの一覧にTexterが出ない</strong>。利用条件を確かめ、Texterを開いて初期設定とマイク・音声認識の許可を済ませます。そのあと、<a href="#steps">設定画面の例</a>と見比べてください。</li>
         <li><strong>長押ししてもSiriが開く</strong>。「設定」→「サイドボタン」を開き、Texterにチェックが付いているか確かめます。選び直したら、iPhoneのロックを解除した状態で長押しします。</li>
       </ul>
-      <p>サイドボタンを使えないときは、<a href="/faq/#quick-start">ロック画面のウィジェットやコントロールセンターから録音する方法</a>をご覧ください。</p>` },
+      <p>サイドボタンを使えないときは、<a href="/faq/#quick-start">ロック画面のウィジェットやコントロールセンターから録音する方法</a>をご覧ください。</p>
+      <p>録音ではなく、短く話した言葉を文字にしてほかのアプリに貼りたいときは、<a href="/guides/iphone-voice-input-shortcuts/">Siri・アクションボタンで音声入力し、ChatGPTに貼り付ける方法</a>をご覧ください。</p>` },
     { id: 'result', title: '実際の結果', html: `
       <p>打ち合わせの音声をMacのスピーカーで約22秒再生し、iPhoneで録音しました。録音を止めた後の文字起こしは次のとおりです。</p>
       <pre class="code"><code>それでは、11月の新商品キャンペーンの打ち合わせを始めます。
@@ -1613,7 +1614,8 @@ const aiToolsMcp = {
 <dt>答え</dt><dd>該当のノートを見つけ、本文を引用して答えました。</dd>
 <dt>頼んだこと</dt><dd>骨やホルモンについて何と話しているか、本文を確かめて（Claude）</dd>
 <dt>答え</dt><dd>本文の該当する2行を引用しました。文字起こしの誤りの可能性も指摘しました。</dd>
-</dl>` },
+</dl>
+<p>ChatGPTへの指示を声で作りたいときは、<a href="/guides/iphone-voice-input-shortcuts/">Siri・アクションボタンで音声入力し、ChatGPTに貼り付ける方法</a>をご覧ください。話した言葉を文字にしてコピーし、入力欄に貼れます（Premium・iOS 26.4以降）。</p>` },
     { id: 'uses', title: 'こんなことに使えます', html: `
 <p>AIツールは、読めるようにしたノートの題、本文、要約から語で探し、録音した日でも絞り込めます。</p>
 <h3>会議のあとに整理する</h3>
@@ -2317,6 +2319,94 @@ const chatgptMeetings = {
   ctaBody: '会議を録音すると文字になり、要約もできるiPhoneのアプリです。ためた記録は、ChatGPTから読んで振り返れます。',
 };
 
+const voiceShortcut = {
+  slug: 'iphone-voice-input-shortcuts',
+  modified: '2026-12-28',
+  group: 'ai',
+  card: 'Siriやアクションボタンで短く話し、文字にした結果をChatGPTなどに貼る方法です（Premium・iOS 26.4以降）。',
+  published: '2026-12-28',
+  iosOnly: true,
+  verified: '2026-12-28',
+  metaLabel: '更新日',
+  metaDate: '2026-12-28',
+  image: '/img/ogp.png',
+  title: 'iPhoneのSiri・アクションボタンで音声入力し、ChatGPTに貼り付ける方法｜Texter',
+  description: 'Texterの音声入力ショートカットで、短く話した言葉を文字にしてコピーしたり、自分のショートカットに渡したりする手順です。Siri・アクションボタンからの使い方、ChatGPTへの貼り付け、利用条件を説明します。',
+  crumb: 'Siri・アクションボタンで音声入力する方法',
+  h1: 'iPhoneのSiri・アクションボタンで音声入力し、ChatGPTに貼り付ける方法',
+  lead: 'Siriに「Texterで音声入力」と話しかけるか、割り当てたアクションボタンを長押しすると、Texterが開いて録音が始まります。短く話すと、その言葉が文字になってコピーされます。あとはChatGPTの入力欄に貼るだけです。iOS 26.4以降のPremiumの機能で、無料版では使えません（<a href="#conditions">使える条件</a>）。',
+  store: 'guide-voice-input-shortcuts',
+  topLabel: 'Texterを入手（App Store）',
+  conditions: '音声入力ショートカットを使うには、iOS 26.4以降のiPhone、Texter 2.11.89以降、Premiumが必要になります。自分でApp Storeで購入した自動更新のプランが有効なときに使えます。ファミリー共有で受け取ったプラン、紹介特典だけの期間、支払いの猶予期間中は対象外です。Texterは無料で入手できますが、無料版ではこの機能を使えません。枠は<a href="/pricing/">料金と利用条件</a>で確認できます。',
+  sections: [
+    { id: 'summary', title: '結論', html: `
+      <p>使い方は2つあります。すぐに使うなら、Texterの「音声入力」です。Siriやアクションボタンから始めると、話した言葉が文字になってクリップボードにコピーされます。ChatGPTに指示を出すときは、コピーされた文を入力欄に貼ってください。</p>
+      <p>自分のショートカットで使うなら、Texterの「音声入力してテキストを取得」を追加します。文字にした結果は、クリップボードには入らず、次のアクションに渡ります。</p>
+      <table class="compare"><thead><tr><th scope="col">使い方</th><th scope="col">始め方</th><th scope="col">結果の行き先</th></tr></thead><tbody>
+        <tr><th scope="row">音声入力</th><td>Siri、アクションボタン</td><td>クリップボードにコピー</td></tr>
+        <tr><th scope="row">音声入力してテキストを取得</th><td>自分で作ったショートカット</td><td>次のアクションに渡す</td></tr>
+      </tbody></table>
+      <p>どちらも、実行するとTexterが開いて録音が始まります。話し終えたら「停止して送信」を押してください。時間になると自動で送ります。話せる時間は短く、画面に残りの時間が出ます。</p>` },
+    { id: 'steps', cta: 'after-steps', title: '話してChatGPTに貼るまでの手順', html: `
+      <ol class="steps">
+        <li><h3>Texterで準備する</h3><p>Texterを2.11.89以降に更新します。Texterを開いて初期設定を終え、Premiumを購入したアカウントでサインインします。マイクの使用も許可してください。使い方の案内は、Texterの「設定」→「音声入力と文字起こし」→「他のアプリでも使う」→「ショートカットで音声入力」にあります。</p></li>
+        <li><h3>「Texterで音声入力」と話しかける</h3><p>Siriに「Texterで音声入力」と話しかけます。Texterは「テキスター」と読みます。設定は要りません。アクションボタンから始める方法は、<a href="#action-button">次の節</a>にあります。</p></li>
+        <li><h3>短く話して「停止して送信」を押す</h3><p>Texterが開き、「今お話しください」と出たら話します。たとえば「明日の会議の議題を3つ考えて」のような短い指示です。話し終えたら「停止して送信」を押します。押さなくても、時間になると自動で送ります。「コピーしました」と出るまで、Texterの画面のままにしてください。途中でほかのアプリへ移ると取り消されます。</p></li>
+        <li><h3>「コピーしました」を確かめて貼る</h3><p>文字にした結果がコピーされ、「コピーしました」と出ます。ChatGPTを開き、入力欄を長押しして「ペースト」を選んでください。送るかどうかは、貼った文を見てから決められます。</p></li>
+      </ol>
+      <p class="note">音声入力ショートカットは、iOS 26.4以降のiPhoneで使えるPremiumの機能で、無料版では使えません。対象のプランは<a href="#conditions">使える条件</a>をご覧ください。</p>` },
+    { id: 'action-button', title: 'アクションボタンから始める', html: `
+      <p>アクションボタンのある機種では、「設定」アプリの「アクションボタン」で「ショートカット」を選び、Texterの「音声入力」を選びます。以後は、アクションボタンを長押しすると音声入力が始まります。アクションボタンは本体の左側にあるボタンです。<a href="/guides/iphone-side-button-recording/">右側のサイドボタンで録音を始める設定</a>とは別のものです。</p>` },
+    { id: 'own-shortcut', title: '自分のショートカットに組み込む', html: `
+      <ol class="steps">
+        <li><h3>新しいショートカットを作る</h3><p>「ショートカット」アプリで新しいショートカットを作り、アクションの検索でTexterの「音声入力してテキストを取得」を追加します。一覧には「音声入力してコピー」も出ますが、こちらは結果をコピーしたうえで次のアクションにも渡す、別のアクションです。</p></li>
+        <li><h3>次のアクションを足す</h3><p>試すときは「結果を表示」を足すと、文字にした結果を画面で確かめられます。メモに追記するなど、文字を受け取るアクションにつなげられます。</p></li>
+        <li><h3>実行して話す</h3><p>ショートカットを実行すると、Texterが開いて録音が始まります。「停止して送信」を押すと、結果が次のアクションに渡ります。キャンセルしたときは、次のアクションに結果を渡しません。</p></li>
+      </ol>` },
+    { id: 'conditions', title: '使える条件', html: `
+      <ul>
+        <li>iOS 26.4以降のiPhoneと、Texter 2.11.89以降で使えるPremiumの機能です。自分でApp Storeで購入した自動更新のプランが有効なときに使えます。ファミリー共有で受け取ったプラン、紹介特典だけの期間、支払いの猶予期間中は対象外です。購入したアカウントでTexterにサインインしている必要があります</li>
+        <li>短い発話向けです。話せる時間は画面の残り時間に従い、時間になると自動で送ります。長い文章や会議には、Texterの録音を使ってください</li>
+        <li>録音した時間は、Premiumのリアルタイム文字起こしの枠から使います。追加で購入した時間は、ショートカットでは使えません。枠は<a href="/pricing/">料金と利用条件</a>で確認できます</li>
+        <li>直近24時間で使えるのは60回までです。プランの期間ごとの回数にも上限があり、週額プランは週ごと、そのほかは月ごとに戻ります。続けて何回も使うと、「少し時間をおいて」と出ることがあります</li>
+        <li>通信が必要です。停止するか時間になると、音声と登録した単語をクラウドの音声認識に送ります。AIで文を整えるときは、文字と登録した単語を送ります。送ったデータは取り消せません。結果はTexterのノートには保存しません</li>
+        <li>Texterに登録した単語に対応します。AIで句読点などを整えることがあります。整えられなかったときや短い文のときは、整える前の文のままです</li>
+      </ul>` },
+    { id: 'compare', title: 'ほかの入力方法との違い', html: `
+      <table class="compare"><thead><tr><th scope="col">方法</th><th scope="col">向いていること</th></tr></thead><tbody>
+        <tr><th scope="row">Texterの音声入力ショートカット</th><td>Siriやボタンから始めて、短い指示やメモを声で作ってコピーする。自分のショートカットに渡す</td></tr>
+        <tr><th scope="row">iPhoneのキーボードの音声入力</th><td>開いている入力欄に、そのまま話して入力する</td></tr>
+        <tr><th scope="row">Texterの音声入力キーボード</th><td>ほかのアプリの入力欄で、キーボードから話して入力する</td></tr>
+        <tr><th scope="row">Texterの録音</th><td>会議や講義のような長い音声を録って、文字起こしと要約まで行う</td></tr>
+        <tr><th scope="row"><a href="/guides/chatgpt-audio-transcription/">ChatGPTで音声ファイルを文字起こしする</a></th><td>すでに録音したファイルを文字にして、ChatGPTで使う</td></tr>
+        <tr><th scope="row"><a href="/guides/ai-tools-mcp/">Texter MCP（ChatGPTなどからノートを読む）</a></th><td>Texterに保存したノートを、ChatGPTから検索して読む</td></tr>
+      </tbody></table>
+      <p>音声入力ショートカットは、ChatGPTに直接送る機能ではありません。結果はコピーされるか、ショートカットの次のアクションに渡るだけです。速さや正確さをほかの方法と比べた試験は、まだしていません。</p>` },
+    { id: 'faq', title: 'よくある質問', html: `
+      <dl class="facts">
+        <dt>アクションボタンのないiPhoneでも使えますか</dt><dd>使えます。Siriに「Texterで音声入力」と話しかけるか、自分のショートカットから実行してください。iOS 26.4以降とPremiumが必要です。</dd>
+        <dt>無料版で使えますか</dt><dd>使えません。Premiumの機能で、対象のプランは<a href="#conditions">使える条件</a>のとおりです。対象外の場合は、録音の前に案内が出ます。</dd>
+        <dt>「音声入力」と「音声入力してテキストを取得」の違いは何ですか</dt><dd>「音声入力」は結果をクリップボードにコピーします。「音声入力してテキストを取得」は、結果を次のアクションに渡すだけで、コピーはしません。</dd>
+        <dt>いつものTexterの録音と何が違いますか</dt><dd>音声入力ショートカットは、短く話した言葉を文字にして返すだけで、ノートには保存しません。会議や講義を長く録って文字起こしするときは、Texterの録音を使ってください。</dd>
+        <dt>ChatGPTに自動で送れますか</dt><dd>Texterの音声入力の機能には、ChatGPTへ自動で送る機能はありません。コピーされた文を、ChatGPTの入力欄に自分で貼ります。</dd>
+        <dt>ほかの自動化に使えますか</dt><dd>「音声入力してテキストを取得」を自分のショートカットに追加すると、文字にした結果を次のアクションに渡せます。</dd>
+        <dt>うまくいかないときは</dt><dd>Siriが反応しないときや、設定に項目が無いときは、Texterを2.11.89以降に更新してください。案内が出たら、それに沿って進めます。サインイン、マイクの許可、初期設定、枠の残りを確かめます。Premiumなのに使えないときは、使い方の案内の画面に「購入を復元」が出ていれば、試してください。別のTexterアカウントで購入した場合は、そのアカウントでサインインし直します。録音中や文字に変換している間に、ほかのアプリへ移ると取り消されます。「時間切れです」と出たときは、もう一度実行してください。</dd>
+        <dt>iPadやAndroidでも使えますか</dt><dd>このガイドはiPhoneの手順です。iPadとAndroidでの動作は確かめていません。</dd>
+      </dl>` },
+    { id: 'method', title: '確かめた条件', html: `
+      <ul>
+        <li>2026年12月に、iPhone 12 Proで「音声入力」を試しました。使ったのは、公開前の確認用のTexterです</li>
+        <li>iOS 26.6.1で「停止して送信」を押さずに6回試し、6回とも時間になると自動で送られ、「コピーしました」まで進みました。そのうち3回は、Texterを終了した状態から始めています</li>
+        <li>Premiumの確認が入った後の版でも、終了した状態から3回試し、3回ともコピーできました</li>
+        <li>画面の文言と使える条件は、バージョン2.11.89のコードで確かめました。画面を操作した確認ではありません</li>
+        <li>Siriとアクションボタンからの開始、「音声入力してテキストを取得」、App Storeで配信中の版での通しの動作は、まだ試していません。手順はアプリの案内をもとに書いています</li>
+      </ul>` },
+  ],
+  ctaTitle: 'Texterで試す',
+  ctaLabel: 'Texterを入手',
+  ctaBody: '声で作った短い指示を文字にしてコピーし、ChatGPTに貼れます。長い会議や講義の録音と文字起こしにも対応したアプリです。',
+};
+
 const groups = [
   { id: 'meeting', title: '会議を議事録にする' },
   { id: 'interview', title: '取材・研究・講義・対談を整理する' },
@@ -2337,4 +2427,4 @@ const index = {
   ],
 };
 
-module.exports = { VERIFIED, guides: [interviewWriting, researchInterview, interviewTopics, lectureNotes, talkShowNotes, aiMinutes, meetingTasks, multiSpeakerMinutes, voiceMemosVsTexter, sideButton, watchGuide, pipGuide, searchNotes, chatgptAudio, aiToolsMcp, chatgptMeetings, offlineTranscription, subtitledVideo, videoSubtitles], index, groups };
+module.exports = { VERIFIED, guides: [interviewWriting, researchInterview, interviewTopics, lectureNotes, talkShowNotes, aiMinutes, meetingTasks, multiSpeakerMinutes, voiceMemosVsTexter, sideButton, watchGuide, pipGuide, searchNotes, chatgptAudio, aiToolsMcp, chatgptMeetings, voiceShortcut, offlineTranscription, subtitledVideo, videoSubtitles], index, groups };
