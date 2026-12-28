@@ -60,7 +60,7 @@ const sections = [
 </tbody></table></div>` },
   { id: 'plans', title: 'プランの比較', html: `${plansTable}
 <p class="note" id="sync-conditions">クラウド同期とTexter MCPは、iPhone版で、AppleかGoogleのアカウントでサインインし、自分で購入した自動更新のプランが有効なときに使えます（無料トライアル中を含みます）。ファミリー共有で受け取ったプランと、紹介特典だけの期間は対象外です。文字起こしチケットだけでも使えません。このほか、一部のPremiumでは、現在使えない場合があります。使えるかどうかは、アプリの「設定」の「アカウント」で確かめてください。Texter MCPで読めるのは、自分で選んで読めるようにしたノートです。録音などの原本は、同期もAIツールへの送信もしません。表のクラウド同期とTexter MCPの行は、2026-11-13に、iPhone版2.11.74で確認しました。</p>
-<p class="note">Siriやアクションボタンから使う<a href="/guides/iphone-voice-input-shortcuts/">音声入力ショートカット</a>は、iOS 26.4以降のPremiumの機能で、リアルタイム文字起こしの枠から使い、追加チャージで購入した時間は使えません。自分でApp Storeで購入した自動更新のプランが有効なときに使えます。ファミリー共有で受け取ったプラン、紹介特典だけの期間、支払いの猶予期間中は対象外です。</p>` },
+<p class="note">Siriやアクションボタンから使う<a href="/guides/iphone-voice-input-shortcuts/">音声入力ショートカット</a>は、iOS 26.4以降のPremiumの機能で、リアルタイム文字起こしの枠から使い、追加チャージで購入した時間は使えません。自分でApp Storeで購入した自動更新のプランが有効なときに使えます。ファミリー共有で受け取ったプラン、紹介特典だけの期間、支払いの猶予期間中は対象外です。Texter 2.11.89以降が必要です（2026-12-28に、iPhone版2.11.89で確認）。</p>` },
   { id: 'counting', title: '時間の数え方', html: `<div class="scroll"><table class="compare"><thead><tr><th scope="col">機能</th><th scope="col">数えるもの</th><th scope="col">枠が戻る時期</th></tr></thead><tbody>
 <tr><th scope="row">クラウドで文字起こし（無料）</th><td>サーバーの処理時間</td><td>累積するので、月ごとには戻りません</td></tr>
 <tr><th scope="row">クラウドで文字起こし（チケット）</th><td>音声の長さ（秒単位で切り上げ）</td><td>残りは失効しません</td></tr>
