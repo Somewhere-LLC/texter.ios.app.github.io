@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HDB32BHHL8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HDB32BHHL8', { 'cookie_flags': 'SameSite=None;Secure' });
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>AIで文字起こしの誤変換は直せる？修正した320か所を人が聞いて確かめた実測</title>
+<meta name="description" content="文字起こしの誤変換をAIに直させ、修正した320か所を人が元の音声で確かめました。正しい修正は304か所（95.0%）、意味が変わる誤りは8か所です。一方、文章全体の間違いは約3%しか減りませんでした。直せる間違いと直せない間違い、使うときの注意をまとめます。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://texter.work/research/ai-transcription-correction-accuracy/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://texter.work/research/ai-transcription-correction-accuracy/">
+<meta property="og:title" content="AIで文字起こしの誤変換は直せる？修正した320か所を人が聞いて確かめた実測">
+<meta property="og:description" content="文字起こしの誤変換をAIに直させ、修正した320か所を人が元の音声で確かめました。正しい修正は304か所（95.0%）、意味が変わる誤りは8か所です。一方、文章全体の間違いは約3%しか減りませんでした。直せる間違いと直せない間違い、使うときの注意をまとめます。">
+<meta property="og:site_name" content="Texter">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://texter.work/img/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AIで文字起こしの誤変換は直せる？修正した320か所を人が聞いて確かめた実測">
+<meta name="twitter:description" content="文字起こしの誤変換をAIに直させ、修正した320か所を人が元の音声で確かめました。正しい修正は304か所（95.0%）、意味が変わる誤りは8か所です。一方、文章全体の間違いは約3%しか減りませんでした。直せる間違いと直せない間違い、使うときの注意をまとめます。">
+<meta name="twitter:image" content="https://texter.work/img/ogp.png">
+<meta name="apple-itunes-app" content="app-id=1482592304">
+<link rel="icon" href="/assets/favicon/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png?v=2">
+<link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png?v=2">
+<meta name="theme-color" content="#EDF4FF">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://texter.work/research/ai-transcription-correction-accuracy/#article",
+      "headline": "AIで文字起こしの誤変換は直せる？320か所を人が確かめた実測",
+      "description": "文字起こしの誤変換をAIに直させ、修正した320か所を人が元の音声で確かめました。正しい修正は304か所（95.0%）、意味が変わる誤りは8か所です。一方、文章全体の間違いは約3%しか減りませんでした。直せる間違いと直せない間違い、使うときの注意をまとめます。",
+      "url": "https://texter.work/research/ai-transcription-correction-accuracy/",
+      "inLanguage": "ja",
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "image": "https://texter.work/img/ogp.png",
+      "isPartOf": {
+        "@id": "https://texter.work/#website"
+      },
+      "about": {
+        "@id": "https://texter.work/#app"
+      },
+      "publisher": {
+        "@id": "https://texter.work/#organization"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://texter.work/research/ai-transcription-correction-accuracy/#dataset",
+      "name": "文字起こしの誤変換をAIに修正させたときの、録音ごとの正誤の件数",
+      "description": "日本語の録音32本の文字起こしをAIに修正させ、修正した320か所を人が音声で確かめた件数です。公開動画28本は、字幕と比べた修正前後の違いの字数も載せています。",
+      "url": "https://texter.work/research/ai-transcription-correction-accuracy/",
+      "inLanguage": "ja",
+      "temporalCoverage": "2026-12",
+      "creator": {
+        "@id": "https://texter.work/#organization"
+      },
+      "isPartOf": {
+        "@id": "https://texter.work/#website"
+      },
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "text/csv",
+          "contentUrl": "https://texter.work/research/ai-transcription-correction-accuracy/results.csv"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://texter.work/research/ai-transcription-correction-accuracy/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Texter",
+          "item": "https://texter.work/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "AIによる誤変換の修正の実測",
+          "item": "https://texter.work/research/ai-transcription-correction-accuracy/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{--accent:#6482FA;--deep:#5460D6;--navy:#17255A;--text:#444444;--sub:#5F6170;--line:rgba(23,37,90,.12);--card:#FFFFFF;--grad-a:#EDF4FF;--grad-b:#D6E4FC;
+  --f-jp:-apple-system,BlinkMacSystemFont,"SF Pro JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;--f-mono:ui-monospace,Menlo,monospace;color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:80px}
+body{margin:0;color:var(--text);font-family:var(--f-jp);font-size:16px;line-height:1.85;-webkit-font-smoothing:antialiased;background:linear-gradient(180deg,var(--grad-a) 0%,var(--grad-b) 100%) fixed,var(--grad-b)}
+a{color:var(--deep)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.skip{position:fixed;left:12px;top:-60px;z-index:100;background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:600}
+.skip:focus{top:12px}
+.wrap{max-width:760px;margin-inline:auto;padding-inline:20px}
+.nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.85);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:18px;color:var(--navy)}
+.brand img{width:28px;height:28px;border-radius:7px}
+.nav ul{display:flex;gap:4px;margin:0;padding:0;list-style:none}
+.nav ul a{display:block;padding:8px 10px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:500;color:var(--text);white-space:nowrap}
+.crumbs{margin:28px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--sub)}
+.crumbs li+li::before{content:"/";margin-right:6px}
+.crumbs a{color:var(--sub)}
+h1{margin:12px 0 0;color:var(--navy);font-size:clamp(2rem,5vw,2.6rem);line-height:1.25;font-weight:900}
+.lead{margin:16px 0 0}
+.try{margin:16px 0 0}
+.try a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;background:var(--navy);color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.meta{margin:10px 0 0;font-size:13px;color:var(--sub)}
+.toc{margin:28px 0 0;padding:18px 20px;background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:14px}
+.toc h2{margin:0;font-size:13px;color:var(--sub);font-weight:600}
+.toc ul{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px}
+.toc a{font-size:15px;font-weight:500}
+.sec{margin-top:48px}
+.sec>h2{margin:0;padding-top:12px;border-top:1.5px solid var(--navy);color:var(--navy);font-size:clamp(1.3rem,3vw,1.6rem);line-height:1.4}
+.sec h3{margin:24px 0 0;color:var(--navy);font-size:17px;line-height:1.6}
+.sec p,.sec ul,.sec ol{margin:12px 0 0}
+.sec ul,.sec ol{padding-left:1.3em}
+.compare{width:100%;margin-top:16px;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;font-size:15px}
+.compare th,.compare td{padding:12px 14px;border:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.65}
+.compare thead th{background:#F2F5FD;color:var(--navy)}
+.compare caption{padding:8px 0;text-align:left;font-size:14px;color:var(--sub)}
+.scroll{overflow-x:auto;margin-top:12px}
+.scroll .compare{margin-top:0}
+.plans{min-width:680px}
+.plans tbody th{min-width:128px}
+.plans th:first-child{position:sticky;left:0;background:#fff;z-index:1}
+.plans thead th:first-child{background:#F2F5FD}
+.sec article{margin-top:18px;padding:18px 20px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.sec article h3{margin:0}
+.doc{margin-top:12px;padding:18px 20px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.doc p:first-child{margin-top:0}
+.steps{list-style:none;padding:0!important;counter-reset:s}
+.steps>li{counter-increment:s;margin-top:32px;padding:20px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.steps>li>h3{margin:0}
+.steps>li>h3::before{content:counter(s) ". "}
+.shot{display:inline-block;width:min(46%,260px);margin:16px 10px 0 0;vertical-align:top}
+.shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:14px}
+.shot figcaption{margin-top:6px;font-size:13px;line-height:1.5;color:var(--sub)}
+.ask{margin:12px 0 0;padding:14px 16px;background:#fff;border-left:4px solid var(--accent);border-radius:8px;color:var(--navy);font-weight:600}
+.url{margin:16px 0 0;padding:14px 16px;background:#fff;border:2px solid var(--accent);border-radius:12px;font:600 17px/1.6 var(--f-mono);overflow-wrap:anywhere;color:var(--navy)}
+.shot.land{display:block;width:100%;max-width:680px;margin-right:0}
+.demo{margin:16px 0 0;max-width:300px}
+.demo.land{max-width:none}
+.demo figcaption{margin-top:6px;font-size:13px;line-height:1.5;color:var(--sub)}
+.demo video{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:#fff}
+.sample{display:block;width:100%;height:auto;margin-top:16px;border-radius:14px;background:#000}
+.note{font-size:14px}
+.raw{margin-top:14px}
+.raw summary{cursor:pointer;font-weight:600;color:var(--navy)}
+.code{margin:12px 0 0;padding:16px;overflow-x:auto;background:var(--navy);color:#fff;border-radius:12px;font:14px/1.7 var(--f-mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.facts{display:grid;grid-template-columns:8em 1fr;gap:8px 12px;margin:16px 0 0;font-size:15px}
+.facts dt{font-weight:600;color:var(--navy)}
+.facts dd{margin:0}
+.cards{display:grid;gap:14px;margin:28px 0 0}
+.card{display:block;padding:20px 22px;background:var(--card);border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--text)}
+.card strong{display:block;color:var(--navy);font-size:18px}
+.card span{display:block;margin-top:6px;font-size:15px}
+.cta{margin:56px 0 0;padding:28px 22px;background:var(--navy);color:#fff;border-radius:18px}
+.cta h2{margin:0;font-size:22px;line-height:1.4}
+.cta p{margin:8px 0 0;color:rgba(255,255,255,.85);font-size:15px}
+.cta p a{color:#fff}
+.cta .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.cta.inline{margin:32px 0 0;padding:20px 22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;text-align:center;line-height:1.4;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px}
+.btn-solid{background:#fff;color:var(--navy)}
+.btn-line{color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
+footer{margin-top:64px;padding:28px 0 40px;border-top:1px solid var(--line);font-size:13px;color:var(--sub)}
+footer ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 16px}
+footer a{color:var(--sub)}
+footer p{margin:12px 0 0}
+@media (max-width:400px){.nav ul .opt{display:none}}
+@media (max-width:560px){.nav ul a{padding:8px 5px;font-size:13px}.shot{width:calc(50% - 8px);margin-right:6px}.shot.wide{width:100%;max-width:320px;margin-right:0}.steps>li{padding:16px}.facts{grid-template-columns:1fr}.facts dd{margin-bottom:8px}.compare{font-size:14px}.compare th,.compare td{padding:10px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="/"><img src="/img/appicon.png" alt="" width="28" height="28">Texter</a>
+  <nav aria-label="メイン"><ul><li class="opt"><a href="/guides/">活用ガイド</a></li><li><a href="/pricing/">料金</a></li><li><a href="/faq/">よくある質問</a></li></ul></nav>
+</div></header>
+<main id="main" class="wrap">
+<nav aria-label="パンくずリスト"><ol class="crumbs"><li><a href="/">Texter</a></li><li aria-current="page">AIによる誤変換の修正の実測</li></ol></nav>
+<h1>AIで文字起こしの誤変換は直せる？320か所を人が確かめた実測</h1>
+<p class="lead">日本語の録音32本（約3時間49分）の文字起こしをAIに直させ、修正した320か所すべてを人が元の音声で確かめました。正しい修正は304か所（95.0%）です。ただし、文章全体の間違いは約3%しか減っていません。AIは見つけた誤変換をおおむね正しく直しますが、多くの間違いは残ります。</p>
+<p class="try"><a href="https://apps.apple.com/jp/app/id1482592304?pt=489812&amp;ct=research-ai-correction-top&amp;mt=8" target="_blank" rel="noopener noreferrer" data-cta="research-ai-correction-top" data-store="app_store">無料で試す（App Store）</a></p>
+<p class="meta">公開日 <time datetime="2026-12-28">2026-12-28</time></p>
+<nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">目次</h2><ul><li><a href="#summary">結論</a></li><li><a href="#good">AIが直せた誤変換</a></li><li><a href="#bad">AIの修正で誤った例</a></li><li><a href="#why">文章全体では約3%しか減らない理由</a></li><li><a href="#versus">辞書登録とAIの修正の違い</a></li><li><a href="#steps">文字起こしをAIに直させるときの手順</a></li><li><a href="#texter">Texterの「自動整形」</a></li><li><a href="#questions">よくある疑問</a></li><li><a href="#how">測った条件と測り方</a></li><li><a href="#details">録音ごとの値</a></li><li><a href="#limits">確かめていないこと</a></li><li><a href="#sources">例に使った動画</a></li></ul></nav>
+<section class="sec" id="summary" aria-labelledby="summary-h"><h2 id="summary-h">結論</h2>
+      <div class="scroll"><table class="compare"><thead><tr><th scope="col"></th><th scope="col">合計</th><th scope="col">長い録音</th><th scope="col">公開動画</th></tr></thead><tbody>
+        <tr><th scope="row"><span style="display:inline-block;min-width:5em">修正した箇所</span></th><td>320か所</td><td>133か所</td><td>187か所</td></tr>
+        <tr><th scope="row"><span style="display:inline-block;min-width:5em">正しい修正</span></th><td>304か所（95.0%）</td><td>122か所（91.7%）</td><td>182か所（97.3%）</td></tr>
+        <tr><th scope="row"><span style="display:inline-block;min-width:5em">意味が変わる誤り</span></th><td>8か所（2.5%）</td><td>7か所（5.3%）</td><td>1か所（0.5%）</td></tr>
+        <tr><th scope="row"><span style="display:inline-block;min-width:5em">そのほかの誤り</span></th><td>8か所（2.5%）</td><td>4か所（3.0%）</td><td>4か所（2.1%）</td></tr>
+        <tr><th scope="row"><span style="display:inline-block;min-width:5em">文章全体の間違い</span></th><td>—</td><td>3.3%減</td><td>3.1%減</td></tr>
+      </tbody></table></div>
+      <p>長い録音には、会議・講義・記者会見・会話を30分ずつ使いました。公開動画は合わせて約109分です。</p>
+      <p>「正しい修正」の割合は、AIが直した箇所だけの値です。直さずに残した間違いは入っていません。「文章全体の間違い」は、正解の文と違う文字の数で比べました。長い録音は1,229字から1,189字、公開動画は6,040字から5,850字に減っています。長い録音で数えたのは、人が正解を作った20分だけです。</p>
+      <p>意味が変わる誤りは、長い録音では約17分に1か所、公開動画では約109分に1か所でした。処理が途中で止まり、修正されなかった部分も含めた値です。会議では17か所の修正のうち3か所あり、録音によって差があります。</p>
+      <p>効果は、元の音声認識によっても変わります。同じ32本を別の音声認識で文字にすると、文章全体の間違いの減り方は、長い録音で0%、公開動画で1.5%でした。</p>
+      <p>これは、端末内の音声認識が出した文字を、AIに直させた実験の結果です。Texterの「自動整形」も同じ手順で直しますが、配信中のアプリで測った値ではありません。違いは<a href="#texter">Texterの「自動整形」</a>の節にまとめました。</p></section>
+<section class="sec" id="good" aria-labelledby="good-h"><h2 id="good-h">AIが直せた誤変換</h2>
+      <p>公開動画では、読みが同じで漢字や表記だけが違う39か所をAIが直し、39か所とも正しい修正でした。ただし、直されずに残った誤変換もあります。残った例は、表の下に載せました。</p>
+      <h3>読みが同じ言葉（同音異義語など）</h3>
+      <div class="scroll"><table class="compare"><thead><tr><th scope="col">認識した文字</th><th scope="col">AIの修正</th><th scope="col">話していた内容</th></tr></thead><tbody>
+        <tr><th scope="row">選択</th><td>洗濯</td><td>旅先で服を洗う話</td></tr>
+        <tr><th scope="row">自動</th><td>児童</td><td>子どもの施設を訪ねる話</td></tr>
+        <tr><th scope="row">仕会</th><td>司会</td><td>祭りの進行の話</td></tr>
+        <tr><th scope="row">聞いた</th><td>効いた</td><td>腹筋の運動の話</td></tr>
+      </tbody></table></div>
+      <h3>音が似ている言葉</h3>
+      <div class="scroll"><table class="compare"><thead><tr><th scope="col">認識した文字</th><th scope="col">AIの修正</th><th scope="col">話していた内容</th></tr></thead><tbody>
+        <tr><th scope="row">学部</th><td>楽譜</td><td>ドラムの演奏の解説</td></tr>
+        <tr><th scope="row">メトロドーム</th><td>メトロノーム</td><td>ドラムの練習の話</td></tr>
+        <tr><th scope="row">入国した</th><td>入力した</td><td>資金計画を計算する道具の説明</td></tr>
+        <tr><th scope="row">復帰</th><td>腹筋</td><td>腹筋の運動の話</td></tr>
+      </tbody></table></div>
+      <h3>直されずに残った同音異義語</h3>
+      <div class="scroll"><table class="compare"><thead><tr><th scope="col">認識した文字</th><th scope="col">正しい語</th><th scope="col">話していた内容</th></tr></thead><tbody>
+        <tr><th scope="row">試算</th><td>資産</td><td>資金計画を計算する道具の説明</td></tr>
+        <tr><th scope="row">昨日的に</th><td>機能的に</td><td>SNSの新しい機能の説明</td></tr>
+        <tr><th scope="row">公演</th><td>講演</td><td>講演に呼ばれてきた話</td></tr>
+      </tbody></table></div>
+      <p>公開動画の字幕と比べて、読みが同じで漢字などが違う箇所を機械で数えました。修正の前は90か所、後は66か所です。「一人一人」と「一人ひとり」のような書き方の違いや、字幕のほうの誤りも入っているので、本当の誤変換はこれより少なくなります。この表と数は、字幕と前後の文から判断しました。音声では確かめていません。</p></section>
+<section class="sec" id="bad" aria-labelledby="bad-h"><h2 id="bad-h">AIの修正で誤った例</h2>
+      <p>誤りは合わせて16か所でした。このうち3か所は、正しく文字になっていた言葉を、AIが別の言葉に変えたものです。3か所のうち2か所では、意味も変わりました。残りの13か所は、もともと間違っていた文字を、別の間違いに変えています。</p>
+      <div class="scroll"><table class="compare"><thead><tr><th scope="col">認識した文字</th><th scope="col">AIの修正</th><th scope="col">実際の音声</th></tr></thead><tbody>
+        <tr><th scope="row">高宿</th><td>先週</td><td>「先週」とは言っていない</td></tr>
+        <tr><th scope="row">波</th><td>皮</td><td>打面（ドラムの叩く面）</td></tr>
+        <tr><th scope="row">ジロ</th><td>ヤジロール</td><td>やじろべえ</td></tr>
+      </tbody></table></div>
+      <p>「高宿」が「先週」になった例は、意味が変わる誤りに数えました。読んで自然な文になるので、文字だけを見ても間違いに気づきにくくなります。残りの2つは、意味がほぼ通じるため「そのほかの誤り」に入れています。</p></section>
+<section class="sec" id="why" aria-labelledby="why-h"><h2 id="why-h">文章全体では約3%しか減らない理由</h2>
+      <p>AIが直さなかった間違いが、多く残ったためです。いちばん減ったのは別の文字への置き換わりですが、それでも6.2%減でした。</p>
+      <div class="scroll"><table class="compare"><thead><tr><th scope="col">間違いの種類（公開動画28本）</th><th scope="col">修正前</th><th scope="col">修正後</th><th scope="col">変化</th></tr></thead><tbody>
+        <tr><th scope="row">別の文字への置き換わり</th><td>2,602字</td><td>2,440字</td><td>6.2%減</td></tr>
+        <tr><th scope="row">言葉の抜け</th><td>1,871字</td><td>1,836字</td><td>1.9%減</td></tr>
+        <tr><th scope="row">余分な文字</th><td>1,567字</td><td>1,574字</td><td>0.4%増</td></tr>
+      </tbody></table></div>
+      <p>抜けた言葉と余分な文字は、ほとんど変わりませんでした。AIに渡したのは文字だけで、音声は渡していません。音声認識が落とした言葉は、文字の中に手がかりがほとんど無いため、多くは戻せません。</p>
+      <p>正解にした字幕は、読みやすく整えてあることがあります。「えー」などのつなぎの言葉や、漢字とかなの書き方の違いも、間違いに数えました。このため、実際の聞き間違いより多めに出ています。公開動画では、修正前の違いが正解の字数の18.3%でした。字幕との違いが特に大きい4本を除くと、減り方は4.5%です。録音の組み合わせを変えて1万回計算すると、減り方の95%は1.7〜5.3%の間に入りました。</p></section>
+<section class="sec" id="versus" aria-labelledby="versus-h"><h2 id="versus-h">辞書登録とAIの修正の違い</h2>
+      <div class="scroll"><table class="compare"><thead><tr><th scope="col"></th><th scope="col">辞書登録（単語登録）</th><th scope="col">AIによる修正</th></tr></thead><tbody>
+        <tr><th scope="row"><span style="display:inline-block;min-width:5em">使うとき</span></th><td>文字起こしの前</td><td>文字起こしの後</td></tr>
+        <tr><th scope="row"><span style="display:inline-block;min-width:5em">向いている言葉</span></th><td>社名、人名、製品名、社内の用語</td><td>一般的な言葉の誤変換のうち、前後の文から分かるもの</td></tr>
+        <tr><th scope="row"><span style="display:inline-block;min-width:5em">準備</span></th><td>言葉と読みを自分で登録する</td><td>登録は要らない</td></tr>
+        <tr><th scope="row"><span style="display:inline-block;min-width:5em">気をつけること</span></th><td>登録した語と音が似た、別の語に影響する場合がある</td><td>推測で別の言葉に変わる場合がある</td></tr>
+      </tbody></table></div>
+      <p>社内だけで使う名前は、AIが正しい表記を知りません。先に登録するほうが向いています。<a href="/research/iphone-transcription-dictionary-test/">辞書登録の効果の実測</a>では、台本の読み上げで、登録した語が正しく出た箇所が29か所中22か所から28か所に増えました。効果を確かめたのは、「クラウドで文字起こし」でファイルを取り込んだ場合だけです。この記事とは録音も数え方も違うので、数字どうしは比べられません。</p></section>
+<section class="sec" id="steps" aria-labelledby="steps-h"><h2 id="steps-h">文字起こしをAIに直させるときの手順</h2>
+      <ol class="steps">
+        <li><h3>社名や人名を先に登録する</h3><p>Texterでは、「設定」→「音声入力と文字起こし」→「単語登録（専門用語など）」で登録できます。表記と読みは、スペースで区切ってください。</p></li>
+        <li><h3>書き直しではなく、直す箇所の一覧を頼む</h3><p>この実測でも、全文を書き直させず、直す箇所だけを出させました。たとえば次のように頼みます。</p><p>「次の文字起こしから、誤変換と思われる箇所だけを、元の文字・修正案・理由の表にしてください。確信が持てない箇所は、直さずに『要確認』と書いてください。文章の書き直しと要約はしないでください。」</p><p>この文面は、実測で使った指示と同じものではありません。効果も測っていません。</p></li>
+        <li><h3>大事な箇所は音声で確かめる</h3><p>数字、日付、名前、「する・しない」、決まったことは、元の音声を聞いてから直してください。文として自然でも、正しいとは限りません。</p></li>
+        <li><h3>元の文字起こしを残す</h3><p>後から見比べられるように、直す前の文も保存しておきます。</p></li>
+      </ol>
+      <p>文字起こしをAIのサービスに渡すと、その内容が外部に送られます。社外に出せない会議は、先に会社の決まりを確認してください。</p></section><aside class="cta inline" aria-label="アプリで試す"><div class="row"><a class="btn btn-solid" href="https://apps.apple.com/jp/app/id1482592304?pt=489812&amp;ct=research-ai-correction-after-steps&amp;mt=8" target="_blank" rel="noopener noreferrer" data-cta="research-ai-correction-after-steps" data-store="app_store">Texterで文字起こしを試す（App Store）</a></div></aside>
+<section class="sec" id="texter" aria-labelledby="texter-h"><h2 id="texter-h">Texterの「自動整形」</h2>
+      <p>Texterのバージョン2.11.89から、取り込んだファイルの誤変換をAIが直す「自動整形」を使えます。直すのは聞き違えた言葉だけで、句読点や言い回しは変えません。無料でも使えます。</p>
+      <h3>使える条件</h3>
+      <ul>
+        <li>iOS 26以降の対応する機種で、日本語の録音を取り込むとき</li>
+        <li>「設定」→「ファイルをインポート」→「ファイルの文字起こし方法」で「この端末を優先」を選び、端末内で文字にできたとき</li>
+        <li>同じ画面の「自動整形」がオンのとき（初めからオン）</li>
+      </ul>
+      <p>「クラウドで文字起こし」で文字にしたファイルは、直しません。</p>
+      <h3>外部に送るもの</h3>
+      <p>自動整形では、文字をサーバーに送ります。そのために音声を送ることはありません。ただし、端末内で文字起こしできないときは、音声が自動でクラウドへ送られる場合があります。</p>
+      <p>どこを直したかは表示されず、直す前の文字も残りません。文字を外部に送りたくないときや、元の文字のまま残したいときは、取り込む前に「自動整形」をオフにしてください。</p>
+      <h3>この実測と同じところ、違うところ</h3>
+      <p>AIへの指示と、案を出してからもう一度確かめる手順は、この実測と同じです。アプリでは、次の点が違います。</p>
+      <ul>
+        <li>待つ時間に上限がある。時間内に終わらなかった部分は、元の文字のまま残る</li>
+        <li>処理の途中でほかのアプリに切り替えると、残りの部分は直さない</li>
+        <li>日本語ではない部分は、AIに送らない</li>
+        <li>とても長い文字起こしは直さない。1日に直すノートの数にも上限がある</li>
+      </ul>
+      <p>このため、アプリで直る数は、この実測より少なくなる場合があります。「使用するモデル」で「追加モデル」を選んだときは、<a href="#how">合計に入れていない測定</a>の「別の認識」が近い条件です。</p>
+      <h3>録音のときの「AI文字起こし整形」とは別の機能</h3>
+      <p>設定の「AI文字起こし整形」は、アプリで録音したときの機能です。録音の完了後に句読点や段落を整え、文脈から分かる誤変換も直そうとします。この項目が表示されない場合もあります。この機能で誤変換がどれだけ減るかは、測っていません。</p></section>
+<section class="sec" id="questions" aria-labelledby="questions-h"><h2 id="questions-h">よくある疑問</h2>
+      <h3>AIで文字起こしの誤字は直せますか</h3>
+      <p>一部は直せます。この実測では、AIが直した320か所のうち304か所が正しい修正でした。ただし、直されないまま残る間違いのほうが多く、文章全体の間違いは約3%の減少でした。</p>
+      <h3>AIが直すと、意味が変わりませんか</h3>
+      <p>変わる場合があります。320か所のうち8か所で、意味が変わりました。</p>
+      <h3>同音異義語の誤変換を減らすには、どうすればよいですか</h3>
+      <p>社名、人名、専門用語は、先に辞書へ登録してください。一般的な言葉の同音異義語は、AIに直させると一部を減らせます。ただし、この実測でも直されずに残った語がありました。大事な箇所は、読み返して音声で確かめてください。</p>
+      <h3>AIに直させれば、聞き直しは要りませんか</h3>
+      <p>要ります。抜けた言葉は戻らず、誤った修正も混ざります。議事録や記事に使う箇所は、音声で確かめてください。</p></section>
+<section class="sec" id="how" aria-labelledby="how-h"><h2 id="how-h">測った条件と測り方</h2>
+      <dl class="facts">
+        <dt>録音</dt><dd>日本語の32本。会議・講義・記者会見・会話の4本（各30分）と、再利用が許可された公開動画から3〜5分ずつ切り出した28本。4本のうち記者会見は公開された映像、ほかの3本は許諾を得た非公開の録音なので、内容は載せていない</dd>
+        <dt>修正前の文字</dt><dd>端末内で動く音声認識の結果。公開動画はパソコン、4本の録音はスマートフォンで文字にした</dd>
+        <dt>AI</dt><dd>クラウドで動くAI。直す箇所の案を出させ、案をもう一度AIで確かめてから採った</dd>
+        <dt>AIに渡したもの</dt><dd>文字だけ。音声は渡していない</dd>
+        <dt>回数</dt><dd>公開動画は1回。長い録音は2回測り、2回目の値を載せた</dd>
+        <dt>測った時期</dt><dd>2026年12月</dd>
+        <dt>確かめた人</dt><dd>Texter運営の1人</dd>
+      </dl>
+      <p>確かめた人は、修正の前と後の文字を見ながら、その箇所の音声を聞きました。「正しい」「意味が変わる誤り」「意味は変わらない誤り」のどれかに分けています。表では、最後の1つを「そのほかの誤り」と書きました。</p>
+      <p>公開動画は、結果を見る前に決めた手順で選びました。最初に選んだ30本のうち2本は、音声が日本語ではなかったので、確かめる前に除いています。記号を足しただけの修正が1か所あり、これは音声を聞かずに除きました。</p>
+      <p>文章全体の間違いは、句読点を除いて、正解と違う文字を数えました。公開動画の正解は、投稿者などが付けた字幕です。4本の録音の正解は、機械の文字起こしを下書きにして、各5分、合わせて20分を人が聞いて直しました（6,651字）。</p>
+      <h3>長い録音を2回測った理由</h3>
+      <p>1回目は、会議の多くの部分で処理が途中で止まりました。そこで設定を直して、同じ録音で測り直しています。1回目は117か所を修正し、正しい修正が107か所、意味が変わる誤りが5か所、そのほかの誤りが5か所でした。文章全体の間違いは2.4%減です。2回目に同じ修正が出た箇所では、1回目に確かめた結果を引き継ぎ、新しく出た箇所だけを聞きました。</p>
+      <h3>修正できずに残った部分</h3>
+      <p>2回目でも、会議のおよそ半分と、動画23の全体では、処理が途中で止まりました。その部分は元の文字のままです。「文章全体の間違い」の値は、この部分も入れて計算しました。</p>
+      <h3>合計に入れていない測定</h3>
+      <div class="scroll"><table class="compare"><thead><tr><th scope="col"></th><th scope="col">別の認識・長い録音4本</th><th scope="col">別の認識・公開動画28本</th><th scope="col">前の段階・別の4本</th></tr></thead><tbody>
+        <tr><th scope="row"><span style="display:inline-block;min-width:5em">修正した箇所</span></th><td>60か所</td><td>84か所</td><td>169か所</td></tr>
+        <tr><th scope="row"><span style="display:inline-block;min-width:5em">正しい修正</span></th><td>51か所（85.0%）</td><td>80か所（95.2%）</td><td>164か所（97.0%）</td></tr>
+        <tr><th scope="row"><span style="display:inline-block;min-width:5em">意味が変わる誤り</span></th><td>5か所（8.3%）</td><td>1か所（1.2%）</td><td>3か所（1.8%）</td></tr>
+        <tr><th scope="row"><span style="display:inline-block;min-width:5em">そのほかの誤り</span></th><td>4か所（6.7%）</td><td>3か所（3.6%）</td><td>2か所（1.2%）</td></tr>
+        <tr><th scope="row"><span style="display:inline-block;min-width:5em">文章全体の間違い</span></th><td>変化なし</td><td>1.5%減</td><td>4.5%減</td></tr>
+      </tbody></table></div>
+      <p>左の2列は、同じ32本を、端末内で動く別の音声認識で文字にした場合です。元の文字が違うと結果も変わるため、分けて載せました。長い録音の誤りの割合は、合計の値より高くなっています。右の列は、設定を直す前に、別の4本（各30分）で測ったものです。正しい修正には、書き方をそろえただけの1か所を含みます。</p>
+      <p>修正案の採り方も、ほかに2つ試しました。案を1つずつ確かめる方法では、長い録音の文章全体の間違いは2.2%減でした。音声とも照らして絞る方法では、公開動画の83か所を修正し、82か所が正しい修正でした。この記事では、直せる数が多かった方法の値を載せています。どの値も、AIの処理が終わるまで待った場合のものです。</p></section>
+<section class="sec" id="details" aria-labelledby="details-h"><h2 id="details-h">録音ごとの値</h2>
+      <p>「違い」は、正解と違う文字の数です。4本の録音は、録音ごとの字数を載せていないので「—」にしました。公開動画では、28本のうち19本で違いが減り、5本で変わらず、4本で増えています。違いがとても多い動画は、字幕と話した内容が大きく違うものを含みます。スマートフォンで右の列を見るには、表を横に動かしてください。</p>
+      <div class="scroll"><table class="compare" id="trials" style="white-space:nowrap"><thead><tr><th scope="col">録音</th><th scope="col">長さ（分）</th><th scope="col">修正した箇所</th><th scope="col">正しい</th><th scope="col">意味が変わる誤り</th><th scope="col">そのほかの誤り</th><th scope="col">正解の字数</th><th scope="col">修正前の違い（字）</th><th scope="col">修正後の違い（字）</th></tr></thead><tbody>
+        <tr><th scope="row">会議</th><td>30</td><td>17</td><td>14</td><td>3</td><td>0</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><th scope="row">講義</th><td>30</td><td>47</td><td>46</td><td>1</td><td>0</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><th scope="row">記者会見</th><td>30</td><td>51</td><td>48</td><td>2</td><td>1</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><th scope="row">会話</th><td>30</td><td>18</td><td>14</td><td>1</td><td>3</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><th scope="row">動画01</th><td>3.2</td><td>5</td><td>5</td><td>0</td><td>0</td><td>1029</td><td>35</td><td>30</td></tr>
+        <tr><th scope="row">動画02</th><td>4.6</td><td>9</td><td>9</td><td>0</td><td>0</td><td>1392</td><td>289</td><td>278</td></tr>
+        <tr><th scope="row">動画03</th><td>4.1</td><td>15</td><td>14</td><td>0</td><td>1</td><td>1293</td><td>282</td><td>265</td></tr>
+        <tr><th scope="row">動画04</th><td>3.1</td><td>4</td><td>3</td><td>0</td><td>1</td><td>980</td><td>120</td><td>118</td></tr>
+        <tr><th scope="row">動画05</th><td>3.3</td><td>6</td><td>6</td><td>0</td><td>0</td><td>1025</td><td>219</td><td>211</td></tr>
+        <tr><th scope="row">動画06</th><td>3.5</td><td>7</td><td>7</td><td>0</td><td>0</td><td>1083</td><td>162</td><td>147</td></tr>
+        <tr><th scope="row">動画07</th><td>3.8</td><td>18</td><td>18</td><td>0</td><td>0</td><td>864</td><td>65</td><td>42</td></tr>
+        <tr><th scope="row">動画08</th><td>3.1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>763</td><td>88</td><td>88</td></tr>
+        <tr><th scope="row">動画09</th><td>4.7</td><td>4</td><td>4</td><td>0</td><td>0</td><td>2084</td><td>128</td><td>131</td></tr>
+        <tr><th scope="row">動画10</th><td>3</td><td>0</td><td>0</td><td>0</td><td>0</td><td>595</td><td>466</td><td>466</td></tr>
+        <tr><th scope="row">動画11</th><td>3.6</td><td>6</td><td>6</td><td>0</td><td>0</td><td>966</td><td>597</td><td>599</td></tr>
+        <tr><th scope="row">動画12</th><td>4.9</td><td>4</td><td>4</td><td>0</td><td>0</td><td>1377</td><td>291</td><td>283</td></tr>
+        <tr><th scope="row">動画13</th><td>4.6</td><td>9</td><td>8</td><td>0</td><td>1</td><td>1728</td><td>226</td><td>222</td></tr>
+        <tr><th scope="row">動画14</th><td>4.7</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1833</td><td>189</td><td>192</td></tr>
+        <tr><th scope="row">動画15</th><td>3.4</td><td>10</td><td>10</td><td>0</td><td>0</td><td>751</td><td>257</td><td>257</td></tr>
+        <tr><th scope="row">動画16</th><td>4.4</td><td>10</td><td>9</td><td>1</td><td>0</td><td>1390</td><td>96</td><td>81</td></tr>
+        <tr><th scope="row">動画17</th><td>4.1</td><td>2</td><td>2</td><td>0</td><td>0</td><td>1246</td><td>80</td><td>77</td></tr>
+        <tr><th scope="row">動画18</th><td>3.5</td><td>16</td><td>16</td><td>0</td><td>0</td><td>822</td><td>122</td><td>94</td></tr>
+        <tr><th scope="row">動画19</th><td>3.3</td><td>2</td><td>2</td><td>0</td><td>0</td><td>1202</td><td>99</td><td>96</td></tr>
+        <tr><th scope="row">動画20</th><td>4.2</td><td>7</td><td>7</td><td>0</td><td>0</td><td>1432</td><td>277</td><td>277</td></tr>
+        <tr><th scope="row">動画21</th><td>3.3</td><td>5</td><td>5</td><td>0</td><td>0</td><td>858</td><td>554</td><td>550</td></tr>
+        <tr><th scope="row">動画22</th><td>3.9</td><td>10</td><td>9</td><td>0</td><td>1</td><td>940</td><td>58</td><td>46</td></tr>
+        <tr><th scope="row">動画23</th><td>4</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1454</td><td>149</td><td>149</td></tr>
+        <tr><th scope="row">動画24</th><td>3.2</td><td>3</td><td>3</td><td>0</td><td>0</td><td>636</td><td>156</td><td>153</td></tr>
+        <tr><th scope="row">動画25</th><td>3.7</td><td>6</td><td>6</td><td>0</td><td>0</td><td>1236</td><td>269</td><td>253</td></tr>
+        <tr><th scope="row">動画26</th><td>4.2</td><td>14</td><td>14</td><td>0</td><td>0</td><td>1003</td><td>507</td><td>494</td></tr>
+        <tr><th scope="row">動画27</th><td>4.9</td><td>10</td><td>10</td><td>0</td><td>0</td><td>1232</td><td>112</td><td>100</td></tr>
+        <tr><th scope="row">動画28</th><td>4.9</td><td>4</td><td>4</td><td>0</td><td>0</td><td>1719</td><td>147</td><td>151</td></tr>
+      </tbody></table></div>
+      <p>同じ値を<a href="/research/ai-transcription-correction-accuracy/results.csv" download>CSVファイル</a>でも公開しています。</p></section>
+<section class="sec" id="limits" aria-labelledby="limits-h"><h2 id="limits-h">確かめていないこと</h2>
+      <ul>
+        <li>ほかのAIや、ほかの指示で直したときの結果。ChatGPTなどの対話型のサービスで直した結果とも違う場合がある</li>
+        <li>配信中のアプリの「自動整形」で直る数。端末や通信の状態でも変わる</li>
+        <li>クラウドの音声認識で文字にしたときの修正の効果。もとの間違いが少ないと、結果は変わる</li>
+        <li>Texter運営の者以外による、修正の正誤の確認</li>
+        <li>まったく同じ条件で何度も直させたときの、修正の数のばらつき</li>
+        <li>方言、日本語以外の言語、雑音の大きい録音</li>
+      </ul></section>
+<section class="sec" id="sources" aria-labelledby="sources-h"><h2 id="sources-h">例に使った動画</h2>
+      <p>例は、次の動画の音声を文字にしたものです。どれも、投稿者がクリエイティブ・コモンズの表示ライセンスで公開しています。「先週」の例だけは国会の質疑の動画で、特定の政治的な主張を紹介しないよう、題名を載せていません。音声と文字起こしの全文は公開していません。</p>
+      <ul>
+        <li>LT VLOG「<a href="https://www.youtube.com/watch?v=Sm7VqwVfN1g" target="_blank" rel="noopener noreferrer">【長期滞在】家族みんなでドイツに行きます！</a>」</li>
+        <li>松代テレビ局「<a href="https://www.youtube.com/watch?v=I0JcLZHRVyE" target="_blank" rel="noopener noreferrer">#しゃべくり松代　#721　楽しき我が落語人生　#松代テレビ局</a>」</li>
+        <li>TurtleFitness「<a href="https://www.youtube.com/watch?v=wg5SAQhKaz0" target="_blank" rel="noopener noreferrer">【お腹痩せ】腹筋はあぐら足でバンザイすると下腹に３倍効く｜タートルフィットネス</a>」</li>
+        <li>瀧澤克成「<a href="https://www.youtube.com/watch?v=AFb_FbSLos0" target="_blank" rel="noopener noreferrer">【Santa Claus Is Coming To Town:バンドアレンジ】3/5 ドラム解説編</a>」</li>
+        <li>TurtleFitness「<a href="https://www.youtube.com/watch?v=my0hV1ILH6w" target="_blank" rel="noopener noreferrer">ダイエットで50分歩くより【たった1分】で痩せるやじろべえ！</a>」</li>
+        <li>Bob Kerns「<a href="https://www.youtube.com/watch?v=KVrM_u2yoUs" target="_blank" rel="noopener noreferrer">Zabob Retirement: 09—応用編</a>」</li>
+        <li>ネットビジネス・アナリスト横田秀珠「<a href="https://www.youtube.com/watch?v=mRFxz5D3LGs" target="_blank" rel="noopener noreferrer">Instagramカルーセル投稿が複数キャプション対応 使い方と裏技</a>」</li>
+        <li>ネットビジネス・アナリスト横田秀珠「<a href="https://www.youtube.com/watch?v=66oci-vBpRo" target="_blank" rel="noopener noreferrer">講演2026年度｢SNS活用の行政広報｣国土交通省北陸地方整備局</a>」</li>
+      </ul></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Texterで試す</h2><p>Texterは、録音や音声ファイルから文字起こし、要約、やることの抽出までを行うアプリです。まず手元の録音を1本文字にして、何度も間違う社名や用語を登録してください。無料で始められます。iPhone版では、iOS 26以降の対応する機種と言語なら、録音や動画のファイルは長さの上限なく無料です。<a href="/faq/#import-service">設定で「この端末を優先」を選んでください</a>。端末内で処理できないときは、自動でクラウドへ送る場合があります。初期設定の「クラウドで文字起こし」は、無料では合わせて音声60分以上が目安です（この枠は、毎月は戻りません）。その場で録音しながらの文字起こしは1回3分、1日15分まで、要約は1日3回までです。処理の前に動画広告が表示される場合があります。条件は<a href="/pricing/">料金と利用条件</a>で確認できます。</p><div class="row"><a class="btn btn-solid" href="https://apps.apple.com/jp/app/id1482592304?pt=489812&amp;ct=research-ai-correction-end&amp;mt=8" target="_blank" rel="noopener noreferrer" data-cta="research-ai-correction-end" data-store="app_store">Texterで文字起こしを試す（App Store）</a></div></section>
+</main>
+<footer><div class="wrap">
+  <ul><li><a href="/">ホーム</a></li><li><a href="/facts/">Texterの基本情報</a></li><li><a href="/guides/">活用ガイド</a></li><li><a href="/pricing/">料金と利用条件</a></li><li><a href="/faq/">よくある質問</a></li><li><a href="/terms-of-service/">利用規約</a></li><li><a href="/privacy-policy/">プライバシーポリシー</a></li><li><a href="/legal-notice/">特定商取引法に基づく表記</a></li></ul>
+  <p>© 2026 Texter app - Kyoto, Japan.</p>
+</div></footer>
+<script>
+(function(){
+  var send=function(name,el){if(window.gtag)gtag('event',name,{location:el.dataset.cta,store:el.dataset.store});};
+  var links=document.querySelectorAll('a[data-cta]');
+  links.forEach(function(a){
+    a.addEventListener('click',function(){send(a.dataset.store==='google_play'?'google_play_click':'app_store_click',a);});
+    if(!('IntersectionObserver' in window))return;
+    var seen=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){send('guide_cta_view',a);seen.disconnect();}});},{threshold:.5});
+    seen.observe(a);
+  });
+})();
+</script>
+</body>
+</html>
