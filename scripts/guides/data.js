@@ -1904,7 +1904,7 @@ const chatgptAudio = {
   metaLabel: '確認日',
   metaDate: '2026-12-23',
   published: '2026-12-23',
-  modified: '2026-12-24',
+  modified: '2026-12-28',
   iosOnly: true,
   title: 'ChatGPTで音声ファイルを文字起こしする方法｜無料版と6分超の録音の対処',
   description: 'ChatGPTに音声を添付して文字起こしできるのは、対象の有料プランで1件6分までです（GPT-6の「即時」、2026年12月23日確認）。無料版や長い会議の録音を、iPhoneで文字にしてから、ChatGPTで議事録や要約にする手順とプロンプトを紹介します。',
@@ -2005,7 +2005,7 @@ const chatgptAudio = {
       <p>初期設定では、音声をクラウドへ送って文字にし、その文章も要約のために外部のAIサービスへ送ります。変えたいときは、<a href="#offline">端末の中で文字にする方法</a>と<a href="#settings">自動要約の設定</a>を見てください。</p>
       <ul>
         <li><strong>自分以外の人が話している録音。</strong><a href="#notes">参加者の了承、会社の決まり、会話をAIの改善に使わせない設定</a>を確かめてください。</li>
-        <li id="words-steps"><strong>専門用語や人名が多い録音。</strong>Texterの「設定」→「音声入力と文字起こし」→「単語登録（専門用語など）」で「追加」を押して登録します（無料でも使えます）。表記と読みの間は、英字のキーボードで半角の空白を入れてください（例: 嚥下 えんげ、<a href="/research/iphone-transcription-dictionary-test/#steps">登録の手順</a>）。登録した言葉は、その後に「クラウドで文字起こし」で文字にする録音に使われます。</li>
+        <li id="words-steps"><strong>専門用語や人名が多い録音。</strong>Texterの「設定」→「音声入力と文字起こし」→「単語登録（専門用語など）」で「追加」を押して登録します（無料でも使えます）。表記と読みは、スペースで区切ってください（例: 嚥下 えんげ、<a href="/research/iphone-transcription-dictionary-test/#steps">登録の手順</a>）。登録した言葉は、その後に「クラウドで文字起こし」で文字にする録音に使われます。</li>
         <li><strong>発言した人を分けたい録音。</strong>「設定」→「ファイルをインポート」→「ファイルの文字起こし方法」で、<a href="/guides/multi-speaker-meeting-minutes/#steps">「話者識別」をオン</a>にします。「スピーカー1」のようなラベルが付くので、名前は<a href="/guides/multi-speaker-meeting-minutes/#rename">録音を聞いて付けて</a>ください。無料で使えるのは60分までの録音で、混み合う日は使えないことがあります。オンにすると音声の長さで数えるので、無料の分の減りが早くなる点に注意してください。60分を超える録音は、無料版ではオフのまま取り込みます。</li>
       </ul>
       <ol class="steps">
