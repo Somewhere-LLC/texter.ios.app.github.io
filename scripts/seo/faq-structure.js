@@ -61,7 +61,7 @@ const OVERRIDES = {
     'data-sent': { q: '音声やテキストが外部に送信されることはありますか？',
       a: '<p>クラウドで処理する機能を使うと、処理に必要なデータを各サービスの提供事業者に送信します。iPhoneで取り込んだファイルの扱いは、文字起こし方法によって変わります。</p><ul><li><strong>クラウドで文字起こし</strong>。クラウドの音声認識を提供する外部事業者に、音声や動画を送ります</li><li><strong>この端末を優先</strong>。端末内の処理が完了した場合、文字起こし用のファイルは端末の外へ出ません。クラウドに切り替わった場合の送信先は「クラウドで文字起こし」と同じです</li><li><strong>端末の標準機能で文字起こし</strong>。オンラインで処理される場合は、端末のメーカーに音声を送ります</li><li><strong>別の利用枠</strong>。別のクラウド音声認識サービスの提供事業者に、音声や動画を送ります</li></ul><p>音声や元の動画を送る条件は、<a href="#import-service">ファイルの文字起こし方法</a>をご覧ください。</p><p>リアルタイム音声認識や音声入力キーボード、翻訳、要約、内容まとめ、タスク抽出、AIチャット、話題マップ、AI文字起こし整形、Slack投稿、公開リンクでも、必要に応じてデータを外部へ送ります。詳しくは<a href="/privacy-policy/">プライバシーポリシー</a>をご確認ください。</p>' },
     'ai-training': { q: '要約やAIチャットに使ったノートは、AIの学習に使われますか？',
-      a: '<p>要約、内容まとめ、タスク抽出、AIチャットでは、ノートのテキストをOpenAIのAPIに送信して結果を生成します。OpenAI APIのデータ利用ポリシーにもとづき、送信したデータはOpenAIのモデル学習には使われません。</p>' },
+      a: '<p>要約、内容まとめ、タスク抽出、AIチャットでは、ノートのテキストを外部のAIサービス事業者に送信して結果を生成します。送信したデータは、AIモデルの学習には使用されません。</p>' },
   },
   en: {
     'action-items': { q: 'Can Texter pull action items out of a meeting?',
@@ -109,7 +109,7 @@ const OVERRIDES = {
     'data-sent': { q: 'Is my audio or text ever sent outside the device?',
       a: '<p>When a feature runs in the cloud, Texter sends the data needed for processing to its service provider. For files imported on iPhone, what happens to the file depends on the transcription method.</p><ul><li><strong>Transcribe in the Cloud</strong> sends audio or video to an external cloud speech recognition provider.</li><li><strong>Try This Device First</strong> keeps the file on the device for transcription if local processing succeeds. If processing switches to the cloud, the audio or video goes to the same service as for Transcribe in the Cloud.</li><li><strong>Use Built-in Speech Recognition</strong> sends audio to the device manufacturer if recognition runs online.</li><li><strong>Separate Allowance</strong> sends audio or video to a different cloud speech recognition provider.</li></ul><p>See <a href="#import-service">File Transcription Method</a> for when Texter sends audio or the original video.</p><p>Live transcription, the voice keyboard, translation, summaries, structured summaries, task extraction, AI chat, Topic Overview, AI Text Formatting, Slack posts, and public links also send data when needed. See the <a href="/en/privacy-policy/">Privacy Policy</a> for details.</p>' },
     'ai-training': { q: 'Are notes I use with summaries or AI chat used to train AI models?',
-      a: '<p>Summaries, structured summaries, task extraction, and AI chat send the note text to the OpenAI API to generate results. Under the OpenAI API data usage policy, that data is not used to train OpenAI’s models.</p>' },
+      a: '<p>Summaries, structured summaries, task extraction, and AI chat send the note text to third-party AI service providers to generate results. The data is not used to train AI models.</p>' },
   },
 };
 

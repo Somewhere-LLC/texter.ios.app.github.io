@@ -95,7 +95,7 @@ const ja = {
         { id: 'data-sent', q: '音声やテキストが外部に送信されることはありますか？',
           a: '<p>クラウドで処理する機能では、処理に必要な音声やテキストをサービス提供者に送ります。ファイルを文字起こしするときの送信条件は<a href="#import-service">ファイルの文字起こし方法</a>をご覧ください。詳しくは<a href="/privacy-policy/">プライバシーポリシー</a>をご確認ください。</p>' },
         { id: 'ai-training', q: '要約やAIチャットに使ったノートは、AIの学習に使われますか？',
-          a: '<p>要約・AIチャットなどのAI機能では、ノートのテキストをOpenAIのAPIに送信して回答を生成します。OpenAI APIのデータ利用ポリシーにもとづき、送信したデータはOpenAIのモデル学習には使われません。</p>' },
+          a: '<p>要約・AIチャットなどのAI機能では、ノートのテキストを外部のAIサービス事業者に送信して回答を生成します。送信したデータは、AIモデルの学習には使用されません。</p>' },
       ],
     },
     ...howto.ja,
@@ -103,7 +103,7 @@ const ja = {
 };
 
 const en = {
-  updated: '2026-12-24',
+  updated: '2026-12-28',
   path: '/en/faq/',
   home: '/en/',
   htmlLang: 'en',
@@ -187,7 +187,7 @@ const en = {
         { id: 'data-sent', q: 'Is my audio or text ever sent outside the device?',
           a: '<p>When a feature runs in the cloud, Texter sends the audio or text needed for processing to its service provider. To see when file transcription sends data, see <a href="#import-service">File Transcription Method</a>. The <a href="/en/privacy-policy/">Privacy Policy</a> has more details.</p>' },
         { id: 'ai-training', q: 'Are notes I use with summaries or AI chat used to train AI models?',
-          a: '<p>AI features such as summaries and AI chat send the note text to the OpenAI API to generate a response. Under the OpenAI API data usage policy, that data is not used to train OpenAI’s models.</p>' },
+          a: '<p>AI features such as summaries and AI chat send the note text to third-party AI service providers to generate a response. The data is not used to train AI models.</p>' },
       ],
     },
     ...howto.en,
